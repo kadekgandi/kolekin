@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1f2428;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+/* ---- Gradien palet merek ---- */
+.palette-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #fbb601 0%, #f2b94a 17%, #e8bb72 33%, #dabe96 50%, #c7c1b9 67%, #afc4dc 83%, #8ac8ff 100%);
+}
+
+.palette-bar-blue {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #8ac8ff 0%, #afc4dc 28%, #5da8f0 56%, #1e4f87 82%, #fbb601 100%);
+}
+
+.kolekin-hero-overlay {
+  background: linear-gradient(105deg, rgba(251, 182, 1, 0.94) 0%, rgba(242, 185, 74, 0.88) 42%, rgba(251, 182, 1, 0.35) 100%);
+}
+
+.bhuana-hero-bg {
+  background: linear-gradient(125deg, #8ac8ff 0%, #a6d4ff 42%, #afc4dc 78%, #d4e9ff 100%);
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}
+
+/* ---- Komponen kecil ---- */
+.bar-fill {
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-card img {
+  transition: transform 0.35s ease;
+}
+.team-card:hover img {
+  transform: scale(1.03);
+}
+
+/* ---- Transisi antar halaman (Kolekin <-> PT Bhuana) ---- */
+.page-enter-active {
+  transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+}
+.page-leave-active {
+  transition: opacity 0.12s ease-in;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+/* ---- Transisi modal & toast ---- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter-active,
+  .page-leave-active,
+  .fade-enter-active,
+  .fade-leave-active,
+  .bar-fill,
+  .team-card img {
+    transition: none;
+  }
+}

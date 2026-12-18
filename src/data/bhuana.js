@@ -38,9 +38,24 @@ export const filosofi = {
 }
 
 export const pillars = [
-  { title: 'Rekayasa Kreatif', text: 'Limbah bukan akhir dari sebuah siklus. Lewat R&D dan kreativitas, kami mengolahnya menjadi solusi bernilai tinggi.', bg: 'bg-brand-blueMid', color: 'text-white', sub: 'text-white/85' },
-  { title: 'Tanggung Jawab Menyeluruh', text: 'Setiap langkah dirancang untuk mengurangi entropi lingkungan dengan pengelolaan yang bersih, tepat, dan akuntabel.', bg: 'bg-brand-mist', color: 'text-brand-navy', sub: 'text-brand-navy/90' },
-  { title: 'Nilai Timbal Balik', text: 'Aksi lingkungan harus memberi manfaat yang adil bagi masyarakat, mitra, dan alam.', bg: 'bg-brand-sky', color: 'text-brand-navy', sub: 'text-brand-navy/90' },
+  {
+    title: 'Rekayasa Kreatif',
+    text: 'Limbah bukan akhir dari sebuah siklus. Lewat R&D dan kreativitas, kami mengolahnya menjadi solusi bernilai tinggi.',
+    bg: 'bg-brand-blueMid', color: 'text-white', sub: 'text-white/85', iconBg: 'bg-white/15 text-white',
+    paths: ['M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'],
+  },
+  {
+    title: 'Tanggung Jawab Menyeluruh',
+    text: 'Setiap langkah dirancang untuk mengurangi entropi lingkungan dengan pengelolaan yang bersih, tepat, dan akuntabel.',
+    bg: 'bg-brand-mist', color: 'text-brand-navy', sub: 'text-brand-navy/85', iconBg: 'bg-brand-navy/10 text-brand-navy',
+    paths: ['M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'],
+  },
+  {
+    title: 'Nilai Timbal Balik',
+    text: 'Aksi lingkungan harus memberi manfaat yang adil bagi masyarakat, mitra, dan alam.',
+    bg: 'bg-brand-sky', color: 'text-brand-navy', sub: 'text-brand-navy/85', iconBg: 'bg-brand-navy/10 text-brand-navy',
+    paths: ['M4 9h13m-4-4l4 4-4 4M20 15H7m4-4l-4 4 4 4'],
+  },
 ]
 
 export const units = {

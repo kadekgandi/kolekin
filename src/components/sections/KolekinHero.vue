@@ -10,8 +10,8 @@ import { WA_MESSAGES, whatsappLink } from '@/data/site'
     <div class="kolekin-hero-overlay absolute inset-0"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
       <div class="max-w-2xl">
-        <h1 class="text-3xl sm:text-5xl font-black text-brand-espresso leading-tight tracking-tight">{{ hero.title }}</h1>
-        <p class="mt-4 text-base sm:text-lg text-brand-espresso/90 font-medium leading-relaxed max-w-xl">{{ hero.subtitle }}</p>
+        <h1 class="text-3xl sm:text-5xl font-black text-brand-espresso leading-[1.15] sm:leading-tight sm:tracking-tight">{{ hero.title }}</h1>
+        <p class="mt-4 text-lg sm:text-lg text-brand-espresso/90 font-medium leading-relaxed max-w-xl">{{ hero.subtitle }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <RouterLink
             :to="{ name: 'kolekin', hash: '#skema' }"

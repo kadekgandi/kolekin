@@ -16,8 +16,8 @@ import { WA_MESSAGES, whatsappLink } from '@/data/site'
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#8ac8ff]/80 via-[#a6d4ff]/35 to-[#d4e9ff]/20"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 relative z-10">
       <div class="max-w-2xl">
-        <h1 class="text-3xl sm:text-5xl font-black text-brand-navy leading-tight tracking-tight">{{ hero.title }}</h1>
-        <p class="mt-4 text-base sm:text-lg text-brand-navy/90 font-medium leading-relaxed max-w-xl">{{ hero.subtitle }}</p>
+        <h1 class="text-3xl sm:text-5xl font-black text-brand-navy leading-[1.15] sm:leading-tight sm:tracking-tight">{{ hero.title }}</h1>
+        <p class="mt-4 text-lg sm:text-lg text-brand-navy/90 font-medium leading-relaxed max-w-xl">{{ hero.subtitle }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <RouterLink
             :to="{ name: 'pt-bhuana', hash: '#unit' }"

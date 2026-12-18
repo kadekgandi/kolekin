@@ -19,10 +19,28 @@ export const hero = {
   imageAlt: 'Jerigen minyak jelantah yang dikelola secara bertanggung jawab',
 }
 
+// Strip 3 pita di bawah hero. Pita pertama sengaja gelap (espresso) supaya tidak
+// menyatu dengan overlay kuning hero di atasnya.
 export const features = [
-  { title: 'Harga Transparan', text: 'Harga beli dihitung dari jarak dan jumlah yang sudah dikonfirmasi.', bg: 'bg-brand-gold', color: 'text-brand-espresso', sub: 'text-brand-espresso/90' },
-  { title: 'Angkut Sisa Makanan', text: 'Diambil sekaligus dengan minyak jelantah Anda, dengan biaya lebih rendah.', bg: 'bg-brand-amber', color: 'text-brand-espresso', sub: 'text-brand-espresso/90' },
-  { title: 'Laporan ESG', text: 'Laporan dampak berkala untuk pelaporan keberlanjutan usaha Anda.', bg: 'bg-brand-sky', color: 'text-brand-navy', sub: 'text-brand-navy/90' },
+  {
+    title: 'Harga Transparan',
+    text: 'Harga beli dihitung dari jarak dan jumlah yang sudah dikonfirmasi.',
+    bg: 'bg-brand-espresso', color: 'text-brand-gold', sub: 'text-white/85', iconBg: 'bg-brand-gold/15 text-brand-gold',
+    paths: ['M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z'],
+  },
+  {
+    title: 'Angkut Sisa Makanan',
+    text: 'Diambil sekaligus dengan minyak jelantah Anda, dengan biaya lebih rendah.',
+    bg: 'bg-brand-wheat', color: 'text-brand-espresso', sub: 'text-brand-espresso/85', iconBg: 'bg-brand-espresso/10 text-brand-espresso',
+    paths: ['M3 6h11v9H3zM14 9h4l3 3v3h-7'],
+    circles: [{ cx: 7, cy: 18, r: 2 }, { cx: 17, cy: 18, r: 2 }],
+  },
+  {
+    title: 'Laporan ESG',
+    text: 'Laporan dampak berkala untuk pelaporan keberlanjutan usaha Anda.',
+    bg: 'bg-brand-sky', color: 'text-brand-navy', sub: 'text-brand-navy/85', iconBg: 'bg-brand-navy/10 text-brand-navy',
+    paths: ['M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'],
+  },
 ]
 
 export const about = {

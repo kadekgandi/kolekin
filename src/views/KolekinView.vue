@@ -32,7 +32,7 @@ import { BRANDS, WA_MESSAGES } from '@/data/site'
       <FeatureStrip :items="features" />
       <AboutSection id="tentang" variant="kolekin" cover v-bind="about" />
       <ImageBanner :src="images.banner" :alt="bannerAlt" bg-class="bg-brand-espressoDark" />
-      <VisiMisiSection variant="kolekin" :lines="visiLines" :bands="misiKolekin" />
+      <VisiMisiSection :lines="visiLines" :bands="misiKolekin" />
       <SkemaSection />
       <PeluangSection />
       <TeamSection variant="kolekin" :members="team" />

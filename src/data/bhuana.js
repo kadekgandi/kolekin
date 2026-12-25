@@ -5,7 +5,7 @@ import filosofiImg from '@/assets/images/filosofi-bhuana.jpg'
 
 export const navLinks = [
   { label: 'Tentang', hash: '#tentang' },
-  { label: 'Visi Misi', hash: '#visimisi' },
+  { label: 'Misi', hash: '#misi' },
   { label: 'Unit Bisnis', hash: '#unit' },
   { label: 'Tim', hash: '#tim' },
 ]
@@ -78,7 +78,7 @@ export const footer = {
       links: [
         { label: '← Kembali ke Kolekin', to: { name: 'kolekin' } },
         { label: 'Tentang Kami', to: { name: 'pt-bhuana', hash: '#tentang' } },
-        { label: 'Visi & Misi', to: { name: 'pt-bhuana', hash: '#visimisi' } },
+        { label: 'Misi', to: { name: 'pt-bhuana', hash: '#misi' } },
         { label: 'Unit Bisnis', to: { name: 'pt-bhuana', hash: '#unit' } },
         { label: 'Struktur Tim', to: { name: 'pt-bhuana', hash: '#tim' } },
       ],

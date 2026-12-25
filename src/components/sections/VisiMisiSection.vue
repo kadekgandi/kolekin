@@ -1,37 +1,21 @@
 <script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
+defineProps({
   id: { type: String, default: 'visimisi' },
-  variant: { type: String, default: 'kolekin' },
   /** Lihat data/visiMisi.js */
   lines: { type: Array, required: true },
   bands: { type: Array, required: true },
 })
 
-const THEMES = {
-  kolekin: {
-    wrap: 'bg-brand-sky text-brand-navy',
-    pattern: 'batik-mega-dark opacity-[0.09]',
-    eyebrow: 'text-brand-navy/75',
-    heading: 'text-brand-navy',
-    light: 'text-brand-navy/65',
-    accent: '',
-    bar: 'bg-brand-espressoDark text-white/80',
-    barLabel: 'text-brand-gold',
-  },
-  bhuana: {
-    wrap: 'bg-brand-navy text-white',
-    pattern: 'batik-mega-light opacity-[0.08]',
-    eyebrow: 'text-brand-sky',
-    heading: 'text-white',
-    light: 'text-white/60',
-    accent: 'text-brand-sky',
-    bar: 'bg-brand-navyDeep',
-    barLabel: 'text-brand-sky',
-  },
+// Tema warna (khusus halaman Kolekin)
+const theme = {
+  wrap: 'bg-brand-sky text-brand-navy',
+  pattern: 'batik-mega-dark opacity-[0.09]',
+  eyebrow: 'text-brand-navy/75',
+  heading: 'text-brand-navy',
+  light: 'text-brand-navy/65',
+  bar: 'bg-brand-espressoDark text-white/80',
+  barLabel: 'text-brand-gold',
 }
-const theme = computed(() => THEMES[props.variant])
 </script>
 
 <template>
@@ -46,7 +30,7 @@ const theme = computed(() => THEMES[props.variant])
             <template v-for="(line, i) in lines" :key="i">
               <template v-for="(part, j) in line" :key="j">
                 <span
-                  :class="[part.light ? `font-light ${theme.light}` : 'font-black', part.accent ? theme.accent : '']"
+                  :class="part.light ? `font-light ${theme.light}` : 'font-black'"
                 >{{ part.t }}</span>{{ ' ' }}
               </template>
               <br v-if="i < lines.length - 1" class="hidden sm:block" />

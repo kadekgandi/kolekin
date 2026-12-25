@@ -10,7 +10,7 @@ const routes = [
     path: '/',
     name: 'kolekin',
     component: () => import('@/views/KolekinView.vue'),
-    meta: { title: 'Kolekin — Unit Bisnis PT Bhuana Enviro Solusi' },
+    meta: { title: 'Kolekin Solusi Sampahmu' },
   },
   {
     path: '/pt-bhuana',

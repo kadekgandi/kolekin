@@ -1,7 +1,12 @@
 <script setup>
 import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
-import { hero, images } from '@/data/kolekin'
+import { hero as heroRaw, images } from '@/data/kolekin'
 import { WA_MESSAGES, whatsappLink } from '@/data/site'
+import { useCopy, useLocalized } from '@/i18n'
+
+const hero = useLocalized(heroRaw)
+const waMessages = useLocalized(WA_MESSAGES)
+const ui = useCopy()
 </script>
 
 <template>
@@ -17,16 +22,16 @@ import { WA_MESSAGES, whatsappLink } from '@/data/site'
             :to="{ name: 'kolekin', hash: '#skema' }"
             class="inline-flex items-center justify-center bg-brand-espresso hover:bg-brand-espressoDark text-white font-bold text-sm px-6 py-3 rounded shadow-md transition-colors"
           >
-            Lihat Skema Kami
+            {{ ui.hero.viewScheme }}
           </RouterLink>
           <a
-            :href="whatsappLink(WA_MESSAGES.kolekin)"
+            :href="whatsappLink(waMessages.kolekin)"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-cream text-brand-espresso font-bold text-sm px-5 py-3 rounded shadow-sm transition-colors"
           >
             <IconWhatsApp class="w-4 h-4 text-brand-gold shrink-0" />
-            <span>Konsultasi Sampahmu</span>
+            <span>{{ ui.hero.consult }}</span>
           </a>
         </div>
       </div>

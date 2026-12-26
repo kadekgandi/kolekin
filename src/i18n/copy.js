@@ -1,0 +1,68 @@
+// Teks antarmuka (tombol, label, form, footer) — dua bahasa.
+import { L } from './core'
+
+export const copy = {
+  header: {
+    contact: L('Hubungi Kami', 'Contact Us'),
+    mainNav: L('Navigasi utama', 'Main navigation'),
+    openMenu: L('Buka menu', 'Open menu'),
+    closeMenu: L('Tutup menu', 'Close menu'),
+    langLabel: L('Bahasa', 'Language'),
+  },
+  hero: {
+    viewScheme: L('Lihat Skema Kami', 'See Our Schemes'),
+    consult: L('Konsultasi Sampahmu', 'Consult About Your Waste'),
+    viewUnits: L('Lihat Unit Bisnis', 'See Our Business Units'),
+    freeConsult: L('Konsultasi Gratis', 'Free Consultation'),
+  },
+  team: {
+    title: L('Struktur Tim', 'Our Team'),
+    photo: L('Foto', 'Photo'),
+  },
+  visiMisi: {
+    vision: L('Visi', 'Vision'),
+    mission: L('Misi', 'Mission'),
+  },
+  misiBhuana: {
+    eyebrow: L('Misi · Mission', 'Mission'),
+    srOnly: L('Misi, akronim ', 'Mission, acronym '),
+    intro: L(
+      'Setiap huruf mewakili satu pilar strategis yang memandu langkah PT Bhuana Enviro Solusi.',
+      'Each letter represents one strategic pillar that guides PT Bhuana Enviro Solusi.',
+    ),
+  },
+  footer: {
+    kolekinSuffix: L(', unit bisnis PT Bhuana Enviro Solusi', ', a business unit of PT Bhuana Enviro Solusi'),
+    contactTitle: L('Hubungi Kami', 'Contact Us'),
+    whatsapp: L('WhatsApp', 'WhatsApp'),
+    email: L('Email', 'Email'),
+    location: L('Lokasi', 'Location'),
+    terms: L('Syarat & Ketentuan', 'Terms & Conditions'),
+    privacy: L('Kebijakan Privasi', 'Privacy Policy'),
+  },
+  modal: {
+    title: L('Hubungi {brand}', 'Contact {brand}'),
+    official: L('Kontak resmi:', 'Official contact:'),
+    nameLabel: L('Nama / Nama Usaha', 'Name / Business name'),
+    namePh: L('Contoh: Villa Indah Lovina', 'e.g. Villa Indah Lovina'),
+    contactLabel: L('Nomor WhatsApp / Email', 'WhatsApp number / Email'),
+    contactPh: L('08xx-xxxx-xxxx atau email@usaha.com', '08xx-xxxx-xxxx or email@business.com'),
+    messageLabel: L('Pesan / Kebutuhan', 'Message / Needs'),
+    messagePh: L(
+      'Tuliskan estimasi volume minyak jelantah, sisa makanan, atau konsultasi yang dibutuhkan...',
+      'Describe your estimated volume of used cooking oil, food waste, or the consultation you need...',
+    ),
+    cancel: L('Batal', 'Cancel'),
+    send: L('Kirim Pesan', 'Send Message'),
+    sending: L('Mengirim…', 'Sending…'),
+    close: L('Tutup', 'Close'),
+    success: L(
+      'Terima kasih, {name}! Permintaan ke {brand} sudah tersimpan secara lokal (mode pratinjau).',
+      'Thank you, {name}! Your request to {brand} has been saved locally (preview mode).',
+    ),
+    error: L(
+      'Pesan belum terkirim. Periksa koneksi Anda, lalu coba lagi.',
+      'Your message could not be sent. Please check your connection and try again.',
+    ),
+  },
+}

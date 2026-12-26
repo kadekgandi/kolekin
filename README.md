@@ -37,7 +37,8 @@ src/
 │  ├─ common/         ToastNotice
 │  └─ icons/          ikon SVG (WhatsApp, Instagram, dll.)
 ├─ composables/       useContactModal, useToast, useInView
-├─ data/              SEMUA teks & konten ada di sini (site, kolekin, bhuana, team, visiMisi)
+├─ data/              SEMUA teks & konten ada di sini (site, kolekin, bhuana, team, visiMisi, misiBhuana)
+├─ i18n/              core.js (mesin dua bahasa), copy.js (teks tombol/form/footer)
 ├─ services/          contact.js  ← tempat menyambung ke backend nanti
 ├─ router/            index.js
 └─ views/             KolekinView, BhuanaView
@@ -45,11 +46,33 @@ src/
 
 ## Mengubah konten
 
-- **Teks, daftar skema, data grafik, tim** → file di `src/data/`. Tidak perlu menyentuh komponen.
+- **Teks, daftar skema, data grafik, tim** → file di `src/data/` (tulis dengan `L(id, en)`, lihat bagian dua bahasa). Tidak perlu menyentuh komponen.
 - **Nomor WhatsApp, email, lokasi, pesan WA otomatis** → `src/data/site.js`.
 - **Warna merek** → `tailwind.config.js` (`brand.*`).
 - **Foto anggota tim** → taruh file di `src/assets/images/`, import di `src/data/team.js`.
   Isi `photo: null` untuk menampilkan placeholder "Foto".
+
+## Dua bahasa (ID default, EN opsional)
+
+- Pengunjung pertama selalu melihat **Bahasa Indonesia**. Bahasa browser tidak dipakai untuk menebak.
+- Tombol **ID | EN** ada di header. Pilihan disimpan di perangkat pengunjung (`localStorage`),
+  jadi kunjungan berikutnya mengikuti pilihan terakhir. Tautan `https://situsanda/?lang=en` membuka versi Inggris.
+- Judul tab dan meta description juga ikut berganti.
+- **Akronim BHUANA** (Build, Harmonize, Unlock, Accelerate, Navigate, Amplify) tetap berbahasa Inggris di kedua bahasa.
+  Di versi Indonesia padanannya (Bangun, Harmonisasi, ...) tampil kecil di sampingnya.
+
+**Menambah / mengubah teks:** setiap teks ditulis `L('teks Indonesia', 'English text')`:
+
+```js
+import { L } from '@/i18n'
+export const cta = { title: L('Mulai bersama Kolekin', 'Start with Kolekin') }
+```
+
+- Teks konten ada di `src/data/*.js`; teks tombol/form/footer di `src/i18n/copy.js`.
+- Di komponen: `const c = useLocalized(dataMentah)` (data) atau `const ui = useCopy()` (teks antarmuka).
+- Teks tanpa `L(...)` (nama orang, nama merek, class Tailwind, URL) tidak diterjemahkan.
+- Untuk menambah bahasa ketiga, tambahkan kode bahasa di `LOCALES` (`src/i18n/core.js`), isi argumen ketiga pada `L(...)`,
+  dan tambahkan tombolnya di `LanguageSwitch.vue`.
 
 ## Yang masih perlu diisi / diganti
 

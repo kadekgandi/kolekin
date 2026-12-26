@@ -1,7 +1,12 @@
 <script setup>
 import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
-import { hero, images } from '@/data/bhuana'
+import { hero as heroRaw, images } from '@/data/bhuana'
 import { WA_MESSAGES, whatsappLink } from '@/data/site'
+import { useCopy, useLocalized } from '@/i18n'
+
+const hero = useLocalized(heroRaw)
+const waMessages = useLocalized(WA_MESSAGES)
+const ui = useCopy()
 </script>
 
 <template>
@@ -23,16 +28,16 @@ import { WA_MESSAGES, whatsappLink } from '@/data/site'
             :to="{ name: 'pt-bhuana', hash: '#unit' }"
             class="inline-flex items-center justify-center bg-brand-navy hover:bg-brand-blueMid text-white font-bold text-sm px-6 py-3 rounded shadow-md transition-colors"
           >
-            Lihat Unit Bisnis
+            {{ ui.hero.viewUnits }}
           </RouterLink>
           <a
-            :href="whatsappLink(WA_MESSAGES.bhuanaHero)"
+            :href="whatsappLink(waMessages.bhuanaHero)"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-ice text-brand-navy font-bold text-sm px-5 py-3 rounded shadow-sm transition-colors"
           >
             <IconWhatsApp class="w-4 h-4 text-brand-blueBright shrink-0" />
-            <span>Konsultasi Gratis</span>
+            <span>{{ ui.hero.freeConsult }}</span>
           </a>
         </div>
       </div>

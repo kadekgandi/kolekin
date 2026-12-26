@@ -17,11 +17,19 @@ import { about, bannerAlt, cta, features, footer, images, navLinks } from '@/dat
 import { misiKolekin, visiLines } from '@/data/visiMisi'
 import { team } from '@/data/team'
 import { BRANDS, WA_MESSAGES } from '@/data/site'
+import { useCopy, useLocalized } from '@/i18n'
+
+// Semua teks dipilih sesuai bahasa aktif (reaktif saat tombol ID/EN ditekan)
+const c = useLocalized({ about, bannerAlt, cta, features, footer, images, navLinks })
+const visiMisi = useLocalized({ visiLines, misiKolekin })
+const people = useLocalized(team)
+const waMessages = useLocalized(WA_MESSAGES)
+const ui = useCopy()
 </script>
 
 <template>
   <div>
-    <SiteHeader variant="kolekin" route-name="kolekin" :links="navLinks">
+    <SiteHeader variant="kolekin" route-name="kolekin" :links="c.navLinks">
       <template #brand>
         <img :src="logo" alt="Kolekin" class="h-8 sm:h-9 w-auto" />
       </template>
@@ -29,25 +37,25 @@ import { BRANDS, WA_MESSAGES } from '@/data/site'
 
     <main>
       <KolekinHero />
-      <FeatureStrip :items="features" />
-      <AboutSection id="tentang" variant="kolekin" cover v-bind="about" />
-      <ImageBanner :src="images.banner" :alt="bannerAlt" bg-class="bg-brand-espressoDark" />
-      <VisiMisiSection :lines="visiLines" :bands="misiKolekin" />
+      <FeatureStrip :items="c.features" />
+      <AboutSection id="tentang" variant="kolekin" cover v-bind="c.about" />
+      <ImageBanner :src="c.images.banner" :alt="c.bannerAlt" bg-class="bg-brand-espressoDark" />
+      <VisiMisiSection :lines="visiMisi.visiLines" :bands="visiMisi.misiKolekin" />
       <SkemaSection />
       <PeluangSection />
-      <TeamSection variant="kolekin" :members="team" />
-      <CtaStrip variant="kolekin" :title="cta.title" />
+      <TeamSection variant="kolekin" :members="people" />
+      <CtaStrip variant="kolekin" :title="c.cta.title" />
       <div class="palette-bar"></div>
       <ParentCompanySection />
     </main>
 
     <SiteFooter
       variant="kolekin"
-      :description="footer.description"
-      :columns="footer.columns"
-      :wa-message="WA_MESSAGES.kolekin"
+      :description="c.footer.description"
+      :columns="c.footer.columns"
+      :wa-message="waMessages.kolekin"
       :brand-name="BRANDS.kolekin"
-      brand-suffix=", unit bisnis PT Bhuana Enviro Solusi"
+      :brand-suffix="ui.footer.kolekinSuffix"
     >
       <template #brand>
         <img :src="logo" alt="Kolekin" class="h-9 w-auto" />

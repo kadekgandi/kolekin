@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useContactModal } from '@/composables/useContactModal'
-import { BRANDS, EMAIL_PLACEHOLDER, PHONE_PLACEHOLDER } from '@/data/site'
+import { BRANDS, SITE_TEXT } from '@/data/site'
+import { useLocalized } from '@/i18n'
 
 const props = defineProps({
   variant: { type: String, default: 'kolekin' },
@@ -22,6 +23,7 @@ const THEMES = {
 }
 const theme = computed(() => THEMES[props.variant])
 const { openContact } = useContactModal()
+const site = useLocalized(SITE_TEXT)
 </script>
 
 <template>
@@ -30,8 +32,8 @@ const { openContact } = useContactModal()
       <h2 class="text-2xl sm:text-3xl font-black tracking-tight">{{ title }}</h2>
       <div class="text-sm font-semibold flex flex-col sm:items-end gap-1">
         <!-- TODO: ganti dengan nomor telepon & email resmi (data/site.js) -->
-        <button type="button" :class="theme.item" @click="openContact(theme.brand)">{{ PHONE_PLACEHOLDER }}</button>
-        <button type="button" :class="theme.item" @click="openContact(theme.brand)">{{ EMAIL_PLACEHOLDER }}</button>
+        <button type="button" :class="theme.item" @click="openContact(theme.brand)">{{ site.phone }}</button>
+        <button type="button" :class="theme.item" @click="openContact(theme.brand)">{{ site.email }}</button>
       </div>
     </div>
   </section>

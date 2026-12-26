@@ -4,17 +4,21 @@ import IconClose from '@/components/icons/IconClose.vue'
 import { useContactModal } from '@/composables/useContactModal'
 import { useToast } from '@/composables/useToast'
 import { sendContactMessage } from '@/services/contact'
-import { BRANDS, EMAIL_PLACEHOLDER, MODAL_COPY, PHONE_PLACEHOLDER } from '@/data/site'
+import { BRANDS, MODAL_COPY, SITE_TEXT } from '@/data/site'
+import { fmt, useCopy, useLocalized } from '@/i18n'
 
 const { state, closeContact } = useContactModal()
 const { showToast } = useToast()
+const ui = useCopy()
+const site = useLocalized(SITE_TEXT)
+const modalCopy = useLocalized(MODAL_COPY)
 
 const form = reactive({ name: '', contact: '', message: '' })
 const submitting = ref(false)
 const nameInput = ref(null)
 
 const isBhuana = computed(() => state.brand === BRANDS.bhuana)
-const subtitle = computed(() => MODAL_COPY[state.brand] ?? MODAL_COPY[BRANDS.kolekin])
+const subtitle = computed(() => modalCopy.value[state.brand] ?? modalCopy.value[BRANDS.kolekin])
 
 const headerClass = computed(() => (isBhuana.value ? 'bg-brand-navy' : 'bg-brand-espresso'))
 const submitClass = computed(() =>
@@ -32,9 +36,9 @@ async function submit() {
     const brand = state.brand
     Object.assign(form, { name: '', contact: '', message: '' })
     closeContact()
-    showToast(`Terima kasih, ${name}! Permintaan ke ${brand} sudah tersimpan secara lokal (mode pratinjau).`)
+    showToast(fmt(ui.value.modal.success, { name, brand }))
   } catch {
-    showToast('Pesan belum terkirim. Periksa koneksi Anda, lalu coba lagi.')
+    showToast(ui.value.modal.error)
   } finally {
     submitting.value = false
   }
@@ -83,13 +87,13 @@ const inputClass =
       >
         <div class="px-6 py-4 text-white flex items-center justify-between" :class="headerClass">
           <div>
-            <h3 id="contact-modal-title" class="font-bold text-lg">Hubungi {{ state.brand }}</h3>
+            <h3 id="contact-modal-title" class="font-bold text-lg">{{ fmt(ui.modal.title, { brand: state.brand }) }}</h3>
             <p class="text-xs text-white/80">{{ subtitle }}</p>
           </div>
           <button
             type="button"
             class="p-1.5 rounded-full hover:bg-white/15 transition-colors"
-            aria-label="Tutup"
+            :aria-label="ui.modal.close"
             @click="closeContact"
           >
             <IconClose class="w-5 h-5" />
@@ -98,11 +102,11 @@ const inputClass =
 
         <form class="p-6 space-y-4" @submit.prevent="submit">
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
-            Kontak resmi: <strong>{{ PHONE_PLACEHOLDER }}</strong> &bull; <strong>{{ EMAIL_PLACEHOLDER }}</strong>
+            {{ ui.modal.official }} <strong>{{ site.phone }}</strong> &bull; <strong>{{ site.email }}</strong>
           </div>
 
           <div>
-            <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama / Nama Usaha</label>
+            <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.nameLabel }}</label>
             <input
               id="contact-name"
               ref="nameInput"
@@ -110,29 +114,29 @@ const inputClass =
               type="text"
               required
               autocomplete="name"
-              placeholder="Contoh: Villa Indah Lovina"
+              :placeholder="ui.modal.namePh"
               :class="inputClass"
             />
           </div>
           <div>
-            <label for="contact-phone" class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp / Email</label>
+            <label for="contact-phone" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.contactLabel }}</label>
             <input
               id="contact-phone"
               v-model="form.contact"
               type="text"
               required
-              placeholder="08xx-xxxx-xxxx atau email@usaha.com"
+              :placeholder="ui.modal.contactPh"
               :class="inputClass"
             />
           </div>
           <div>
-            <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">Pesan / Kebutuhan</label>
+            <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.messageLabel }}</label>
             <textarea
               id="contact-message"
               v-model="form.message"
               rows="3"
               required
-              placeholder="Tuliskan estimasi volume minyak jelantah, sisa makanan, atau konsultasi yang dibutuhkan..."
+              :placeholder="ui.modal.messagePh"
               :class="inputClass"
             ></textarea>
           </div>
@@ -143,7 +147,7 @@ const inputClass =
               class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
               @click="closeContact"
             >
-              Batal
+              {{ ui.modal.cancel }}
             </button>
             <button
               type="submit"
@@ -151,7 +155,7 @@ const inputClass =
               class="px-5 py-2 text-sm font-bold rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               :class="submitClass"
             >
-              {{ submitting ? 'Mengirim…' : 'Kirim Pesan' }}
+              {{ submitting ? ui.modal.sending : ui.modal.send }}
             </button>
           </div>
         </form>

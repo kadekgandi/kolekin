@@ -1,6 +1,9 @@
 <script setup>
 import IconArrowRight from '@/components/icons/IconArrowRight.vue'
-import { parent } from '@/data/kolekin'
+import { parent as parentRaw } from '@/data/kolekin'
+import { useLocalized } from '@/i18n'
+
+const parent = useLocalized(parentRaw)
 </script>
 
 <template>

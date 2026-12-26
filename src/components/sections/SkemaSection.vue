@@ -1,5 +1,8 @@
 <script setup>
-import { skema } from '@/data/kolekin'
+import { skema as skemaRaw } from '@/data/kolekin'
+import { useLocalized } from '@/i18n'
+
+const skema = useLocalized(skemaRaw)
 </script>
 
 <template>

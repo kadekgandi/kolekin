@@ -7,14 +7,15 @@ import IconTikTok from '@/components/icons/IconTikTok.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 import IconPin from '@/components/icons/IconPin.vue'
 import { useContactModal } from '@/composables/useContactModal'
-import { BRANDS, EMAIL_PLACEHOLDER, LOCATION, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
+import { BRANDS, LOCATION, SITE_TEXT, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
+import { useCopy, useLocalized } from '@/i18n'
 
 const props = defineProps({
   variant: { type: String, default: 'kolekin' },
   description: { type: String, required: true },
   /** [{ title, links: [{ label, to }] }] — dua kolom tautan */
   columns: { type: Array, required: true },
-  /** Pesan awal WhatsApp */
+  /** Pesan awal WhatsApp (sudah sesuai bahasa) */
   waMessage: { type: String, required: true },
   /** Nama merek di baris hak cipta */
   brandName: { type: String, required: true },
@@ -44,6 +45,8 @@ const theme = computed(() => THEMES[props.variant])
 const year = new Date().getFullYear()
 
 const { openContact } = useContactModal()
+const ui = useCopy()
+const site = useLocalized(SITE_TEXT)
 
 // TODO: ganti dengan tautan akun resmi (href) begitu tersedia.
 // Sekarang tombol-tombol ini membuka modal kontak, sama seperti draft awal.
@@ -95,7 +98,7 @@ const socials = [
 
         <!-- Kolom kontak -->
         <div class="lg:col-span-3">
-          <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Hubungi Kami</h3>
+          <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-white">{{ ui.footer.contactTitle }}</h3>
           <ul class="mt-5 space-y-4">
             <li>
               <a :href="whatsappLink(waMessage)" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 group">
@@ -103,7 +106,7 @@ const socials = [
                   <IconWhatsApp class="w-4 h-4" />
                 </span>
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">WhatsApp</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">{{ ui.footer.whatsapp }}</p>
                   <p class="text-sm font-medium text-white transition-colors" :class="theme.groupText">{{ WHATSAPP_DISPLAY }}</p>
                 </div>
               </a>
@@ -114,8 +117,8 @@ const socials = [
                   <IconMail class="w-4 h-4" />
                 </span>
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">Email</p>
-                  <p class="text-sm font-medium text-white transition-colors" :class="theme.groupText">{{ EMAIL_PLACEHOLDER }}</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">{{ ui.footer.email }}</p>
+                  <p class="text-sm font-medium text-white transition-colors" :class="theme.groupText">{{ site.email }}</p>
                 </div>
               </button>
             </li>
@@ -124,7 +127,7 @@ const socials = [
                 <IconPin class="w-4 h-4" />
               </span>
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">Lokasi</p>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">{{ ui.footer.location }}</p>
                 <p class="text-sm font-medium text-white">{{ LOCATION }}</p>
               </div>
             </li>
@@ -141,8 +144,8 @@ const socials = [
         </p>
         <div class="flex items-center gap-5">
           <!-- TODO: arahkan ke halaman Syarat & Ketentuan / Kebijakan Privasi saat sudah ada -->
-          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">Syarat &amp; Ketentuan</button>
-          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">Kebijakan Privasi</button>
+          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">{{ ui.footer.terms }}</button>
+          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">{{ ui.footer.privacy }}</button>
         </div>
       </div>
     </div>

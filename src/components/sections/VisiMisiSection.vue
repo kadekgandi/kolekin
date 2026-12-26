@@ -1,4 +1,7 @@
 <script setup>
+import { useCopy } from '@/i18n'
+
+const ui = useCopy()
 defineProps({
   id: { type: String, default: 'visimisi' },
   /** Lihat data/visiMisi.js */
@@ -25,7 +28,7 @@ const theme = {
       <div aria-hidden="true" class="pointer-events-none absolute inset-0" :class="theme.pattern"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div class="max-w-5xl">
-          <span class="text-xs font-bold uppercase tracking-[0.2em]" :class="theme.eyebrow">Visi</span>
+          <span class="text-xs font-bold uppercase tracking-[0.2em]" :class="theme.eyebrow">{{ ui.visiMisi.vision }}</span>
           <h2 class="mt-4 text-2xl sm:text-4xl lg:text-5xl uppercase leading-[1.08] tracking-tight" :class="theme.heading">
             <template v-for="(line, i) in lines" :key="i">
               <template v-for="(part, j) in line" :key="j">
@@ -43,7 +46,7 @@ const theme = {
     <!-- Label Misi -->
     <div class="py-3" :class="theme.bar">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <span class="text-xs font-bold uppercase tracking-[0.25em]" :class="theme.barLabel">Misi</span>
+        <span class="text-xs font-bold uppercase tracking-[0.25em]" :class="theme.barLabel">{{ ui.visiMisi.mission }}</span>
       </div>
     </div>
 

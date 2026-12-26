@@ -1,21 +1,28 @@
 // Visi & Misi halaman Kolekin. (Halaman PT Bhuana memakai misi akronim: data/misiBhuana.js)
+import { L } from '@/i18n'
+
 // Visi: tiap baris = array potongan teks. light = teks tipis.
 export const visiLines = [
-  [{ t: 'Menjadi', light: true }, { t: 'penggerak utama' }],
-  [{ t: 'dalam mengubah', light: true }, { t: 'tantangan limbah global' }],
-  [{ t: 'menjadi', light: true }, { t: 'ekosistem ekonomi' }],
-  [{ t: 'yang', light: true }, { t: 'berkelanjutan' }, { t: 'dan', light: true }, { t: 'bernilai tinggi' }],
-  [{ t: 'melalui', light: true }, { t: 'inovasi kreatif.' }],
+  [{ t: L('Menjadi', 'To be the'), light: true }, { t: L('penggerak utama', 'leading driver') }],
+  [{ t: L('dalam mengubah', 'in transforming'), light: true }, { t: L('tantangan limbah global', 'the global waste challenge') }],
+  [{ t: L('menjadi', 'into an'), light: true }, { t: L('ekosistem ekonomi', 'economic ecosystem') }],
+  [
+    { t: L('yang', 'that is'), light: true },
+    { t: L('berkelanjutan', 'sustainable') },
+    { t: L('dan', 'and'), light: true },
+    { t: L('bernilai tinggi', 'high-value') },
+  ],
+  [{ t: L('melalui', 'through'), light: true }, { t: L('inovasi kreatif.', 'creative innovation.') }],
 ]
 
-// Isi 6 misi Kolekin
+// Isi 6 misi Kolekin: [judul, kalimat lanjutan]
 const misi = [
-  ['Membangun', 'unit bisnis kreatif yang mengubah limbah terabaikan menjadi usaha bernilai.'],
-  ['Menyelaraskan', 'pelestarian lingkungan dengan manfaat ekonomi bagi masyarakat dan mitra.'],
-  ['Menggali', 'nilai tersembunyi dari limbah lewat riset dan pengembangan berkelanjutan.'],
-  ['Mempercepat', 'praktik sirkular dengan pengelolaan limbah yang mudah, menarik, dan menguntungkan.'],
-  ['Menjawab', 'masalah lingkungan yang rumit dengan solusi yang lincah dan tidak biasa.'],
-  ['Memperluas', 'dampak yang terukur, dari rumah tangga hingga rantai pasok industri nasional.'],
+  [L('Membangun', 'Build'), L('unit bisnis kreatif yang mengubah limbah terabaikan menjadi usaha bernilai.', 'creative business units that turn overlooked waste into valuable ventures.')],
+  [L('Menyelaraskan', 'Harmonize'), L('pelestarian lingkungan dengan manfaat ekonomi bagi masyarakat dan mitra.', 'environmental preservation with economic benefits for communities and partners.')],
+  [L('Menggali', 'Unlock'), L('nilai tersembunyi dari limbah lewat riset dan pengembangan berkelanjutan.', 'hidden value in waste through continuous research and development.')],
+  [L('Mempercepat', 'Accelerate'), L('praktik sirkular dengan pengelolaan limbah yang mudah, menarik, dan menguntungkan.', 'circular practices with waste management that is easy, engaging, and rewarding.')],
+  [L('Menjawab', 'Navigate'), L('masalah lingkungan yang rumit dengan solusi yang lincah dan tidak biasa.', 'complex environmental problems with agile, unconventional solutions.')],
+  [L('Memperluas', 'Amplify'), L('dampak yang terukur, dari rumah tangga hingga rantai pasok industri nasional.', 'measurable impact, from households to national industrial supply chains.')],
 ]
 
 // Gaya tiap band per tema. Semua class ditulis utuh supaya terbaca Tailwind.
@@ -28,12 +35,9 @@ const kolekinStyle = [
   { bg: 'bg-brand-sand', pattern: 'batik-sido-dark opacity-[0.08]', titleClass: 'uppercase text-brand-espresso', numClass: 'text-brand-espresso/40', textClass: 'text-brand-espresso/90' },
 ]
 
-const build = (styles) =>
-  misi.map(([title, text], i) => ({
-    no: String(i + 1).padStart(2, '0'),
-    title,
-    text,
-    ...styles[i],
-  }))
-
-export const misiKolekin = build(kolekinStyle)
+export const misiKolekin = misi.map(([title, text], i) => ({
+  no: String(i + 1).padStart(2, '0'),
+  title,
+  text,
+  ...kolekinStyle[i],
+}))

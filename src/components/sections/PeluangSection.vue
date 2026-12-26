@@ -1,6 +1,9 @@
 <script setup>
 import { useInView } from '@/composables/useInView'
-import { images, peluang } from '@/data/kolekin'
+import { images, peluang as peluangRaw } from '@/data/kolekin'
+import { useLocalized } from '@/i18n'
+
+const peluang = useLocalized(peluangRaw)
 
 // Batang grafik terisi saat kartu pertama kali terlihat di layar
 const { target, visible } = useInView(0.3)

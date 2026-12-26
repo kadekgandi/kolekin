@@ -2,6 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import IconMenu from '@/components/icons/IconMenu.vue'
+import LanguageSwitch from '@/components/layout/LanguageSwitch.vue'
+import { useCopy } from '@/i18n'
 import { useContactModal } from '@/composables/useContactModal'
 import { BRANDS } from '@/data/site'
 
@@ -39,6 +41,7 @@ const THEMES = {
 const theme = computed(() => THEMES[props.variant])
 
 const route = useRoute()
+const ui = useCopy()
 const { openContact } = useContactModal()
 const menuOpen = ref(false)
 
@@ -69,7 +72,7 @@ function onBrandClick() {
         </RouterLink>
 
         <!-- Navigasi desktop -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-white/90" aria-label="Navigasi utama">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-white/90" :aria-label="ui.header.mainNav">
           <RouterLink
             v-if="backTo"
             :to="backTo.to"
@@ -89,19 +92,20 @@ function onBrandClick() {
           </RouterLink>
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitch :variant="variant" />
           <button
             type="button"
             class="hidden sm:inline-flex items-center justify-center font-bold text-sm px-4 py-2 rounded transition-colors shadow-sm"
             :class="theme.cta"
             @click="openContact(theme.brand)"
           >
-            Hubungi Kami
+            {{ ui.header.contact }}
           </button>
           <button
             type="button"
             class="md:hidden inline-flex items-center justify-center p-2 rounded text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-            :aria-label="menuOpen ? 'Tutup menu' : 'Buka menu'"
+            :aria-label="menuOpen ? ui.header.closeMenu : ui.header.openMenu"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
           >
@@ -136,7 +140,7 @@ function onBrandClick() {
           :class="theme.mobileCta"
           @click="openContact(theme.brand)"
         >
-          Hubungi Kami
+          {{ ui.header.contact }}
         </button>
       </div>
     </div>

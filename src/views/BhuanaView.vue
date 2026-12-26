@@ -10,35 +10,39 @@ import UnitsSection from '@/components/sections/UnitsSection.vue'
 import TeamSection from '@/components/sections/TeamSection.vue'
 import CtaStrip from '@/components/sections/CtaStrip.vue'
 
-import { about, bannerAlt, cta, filosofi, footer, images, navLinks, pillars } from '@/data/bhuana'
+import { about, backTo, bannerAlt, cta, filosofi, footer, images, navLinks, pillars } from '@/data/bhuana'
 import { team } from '@/data/team'
 import { BRANDS, WA_MESSAGES } from '@/data/site'
+import { useLocalized } from '@/i18n'
 
-const backTo = { label: '← Kolekin', mobileLabel: '← Kembali ke Kolekin', to: { name: 'kolekin' } }
+// Semua teks dipilih sesuai bahasa aktif (reaktif saat tombol ID/EN ditekan)
+const c = useLocalized({ about, backTo, bannerAlt, cta, filosofi, footer, images, navLinks, pillars })
+const people = useLocalized(team)
+const waMessages = useLocalized(WA_MESSAGES)
 </script>
 
 <template>
   <div>
-    <SiteHeader variant="bhuana" route-name="pt-bhuana" :links="navLinks" :back-to="backTo" />
+    <SiteHeader variant="bhuana" route-name="pt-bhuana" :links="c.navLinks" :back-to="c.backTo" />
 
     <main>
       <BhuanaHero />
       <div class="palette-bar-blue"></div>
-      <AboutSection id="tentang" variant="bhuana" :title="about.title" :paragraphs="about.paragraphs" :image="images.about" :image-alt="about.imageAlt" />
-      <ImageBanner :src="images.banner" :alt="bannerAlt" bg-class="bg-brand-ice" />
+      <AboutSection id="tentang" variant="bhuana" :title="c.about.title" :paragraphs="c.about.paragraphs" :image="c.images.about" :image-alt="c.about.imageAlt" />
+      <ImageBanner :src="c.images.banner" :alt="c.bannerAlt" bg-class="bg-brand-ice" />
       <MisiAcronymSection />
-      <AboutSection variant="bhuana" image-right :title="filosofi.title" :paragraphs="filosofi.paragraphs" :image="images.filosofi" :image-alt="filosofi.imageAlt" />
-      <FeatureStrip :items="pillars" />
+      <AboutSection variant="bhuana" image-right :title="c.filosofi.title" :paragraphs="c.filosofi.paragraphs" :image="c.images.filosofi" :image-alt="c.filosofi.imageAlt" />
+      <FeatureStrip :items="c.pillars" />
       <UnitsSection />
-      <TeamSection variant="bhuana" :members="team" />
-      <CtaStrip variant="bhuana" :title="cta.title" />
+      <TeamSection variant="bhuana" :members="people" />
+      <CtaStrip variant="bhuana" :title="c.cta.title" />
     </main>
 
     <SiteFooter
       variant="bhuana"
-      :description="footer.description"
-      :columns="footer.columns"
-      :wa-message="WA_MESSAGES.bhuanaFooter"
+      :description="c.footer.description"
+      :columns="c.footer.columns"
+      :wa-message="waMessages.bhuanaFooter"
       :brand-name="BRANDS.bhuana"
     >
       <template #brand>

@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { watch } from 'vue'
+import { L, locale, localize } from '@/i18n'
 
 // Tinggi header sticky (h-16 = 64px) — dipakai sebagai offset saat scroll ke anchor.
 const HEADER_OFFSET = 64
@@ -10,13 +12,25 @@ const routes = [
     path: '/',
     name: 'kolekin',
     component: () => import('@/views/KolekinView.vue'),
-    meta: { title: 'Kolekin Solusi Sampahmu' },
+    meta: {
+      title: L('Kolekin Solusi Sampahmu', 'Kolekin: Your Waste Solution'),
+      description: L(
+        'Kolekin: pengambilan minyak jelantah dan sisa makanan untuk vila, hotel, restoran, dan usaha kuliner di Bali. Unit bisnis PT Bhuana Enviro Solusi.',
+        'Kolekin: collection of used cooking oil and food waste for villas, hotels, restaurants, and food businesses in Bali. A business unit of PT Bhuana Enviro Solusi.',
+      ),
+    },
   },
   {
     path: '/pt-bhuana',
     name: 'pt-bhuana',
     component: () => import('@/views/BhuanaView.vue'),
-    meta: { title: 'PT Bhuana Enviro Solusi — Inovasi Pengelolaan Limbah' },
+    meta: {
+      title: L('PT Bhuana Enviro Solusi — Inovasi Pengelolaan Limbah', 'PT Bhuana Enviro Solusi — Waste Management Innovation'),
+      description: L(
+        'PT Bhuana Enviro Solusi: unit bisnis kreatif untuk pengelolaan limbah, didukung riset dan pengembangan.',
+        'PT Bhuana Enviro Solusi: creative business units for waste management, backed by research and development.',
+      ),
+    },
   },
   // Rute tak dikenal kembali ke beranda
   { path: '/:pathMatch(.*)*', redirect: { name: 'kolekin' } },
@@ -37,8 +51,17 @@ const router = createRouter({
   },
 })
 
-router.afterEach((to) => {
-  if (to.meta.title) document.title = to.meta.title
-})
+// Judul tab & meta description mengikuti halaman + bahasa aktif
+function applyMeta(route) {
+  if (typeof document === 'undefined') return
+  const meta = localize(route.meta, locale.value)
+  if (meta.title) document.title = meta.title
+  if (meta.description) {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
+  }
+}
+
+router.afterEach(applyMeta)
+watch(locale, () => applyMeta(router.currentRoute.value))
 
 export default router

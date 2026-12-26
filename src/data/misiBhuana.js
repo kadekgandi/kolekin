@@ -1,50 +1,69 @@
 // Misi PT Bhuana Enviro Solusi — akronim B-H-U-A-N-A (6 pilar strategis).
-// `en` disimpan untuk versi dwibahasa nanti; saat ini yang ditampilkan: id.
-
-export const misiIntro = 'Setiap huruf mewakili satu pilar strategis yang memandu langkah PT Bhuana Enviro Solusi.'
+// Singkatan & kata kunci SELALU bahasa Inggris (Build, Harmonize, ...), di kedua bahasa.
+// `alt` = padanan Indonesia, hanya ditampilkan di versi Indonesia.
+// Judul topik & deskripsi mengikuti bahasa yang dipilih.
+import { L } from '@/i18n'
 
 const pillars = [
   {
     letter: 'B',
-    keyword: ['Build', 'Bangun'],
-    topic: 'Ekonomi Sirkular & Unit Usaha Kreatif',
-    id: 'Bangun unit-unit usaha kreatif yang terspesialisasi untuk mengubah aliran limbah yang terabaikan menjadi bisnis komersial yang berdaya saing.',
-    en: 'Build specialized, creative business units that turn overlooked waste streams into viable commercial ventures.',
+    keyword: 'Build',
+    alt: L('Bangun', null),
+    topic: L('Ekonomi Sirkular & Unit Usaha Kreatif', 'Circular Economy & Creative Business Units'),
+    text: L(
+      'Bangun unit-unit usaha kreatif yang terspesialisasi untuk mengubah aliran limbah yang terabaikan menjadi bisnis komersial yang berdaya saing.',
+      'Build specialized, creative business units that turn overlooked waste streams into viable commercial ventures.',
+    ),
   },
   {
     letter: 'H',
-    keyword: ['Harmonize', 'Harmonisasi'],
-    topic: 'Ekosistem & Kesejahteraan',
-    id: 'Harmonisasi kelestarian lingkungan dengan manfaat ekonomi yang inklusif melalui skema saling menguntungkan (trade-off) bagi masyarakat dan mitra.',
-    en: 'Harmonize environmental preservation with inclusive economic benefits through mutually rewarding schemes for communities and partners.',
+    keyword: 'Harmonize',
+    alt: L('Harmonisasi', null),
+    topic: L('Ekosistem & Kesejahteraan', 'Ecosystem & Well-being'),
+    text: L(
+      'Harmonisasi kelestarian lingkungan dengan manfaat ekonomi yang inklusif melalui skema saling menguntungkan (trade-off) bagi masyarakat dan mitra.',
+      'Harmonize environmental preservation with inclusive economic benefits through mutually rewarding schemes for communities and partners.',
+    ),
   },
   {
     letter: 'U',
-    keyword: ['Unlock', 'Ungkap'],
-    topic: 'Nilai Ekonomi Melalui R&D',
-    id: 'Ungkap dan gali nilai ekonomi serta fungsi baru dari limbah melalui Riset dan Pengembangan (R&D) yang berkelanjutan dan berbasis data.',
-    en: 'Unlock untapped economic and functional value from waste through continuous, evidence-based Research and Development (R&D).',
+    keyword: 'Unlock',
+    alt: L('Ungkap', null),
+    topic: L('Nilai Ekonomi Melalui R&D', 'Economic Value Through R&D'),
+    text: L(
+      'Ungkap dan gali nilai ekonomi serta fungsi baru dari limbah melalui Riset dan Pengembangan (R&D) yang berkelanjutan dan berbasis data.',
+      'Unlock untapped economic and functional value from waste through continuous, evidence-based Research and Development (R&D).',
+    ),
   },
   {
     letter: 'A',
-    keyword: ['Accelerate', 'Akselerasi'],
-    topic: 'Transisi & Partisipasi Publik',
-    id: 'Akselerasi partisipasi publik dan transisi industri menuju praktik ekonomi sirkular dengan menghadirkan pengelolaan limbah yang mudah, menarik, dan menguntungkan.',
-    en: 'Accelerate public participation and industry transition toward circular practices by making waste management accessible, engaging, and rewarding.',
+    keyword: 'Accelerate',
+    alt: L('Akselerasi', null),
+    topic: L('Transisi & Partisipasi Publik', 'Transition & Public Participation'),
+    text: L(
+      'Akselerasi partisipasi publik dan transisi industri menuju praktik ekonomi sirkular dengan menghadirkan pengelolaan limbah yang mudah, menarik, dan menguntungkan.',
+      'Accelerate public participation and industry transition toward circular practices by making waste management accessible, engaging, and rewarding.',
+    ),
   },
   {
     letter: 'N',
-    keyword: ['Navigate', 'Navigasi'],
-    topic: 'Inovasi Berkelanjutan & Talenta',
-    id: 'Navigasi berbagai persoalan lingkungan yang kompleks menggunakan solusi adaptif dan out-of-the-box yang melampaui model pengelolaan limbah konvensional.',
-    en: 'Navigate complex environmental problems with agile, out-of-the-box solutions that outperform conventional waste management models.',
+    keyword: 'Navigate',
+    alt: L('Navigasi', null),
+    topic: L('Inovasi Berkelanjutan & Talenta', 'Sustainable Innovation & Talent'),
+    text: L(
+      'Navigasi berbagai persoalan lingkungan yang kompleks menggunakan solusi adaptif dan out-of-the-box yang melampaui model pengelolaan limbah konvensional.',
+      'Navigate complex environmental problems with agile, out-of-the-box solutions that outperform conventional waste management models.',
+    ),
   },
   {
     letter: 'A',
-    keyword: ['Amplify', 'Amplifikasi'],
-    topic: 'Dampak Skala Luas',
-    id: 'Amplifikasi dampak lingkungan dan sosial yang terukur di seluruh sektor—mulai dari skala rumah tangga hingga rantai pasok industri nasional.',
-    en: 'Amplify measurable environmental and social impact across every sector—from households to national industrial supply chains.',
+    keyword: 'Amplify',
+    alt: L('Amplifikasi', null),
+    topic: L('Dampak Skala Luas', 'Large-Scale Impact'),
+    text: L(
+      'Amplifikasi dampak lingkungan dan sosial yang terukur di seluruh sektor—mulai dari skala rumah tangga hingga rantai pasok industri nasional.',
+      'Amplify measurable environmental and social impact across every sector—from households to national industrial supply chains.',
+    ),
   },
 ]
 

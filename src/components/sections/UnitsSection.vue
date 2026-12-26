@@ -1,5 +1,8 @@
 <script setup>
-import { units } from '@/data/bhuana'
+import { units as unitsRaw } from '@/data/bhuana'
+import { useLocalized } from '@/i18n'
+
+const units = useLocalized(unitsRaw)
 </script>
 
 <template>

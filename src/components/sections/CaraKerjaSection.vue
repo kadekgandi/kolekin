@@ -1,8 +1,23 @@
 <script setup>
-import { caraKerja as caraKerjaRaw } from '@/data/kolekin'
-import { useLocalized } from '@/i18n'
+import { computed, ref } from 'vue'
+import CaraKerjaIllustration from '@/components/sections/CaraKerjaIllustration.vue'
+import CaraKerjaModal from '@/components/sections/CaraKerjaModal.vue'
+import { caraKerja as caraKerjaRaw, skema as skemaRaw } from '@/data/kolekin'
+import { WA_MESSAGES, whatsappLink } from '@/data/site'
+import { useCopy, useLocalized } from '@/i18n'
 
 const c = useLocalized(caraKerjaRaw)
+const skema = useLocalized(skemaRaw)
+const waMessages = useLocalized(WA_MESSAGES)
+const ui = useCopy()
+
+const labels = computed(() => c.value.steps.map((s) => s.label))
+
+const active = ref(null) // langkah yang disorot (hover kartu / gambar)
+const selected = ref(null) // langkah yang dibuka di pop-up
+
+const openStep = (i) => (selected.value = i)
+const closeStep = () => (selected.value = null)
 </script>
 
 <template>
@@ -25,23 +40,49 @@ const c = useLocalized(caraKerjaRaw)
         <h2 class="text-3xl sm:text-4xl font-black text-brand-espresso tracking-tight">{{ c.title }}</h2>
         <p class="mt-2 text-base text-slate-600">{{ c.subtitle }}</p>
 
-        <ol class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-5">
+        <!-- Ilustrasi beranimasi -->
+        <div class="mt-10 max-w-5xl mx-auto rounded-3xl overflow-hidden border border-brand-wheat/50 shadow-sm">
+          <CaraKerjaIllustration :labels="labels" :active="active" @select="openStep" @hover="active = $event" />
+        </div>
+        <p class="mt-3 text-center text-sm text-slate-500">{{ ui.caraKerja.hint }}</p>
+
+        <!-- Kartu langkah: nomor, deskripsi singkat, Klik Detail -->
+        <ol class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
           <li
             v-for="(step, i) in c.steps"
             :key="step.title"
-            class="flex gap-5 lg:block lg:border-t-4 lg:border-brand-gold lg:pt-6"
+            class="flex flex-col rounded-2xl border bg-white p-6 shadow-sm transition-all"
+            :class="active === i ? 'border-brand-gold ring-2 ring-brand-gold/60 shadow-md -translate-y-0.5' : 'border-brand-wheat/50'"
+            @mouseenter="active = i"
+            @mouseleave="active = null"
           >
-            <span
-              class="shrink-0 w-12 h-12 rounded-full bg-brand-gold text-brand-espresso text-xl font-black flex items-center justify-center"
-              aria-hidden="true"
-            >{{ i + 1 }}</span>
-            <div class="lg:mt-4">
-              <h3 class="text-xl font-extrabold text-brand-espresso leading-snug">{{ step.title }}</h3>
-              <p class="mt-2 text-base text-slate-600 leading-relaxed">{{ step.text }}</p>
-            </div>
+            <span class="w-12 h-12 rounded-full bg-brand-gold text-brand-espresso text-2xl font-black flex items-center justify-center" aria-hidden="true">{{ i + 1 }}</span>
+            <h3 class="mt-4 text-xl font-extrabold text-brand-espresso leading-snug">{{ step.title }}</h3>
+            <p class="mt-2 text-base text-slate-600 leading-relaxed flex-1">{{ step.short }}</p>
+            <button
+              type="button"
+              class="mt-5 self-start inline-flex items-center gap-1.5 text-sm font-bold text-brand-blueMid hover:text-brand-navy underline underline-offset-4 decoration-2 decoration-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blueMid rounded"
+              :aria-label="`${ui.caraKerja.detail}: ${step.title}`"
+              @click="openStep(i)"
+              @focus="active = i"
+              @blur="active = null"
+            >
+              {{ ui.caraKerja.detail }}
+              <span aria-hidden="true">→</span>
+            </button>
           </li>
         </ol>
       </div>
     </div>
+
+    <CaraKerjaModal
+      :step="selected === null ? null : c.steps[selected]"
+      :index="selected ?? 0"
+      :total="c.steps.length"
+      :schemes="skema.items"
+      :wa-href="whatsappLink(waMessages.kolekin)"
+      @close="closeStep"
+      @go="selected = $event"
+    />
   </section>
 </template>

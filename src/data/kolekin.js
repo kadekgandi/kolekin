@@ -79,41 +79,75 @@ export const caraKerja = {
     'Dari pesan pertama sampai laporan, hanya lima langkah.',
     'From your first message to your report, in just five steps.',
   ),
+  // label = kata pendek di ilustrasi; short = deskripsi singkat di kartu;
+  // intro + points = isi pop-up "Klik Detail"; schemes = tampilkan 6 skema (langkah 4); cta = tombol WhatsApp
   steps: [
     {
+      label: L('Hubungi', 'Contact'),
       title: L('Hubungi Kami', 'Contact Us'),
-      text: L(
-        'Kirim pesan lewat WhatsApp: sebutkan lokasi dan perkiraan jumlah minyak jelantah serta sisa makanan Anda.',
-        'Message us on WhatsApp with your location and the estimated amount of used cooking oil and food waste.',
+      short: L('Kirim pesan WhatsApp berisi lokasi dan perkiraan jumlah.', 'Send a WhatsApp message with your location and estimated amount.'),
+      intro: L(
+        'Mulai dengan satu pesan lewat WhatsApp atau tombol Hubungi Kami. Agar cepat diproses, siapkan informasi berikut:',
+        'Start with one message through WhatsApp or the Contact Us button. To speed things up, have this information ready:',
       ),
+      points: [
+        L('Nama usaha dan lokasi (vila, hotel, restoran, atau usaha kuliner)', 'Business name and location (villa, hotel, restaurant, or food business)'),
+        L('Perkiraan jumlah minyak jelantah per pengambilan', 'Estimated amount of used cooking oil per pickup'),
+        L('Apakah sisa makanan juga ingin diangkut', 'Whether you also want food waste collected'),
+        L('Waktu pengambilan yang Anda inginkan', 'Your preferred pickup time'),
+      ],
+      cta: true,
     },
     {
+      label: L('Konfirmasi', 'Confirm'),
       title: L('Konfirmasi dan Harga', 'Confirm and Price'),
-      text: L(
-        'Kami menjadwalkan pengambilan dan menghitung harga dari jarak serta jumlah yang dikonfirmasi.',
-        'We schedule the pickup and calculate the price from the distance and the confirmed quantity.',
+      short: L('Kami jadwalkan pengambilan dan hitung harga dari jarak dan jumlah.', 'We schedule the pickup and price it by distance and quantity.'),
+      intro: L(
+        'Setelah menerima informasi Anda, kami mengatur jadwal dan menghitung harganya.',
+        'Once we receive your details, we arrange the schedule and work out the price.',
       ),
+      points: [
+        L('Minyak dibeli per kilogram', 'Oil is bought per kilogram'),
+        L('Harga dihitung otomatis dari jarak ke gudang kami dan jumlah yang dikonfirmasi', 'The price is calculated automatically from the distance to our warehouse and the confirmed quantity'),
+        L('Jadwal pengambilan disepakati bersama', 'The pickup schedule is agreed together'),
+      ],
     },
     {
+      label: L('Pengambilan', 'Pickup'),
       title: L('Pengambilan', 'Pickup'),
-      text: L(
-        'Tim kami mengambil minyak jelantah dan sisa makanan sekaligus di lokasi Anda.',
-        'Our team collects the used cooking oil and food waste together at your location.',
-      ),
+      short: L('Tim kami ambil minyak dan sisa makanan sekaligus di lokasi Anda.', 'Our team collects the oil and food waste together at your location.'),
+      intro: L('Tim Kolekin datang ke lokasi Anda sesuai jadwal yang disepakati.', 'The Kolekin team comes to your location at the agreed time.'),
+      points: [
+        L('Minyak jelantah dan sisa makanan diangkut dalam satu kunjungan', 'Used cooking oil and food waste are collected in a single visit'),
+        L('Diambil bersama minyak, biaya angkut sisa makanan lebih rendah', 'Collected together with the oil, food waste pickup costs less'),
+        L('Minyak yang terkumpul disalurkan ke mitra penampung untuk dikelola secara bertanggung jawab', 'The collected oil is passed to partner collectors to be handled responsibly'),
+      ],
     },
     {
-      title: L('Nilai Kembali ke Anda', 'Value Back to You'),
-      text: L(
-        'Nilai minyak dibayarkan, dipotongkan dari biaya angkut sisa makanan, atau ditukar barter.',
-        'The value of your oil is paid out, deducted from food-waste pickup costs, or exchanged through barter.',
+      label: L('Skema', 'Scheme'),
+      title: L('Kesepakatan Skema', 'Agree on a Scheme'),
+      short: L('Pilih satu dari enam skema yang paling cocok untuk usaha Anda.', 'Choose one of six schemes that best fits your business.'),
+      intro: L(
+        'Kita sepakati bersama bagaimana nilai minyak jelantah Anda dimanfaatkan. Pilih satu dari enam skema berikut:',
+        'Together we agree on how the value of your used cooking oil is put to use. Choose one of the six schemes below:',
       ),
+      points: [],
+      schemes: true,
+      cta: true,
     },
     {
+      label: L('Laporan', 'Report'),
       title: L('Laporan Keberlanjutan', 'Sustainability Report'),
-      text: L(
-        'Setiap pengambilan tercatat secara digital, dengan laporan berkala untuk usaha Anda.',
-        'Every pickup is recorded digitally, with regular reports for your business.',
+      short: L('Setiap pengambilan tercatat digital, lengkap dengan laporan berkala.', 'Every pickup is logged digitally, with regular reports.'),
+      intro: L(
+        'Setiap pengambilan dicatat secara digital sebagai dasar laporan untuk usaha Anda.',
+        'Every pickup is recorded digitally as the basis for reports for your business.',
       ),
+      points: [
+        L('Catatan digital untuk setiap pengambilan', 'A digital record of every pickup'),
+        L('Laporan berkala untuk perusahaan Anda', 'Regular reports for your company'),
+        L('Bahan untuk laporan keberlanjutan dan kebutuhan sertifikasi ramah lingkungan', 'Material for sustainability reporting and eco-certification needs'),
+      ],
     },
   ],
 }

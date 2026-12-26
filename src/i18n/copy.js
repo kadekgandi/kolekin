@@ -15,6 +15,19 @@ export const copy = {
     viewUnits: L('Lihat Unit Bisnis', 'See Our Business Units'),
     freeConsult: L('Konsultasi Gratis', 'Free Consultation'),
   },
+  caraKerja: {
+    detail: L('Klik Detail', 'See Details'),
+    hint: L(
+      'Klik nomor pada gambar atau kartu di bawah untuk melihat detail setiap langkah.',
+      'Click a number in the picture or a card below to see the details of each step.',
+    ),
+    stepOf: L('Langkah {n} dari {total}', 'Step {n} of {total}'),
+    prev: L('Sebelumnya', 'Previous'),
+    next: L('Berikutnya', 'Next'),
+    close: L('Tutup', 'Close'),
+    whatsapp: L('Tanya lewat WhatsApp', 'Ask on WhatsApp'),
+    schemesTitle: L('Enam skema yang bisa dipilih', 'Six schemes to choose from'),
+  },
   team: {
     title: L('Struktur Tim', 'Our Team'),
     photo: L('Foto', 'Photo'),

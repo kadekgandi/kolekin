@@ -33,7 +33,7 @@ src/
 │  └─ images/         semua foto & logo (sebelumnya base64 di dalam HTML)
 ├─ components/
 │  ├─ layout/         SiteHeader, SiteFooter, ContactModal
-│  ├─ sections/       FeatureStrip, AboutSection, MisiAcronymSection, CaraKerjaSection, TeamSection, CtaStrip, ...
+│  ├─ sections/       FeatureStrip, AboutSection, MisiAcronymSection, CaraKerjaSection (+ Illustration, Modal), TeamSection, CtaStrip, ...
 │  ├─ common/         ToastNotice
 │  └─ icons/          ikon SVG (WhatsApp, Instagram, dll.)
 ├─ composables/       useContactModal, useToast, useInView

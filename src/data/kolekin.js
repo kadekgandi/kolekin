@@ -5,7 +5,7 @@ import peluangBg from '@/assets/images/peluang-bg.jpg'
 
 export const navLinks = [
   { label: L('Tentang', 'About'), hash: '#tentang' },
-  { label: L('Visi Misi', 'Vision & Mission'), hash: '#visimisi' },
+  { label: L('Cara Kerja', 'How It Works'), hash: '#carakerja' },
   { label: L('Skema', 'Schemes'), hash: '#skema' },
   { label: L('Peluang', 'Opportunity'), hash: '#peluang' },
   { label: L('Tim', 'Team'), hash: '#tim' },
@@ -40,7 +40,7 @@ export const features = [
     circles: [{ cx: 7, cy: 18, r: 2 }, { cx: 17, cy: 18, r: 2 }],
   },
   {
-    title: L('Laporan ESG', 'ESG Reporting'),
+    title: L('Laporan Keberlanjutan', 'Sustainability Report'),
     text: L('Laporan dampak berkala untuk pelaporan keberlanjutan usaha Anda.', 'Regular impact reports to support your business sustainability reporting.'),
     bg: 'bg-brand-sky', color: 'text-brand-navy', sub: 'text-brand-navy/85', iconBg: 'bg-brand-navy/10 text-brand-navy',
     paths: ['M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'],
@@ -66,6 +66,57 @@ export const about = {
 }
 
 export const bannerAlt = L('Tekstur minyak jelantah dalam wadah', 'Texture of used cooking oil in a container')
+
+// Moto + alur kerja (menggantikan Visi & Misi di halaman Kolekin; Visi/Misi perusahaan ada di halaman PT Bhuana)
+export const caraKerja = {
+  motto: {
+    eyebrow: L('Moto', 'Our Motto'),
+    lead: 'Kolekin,',
+    strong: L('Solusi Sampahmu.', 'Your Waste Solution.'),
+  },
+  title: L('Cara Kerja', 'How It Works'),
+  subtitle: L(
+    'Dari pesan pertama sampai laporan, hanya lima langkah.',
+    'From your first message to your report, in just five steps.',
+  ),
+  steps: [
+    {
+      title: L('Hubungi Kami', 'Contact Us'),
+      text: L(
+        'Kirim pesan lewat WhatsApp: sebutkan lokasi dan perkiraan jumlah minyak jelantah serta sisa makanan Anda.',
+        'Message us on WhatsApp with your location and the estimated amount of used cooking oil and food waste.',
+      ),
+    },
+    {
+      title: L('Konfirmasi dan Harga', 'Confirm and Price'),
+      text: L(
+        'Kami menjadwalkan pengambilan dan menghitung harga dari jarak serta jumlah yang dikonfirmasi.',
+        'We schedule the pickup and calculate the price from the distance and the confirmed quantity.',
+      ),
+    },
+    {
+      title: L('Pengambilan', 'Pickup'),
+      text: L(
+        'Tim kami mengambil minyak jelantah dan sisa makanan sekaligus di lokasi Anda.',
+        'Our team collects the used cooking oil and food waste together at your location.',
+      ),
+    },
+    {
+      title: L('Nilai Kembali ke Anda', 'Value Back to You'),
+      text: L(
+        'Nilai minyak dibayarkan, dipotongkan dari biaya angkut sisa makanan, atau ditukar barter.',
+        'The value of your oil is paid out, deducted from food-waste pickup costs, or exchanged through barter.',
+      ),
+    },
+    {
+      title: L('Laporan Keberlanjutan', 'Sustainability Report'),
+      text: L(
+        'Setiap pengambilan tercatat secara digital, dengan laporan berkala untuk usaha Anda.',
+        'Every pickup is recorded digitally, with regular reports for your business.',
+      ),
+    },
+  ],
+}
 
 // paths: kumpulan path SVG (viewBox 24x24, stroke). circle opsional.
 export const skema = {
@@ -156,8 +207,8 @@ export const peluang = {
     {
       title: L('Layanan Bernilai Tambah', 'Value-Added Services'),
       text: L(
-        'Harga transparan, angkut sekaligus, potong biaya, barter, dan laporan ESG.',
-        'Transparent pricing, combined pickup, cost offsetting, barter, and ESG reporting.',
+        'Harga transparan, angkut sekaligus, potong biaya, barter, dan laporan keberlanjutan.',
+        'Transparent pricing, combined pickup, cost offsetting, barter, and sustainability reports.',
       ),
     },
     {
@@ -191,7 +242,7 @@ export const footer = {
       title: L('Jelajahi', 'Explore'),
       links: [
         { label: L('Tentang Kami', 'About Us'), to: { name: 'kolekin', hash: '#tentang' } },
-        { label: L('Visi & Misi', 'Vision & Mission'), to: { name: 'kolekin', hash: '#visimisi' } },
+        { label: L('Cara Kerja', 'How It Works'), to: { name: 'kolekin', hash: '#carakerja' } },
         { label: L('Skema Kreatif', 'Creative Schemes'), to: { name: 'kolekin', hash: '#skema' } },
         { label: L('Peluang', 'Opportunity'), to: { name: 'kolekin', hash: '#peluang' } },
         { label: L('Struktur Tim', 'Our Team'), to: { name: 'kolekin', hash: '#tim' } },
@@ -204,7 +255,7 @@ export const footer = {
         { label: L('Pengambilan Minyak Jelantah', 'Used Cooking Oil Collection'), to: { name: 'kolekin', hash: '#skema' } },
         { label: L('Paket Sisa Makanan', 'Food Waste Package'), to: { name: 'kolekin', hash: '#skema' } },
         { label: L('Skema Potong Biaya (Net-Off)', 'Cost Offset Scheme (Net-Off)'), to: { name: 'kolekin', hash: '#skema' } },
-        { label: L('Laporan Dampak & ESG', 'Impact & ESG Reports'), to: { name: 'kolekin', hash: '#skema' } },
+        { label: L('Laporan Keberlanjutan', 'Sustainability Reports'), to: { name: 'kolekin', hash: '#skema' } },
       ],
     },
   ],

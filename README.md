@@ -33,11 +33,11 @@ src/
 │  └─ images/         semua foto & logo (sebelumnya base64 di dalam HTML)
 ├─ components/
 │  ├─ layout/         SiteHeader, SiteFooter, ContactModal
-│  ├─ sections/       FeatureStrip, AboutSection, VisiMisiSection, TeamSection, CtaStrip, ...
+│  ├─ sections/       FeatureStrip, AboutSection, MisiAcronymSection, CaraKerjaSection, TeamSection, CtaStrip, ...
 │  ├─ common/         ToastNotice
 │  └─ icons/          ikon SVG (WhatsApp, Instagram, dll.)
 ├─ composables/       useContactModal, useToast, useInView
-├─ data/              SEMUA teks & konten ada di sini (site, kolekin, bhuana, team, visiMisi, misiBhuana)
+├─ data/              SEMUA teks & konten ada di sini (site, kolekin, bhuana, team, misiBhuana)
 ├─ i18n/              core.js (mesin dua bahasa), copy.js (teks tombol/form/footer)
 ├─ services/          contact.js  ← tempat menyambung ke backend nanti
 ├─ router/            index.js

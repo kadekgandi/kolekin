@@ -5,7 +5,7 @@ import KolekinHero from '@/components/sections/KolekinHero.vue'
 import FeatureStrip from '@/components/sections/FeatureStrip.vue'
 import AboutSection from '@/components/sections/AboutSection.vue'
 import ImageBanner from '@/components/sections/ImageBanner.vue'
-import VisiMisiSection from '@/components/sections/VisiMisiSection.vue'
+import CaraKerjaSection from '@/components/sections/CaraKerjaSection.vue'
 import SkemaSection from '@/components/sections/SkemaSection.vue'
 import PeluangSection from '@/components/sections/PeluangSection.vue'
 import TeamSection from '@/components/sections/TeamSection.vue'
@@ -14,14 +14,12 @@ import ParentCompanySection from '@/components/sections/ParentCompanySection.vue
 
 import logo from '@/assets/images/logo-kolekin.png'
 import { about, bannerAlt, cta, features, footer, images, navLinks } from '@/data/kolekin'
-import { misiKolekin, visiLines } from '@/data/visiMisi'
 import { team } from '@/data/team'
 import { BRANDS, WA_MESSAGES } from '@/data/site'
 import { useCopy, useLocalized } from '@/i18n'
 
 // Semua teks dipilih sesuai bahasa aktif (reaktif saat tombol ID/EN ditekan)
 const c = useLocalized({ about, bannerAlt, cta, features, footer, images, navLinks })
-const visiMisi = useLocalized({ visiLines, misiKolekin })
 const people = useLocalized(team)
 const waMessages = useLocalized(WA_MESSAGES)
 const ui = useCopy()
@@ -40,7 +38,7 @@ const ui = useCopy()
       <FeatureStrip :items="c.features" />
       <AboutSection id="tentang" variant="kolekin" cover v-bind="c.about" />
       <ImageBanner :src="c.images.banner" :alt="c.bannerAlt" bg-class="bg-brand-espressoDark" />
-      <VisiMisiSection :lines="visiMisi.visiLines" :bands="visiMisi.misiKolekin" />
+      <CaraKerjaSection />
       <SkemaSection />
       <PeluangSection />
       <TeamSection variant="kolekin" :members="people" />

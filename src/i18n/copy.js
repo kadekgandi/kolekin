@@ -19,10 +19,6 @@ export const copy = {
     title: L('Struktur Tim', 'Our Team'),
     photo: L('Foto', 'Photo'),
   },
-  visiMisi: {
-    vision: L('Visi', 'Vision'),
-    mission: L('Misi', 'Mission'),
-  },
   misiBhuana: {
     eyebrow: L('Misi · Mission', 'Mission'),
     srOnly: L('Misi, akronim ', 'Mission, acronym '),

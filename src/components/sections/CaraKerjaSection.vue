@@ -27,7 +27,7 @@ const closeStep = () => (selected.value = null)
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 batik-mega-dark opacity-[0.09]"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/75">{{ c.motto.eyebrow }}</span>
-        <p class="mt-4 text-4xl sm:text-6xl lg:text-7xl uppercase leading-[1.05] tracking-tight">
+        <p class="mt-4 text-3xl sm:text-5xl lg:text-6xl uppercase leading-[1.1] tracking-tight">
           <span class="font-light text-brand-navy/65">{{ c.motto.lead }}</span><br />
           <span class="font-black">{{ c.motto.strong }}</span>
         </p>

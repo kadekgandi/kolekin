@@ -71,8 +71,9 @@ export const bannerAlt = L('Tekstur minyak jelantah dalam wadah', 'Texture of us
 export const caraKerja = {
   motto: {
     eyebrow: L('Moto', 'Our Motto'),
-    lead: 'Kolekin,',
-    strong: L('Solusi Sampahmu.', 'Your Waste Solution.'),
+    // Moto resmi Kolekin — sengaja tetap berbahasa Inggris di kedua bahasa
+    lead: 'Solving Environmental Problems',
+    strong: 'in Creative Ways',
   },
   title: L('Cara Kerja', 'How It Works'),
   subtitle: L(

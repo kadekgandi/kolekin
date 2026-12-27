@@ -1,0 +1,40 @@
+/* Motif ukiran Buleleng sebagai tekstur latar.
+   Gambar (PNG/WebP transparan) dipakai sebagai MASK, jadi warnanya mengikuti `color`
+   elemen (mis. class text-white / text-brand-navy) dan kepekatannya diatur lewat opacity.
+   Pemakaian:  <div class="motif motif-bun-bunan text-brand-navy opacity-[0.08]"></div>
+   Sketsa asli ada di design-assets/motif-ukiran-buleleng/ */
+
+.motif {
+  --motif-size: 320px;
+  background-color: currentColor;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: var(--motif-size) auto;
+  mask-size: var(--motif-size) auto;
+}
+@media (min-width: 768px) {
+  .motif {
+    --motif-size: 400px;
+  }
+}
+
+.motif-bun-bunan {
+  -webkit-mask-image: url('../images/motif/bun-bunan.webp');
+  mask-image: url('../images/motif/bun-bunan.webp');
+}
+.motif-don-sungenge {
+  -webkit-mask-image: url('../images/motif/don-sungenge.webp');
+  mask-image: url('../images/motif/don-sungenge.webp');
+}
+.motif-simbar-menjangan {
+  -webkit-mask-image: url('../images/motif/simbar-menjangan.webp');
+  mask-image: url('../images/motif/simbar-menjangan.webp');
+}
+.motif-don-paye {
+  -webkit-mask-image: url('../images/motif/don-paye.webp');
+  mask-image: url('../images/motif/don-paye.webp');
+}
+.motif-don-semangka {
+  -webkit-mask-image: url('../images/motif/don-semangka.webp');
+  mask-image: url('../images/motif/don-semangka.webp');
+}

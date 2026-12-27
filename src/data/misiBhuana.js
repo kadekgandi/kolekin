@@ -67,14 +67,14 @@ const pillars = [
   },
 ]
 
-// Gaya tiap band (warna + motif batik). Class ditulis utuh agar terbaca Tailwind.
+// Gaya tiap band (warna + motif ukiran Buleleng). Class ditulis utuh agar terbaca Tailwind.
 const styles = [
-  { bg: 'bg-white', pattern: 'batik-parang-dark opacity-[0.06]', letterClass: 'text-brand-blueBright', titleClass: 'text-brand-navy', topicClass: 'text-brand-blueMid', textClass: 'text-slate-700' },
-  { bg: 'bg-brand-navy', pattern: 'batik-kawung-light opacity-[0.09]', letterClass: 'text-white/30', titleClass: 'text-brand-sky', topicClass: 'text-white/60', textClass: 'text-white/90' },
-  { bg: 'bg-brand-sky', pattern: 'batik-truntum-dark opacity-[0.09]', letterClass: 'text-brand-navy/30', titleClass: 'text-brand-navy', topicClass: 'text-brand-navy/70', textClass: 'text-brand-navy/90' },
-  { bg: 'bg-brand-blueMid', pattern: 'batik-lereng-light opacity-[0.09]', letterClass: 'text-brand-sky/60', titleClass: 'text-white', topicClass: 'text-brand-sky', textClass: 'text-white/90' },
-  { bg: 'bg-brand-mist', pattern: 'batik-ceplok-dark opacity-[0.08]', letterClass: 'text-brand-navy/30', titleClass: 'text-brand-navy', topicClass: 'text-brand-navy/70', textClass: 'text-brand-navy/90' },
-  { bg: 'bg-brand-ice', pattern: 'batik-sido-dark opacity-[0.07]', letterClass: 'text-brand-blueBright', titleClass: 'text-brand-navy', topicClass: 'text-brand-blueMid', textClass: 'text-brand-navy/85' },
+  { bg: 'bg-white', pattern: 'motif motif-bun-bunan text-brand-navy opacity-[0.08]', letterClass: 'text-brand-blueBright', titleClass: 'text-brand-navy', topicClass: 'text-brand-blueMid', textClass: 'text-slate-700' },
+  { bg: 'bg-brand-navy', pattern: 'motif motif-don-sungenge text-white opacity-[0.10]', letterClass: 'text-white/30', titleClass: 'text-brand-sky', topicClass: 'text-white/60', textClass: 'text-white/90' },
+  { bg: 'bg-brand-sky', pattern: 'motif motif-simbar-menjangan text-brand-navy opacity-[0.13]', letterClass: 'text-brand-navy/30', titleClass: 'text-brand-navy', topicClass: 'text-brand-navy/70', textClass: 'text-brand-navy/90' },
+  { bg: 'bg-brand-blueMid', pattern: 'motif motif-don-paye text-white opacity-[0.12]', letterClass: 'text-brand-sky/60', titleClass: 'text-white', topicClass: 'text-brand-sky', textClass: 'text-white/90' },
+  { bg: 'bg-brand-mist', pattern: 'motif motif-don-semangka text-brand-navy opacity-[0.12]', letterClass: 'text-brand-navy/30', titleClass: 'text-brand-navy', topicClass: 'text-brand-navy/70', textClass: 'text-brand-navy/90' },
+  { bg: 'bg-brand-ice', pattern: 'motif motif-bun-bunan -scale-x-100 text-brand-navy opacity-[0.09]', letterClass: 'text-brand-blueBright', titleClass: 'text-brand-navy', topicClass: 'text-brand-blueMid', textClass: 'text-brand-navy/85' },
 ]
 
 export const misiBhuana = pillars.map((p, i) => ({ ...p, ...styles[i] }))

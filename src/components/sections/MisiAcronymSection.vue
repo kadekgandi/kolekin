@@ -12,7 +12,7 @@ const ui = useCopy()
   <section :id="id">
     <!-- Kepala: akronim besar (selalu BHUANA, bahasa Inggris di kedua bahasa) -->
     <div class="relative overflow-hidden bg-brand-navy text-white">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 batik-mega-light opacity-[0.08]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-simbar-menjangan text-white opacity-[0.10]"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky">{{ ui.misiBhuana.eyebrow }}</span>
         <h2 class="mt-4 text-[3.25rem] sm:text-8xl lg:text-9xl font-black leading-none tracking-[0.08em]">

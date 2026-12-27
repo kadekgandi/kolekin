@@ -24,7 +24,7 @@ const closeStep = () => (selected.value = null)
   <section id="carakerja">
     <!-- Moto -->
     <div class="relative overflow-hidden bg-brand-sky text-brand-navy">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 batik-mega-dark opacity-[0.09]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-don-sungenge text-brand-navy opacity-[0.12]"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/75">{{ c.motto.eyebrow }}</span>
         <p class="mt-4 text-3xl sm:text-5xl lg:text-6xl uppercase leading-[1.1] tracking-tight">

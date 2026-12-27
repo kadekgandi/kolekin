@@ -32,9 +32,6 @@
   background: linear-gradient(105deg, rgba(251, 182, 1, 0.94) 0%, rgba(242, 185, 74, 0.88) 42%, rgba(251, 182, 1, 0.35) 100%);
 }
 
-.bhuana-hero-bg {
-  background: linear-gradient(125deg, #8ac8ff 0%, #a6d4ff 42%, #afc4dc 78%, #d4e9ff 100%);
-}
 
 .modal-backdrop {
   backdrop-filter: blur(4px);

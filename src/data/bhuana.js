@@ -1,6 +1,5 @@
 import { L } from '@/i18n'
-import heroImg from '@/assets/images/hero-bhuana.jpg'
-import aboutImg from '@/assets/images/tentang-bhuana.jpg'
+import aboutImg from '@/assets/images/tentang-bhuana.webp'
 import bannerImg from '@/assets/images/banner-daur-ulang.jpg'
 import filosofiImg from '@/assets/images/filosofi-bhuana.jpg'
 
@@ -17,13 +16,15 @@ export const backTo = {
   to: { name: 'kolekin' },
 }
 
-export const images = { hero: heroImg, about: aboutImg, banner: bannerImg, filosofi: filosofiImg }
+export const images = { about: aboutImg, banner: bannerImg, filosofi: filosofiImg }
 
+// Penanda **tebal** diproses komponen RichText.
 export const hero = {
-  title: L('Mengubah limbah terabaikan menjadi nilai ekonomi', 'Turning overlooked waste into economic value'),
+  eyebrow: L('Pengelolaan Lingkungan & Ekonomi Sirkular', 'Environmental Management & Circular Economy'),
+  title: L('Mengubah sampah yang nyampah banget jadi nilai ekonomi', 'Turning seriously trashy waste into economic value'),
   subtitle: L(
-    'Unit bisnis kreatif untuk pengelolaan limbah, didukung riset dan pengembangan.',
-    'Creative business units for waste management, backed by research and development.',
+    'Kami bergerak di bidang **pengelolaan lingkungan dan ekonomi sirkular**, khususnya pengumpulan serta daur ulang minyak jelantah melalui unit usaha Kolekin.',
+    'We work in **environmental management and the circular economy**, specifically the collection and recycling of used cooking oil through our business unit, Kolekin.',
   ),
 }
 
@@ -31,15 +32,18 @@ export const about = {
   title: L('Tentang Kami', 'About Us'),
   paragraphs: [
     L(
-      'Setiap aktivitas manusia menghasilkan limbah. Perhatian publik sering tertuju pada plastik, padahal jumlahnya kurang dari 30% total limbah. Limbah organik, elektronik, dan B3 masih menyisakan banyak celah dan peluang.',
-      'Every human activity produces waste. Public attention often falls on plastic, even though it makes up less than 30% of total waste. Organic, electronic, and hazardous (B3) waste still leave many gaps and opportunities.',
+      'Setiap aktivitas manusia menghasilkan limbah. Perhatian publik sering tertuju pada plastik, padahal jumlahnya **kurang dari 30%** total limbah. **Limbah organik, elektronik, dan B3** masih menyisakan banyak celah dan peluang.',
+      'Every human activity produces waste. Public attention often falls on plastic, even though it makes up **less than 30%** of total waste. **Organic, electronic, and hazardous (B3) waste** still leave many gaps and opportunities.',
     ),
     L(
-      'PT Bhuana Enviro Solusi hadir untuk mengisi celah tersebut lewat unit bisnis khusus dan produk kreatif, lebih dari sekadar mengumpulkan limbah, dengan R&D yang berkelanjutan.',
-      'PT Bhuana Enviro Solusi exists to fill those gaps through dedicated business units and creative products, going beyond simply collecting waste, with continuous R&D.',
+      'PT Bhuana Enviro Solusi hadir untuk mengisi celah tersebut lewat **unit bisnis khusus** dan **produk kreatif**, lebih dari sekadar mengumpulkan limbah, dengan **R&D yang berkelanjutan.**',
+      'PT Bhuana Enviro Solusi exists to fill those gaps through **dedicated business units** and **creative products**, going beyond simply collecting waste, with **continuous R&D.**',
     ),
   ],
-  imageAlt: L('Tetesan minyak limbah yang diolah secara riset', 'Drops of waste oil processed through research'),
+  imageAlt: L(
+    'Tangan memasukkan sisa makanan dan minyak jelantah ke tong daur ulang hijau',
+    'Hands putting food scraps and used cooking oil into a green recycling bin',
+  ),
 }
 
 export const bannerAlt = L('Pemilahan tempat sampah daur ulang warna-warni', 'Colorful recycling bins for waste sorting')
@@ -89,38 +93,44 @@ export const pillars = [
   },
 ]
 
+// Unit Bisnis: kapsul gradasi biru. bg/fg/sub = class warna; letter = huruf besar di kapsul.
 export const units = {
   title: L('Unit Bisnis', 'Business Units'),
+  subtitle: L('Empat unit usaha dengan satu tujuan: mengubah limbah menjadi nilai.', 'Four business units with one goal: turning waste into value.'),
   items: [
     {
-      title: 'Kolekin',
+      name: 'Kolekin',
+      letter: L('K', 'K'),
       text: L('Pengumpulan dan pengelolaan minyak jelantah serta sisa makanan di Bali.', 'Collection and management of used cooking oil and food waste in Bali.'),
-      border: 'border-brand-gold',
+      bg: 'bg-gradient-to-b from-white via-[#f1f8ff] to-[#d4e8ff]', fg: 'text-brand-navy', sub: 'text-brand-navy/80',
       link: { label: L('Buka website Kolekin →', 'Open the Kolekin website →'), to: { name: 'kolekin' } },
     },
     {
-      title: L('Produk Pakan Unggas', 'Poultry Feed Products'),
+      name: L('Produk Pakan Unggas', 'Poultry Feed Products'),
+      letter: L('P', 'P'),
       text: L(
         'Pakan unggas dari limbah organik, berbasis R&D dan praktik peternakan organik.',
         'Poultry feed made from organic waste, based on R&D and organic farming practices.',
       ),
-      border: 'border-brand-sky',
+      bg: 'bg-gradient-to-b from-[#e0efff] to-brand-sky', fg: 'text-brand-navy', sub: 'text-brand-navy/85',
     },
     {
-      title: L('Jasa Konsultasi', 'Consulting Services'),
+      name: L('Jasa Konsultasi', 'Consulting Services'),
+      letter: L('J', 'C'),
       text: L(
         'Solusi berkelanjutan untuk industri dan kelompok dengan pendekatan kreatif dan sistematis.',
         'Sustainable solutions for industries and groups using a creative, systematic approach.',
       ),
-      border: 'border-brand-blueBright',
+      bg: 'bg-gradient-to-b from-brand-sky to-brand-blueBright', fg: 'text-brand-navy', sub: 'text-brand-navy/90',
     },
     {
-      title: L('Management Event', 'Event Management'),
+      name: L('Management Event', 'Event Management'),
+      letter: L('M', 'E'),
       text: L(
         'Konsultasi acara dan MICE agar brand Anda berdampak positif bagi lingkungan.',
         'Event and MICE consulting so your brand makes a positive environmental impact.',
       ),
-      border: 'border-brand-mist',
+      bg: 'bg-gradient-to-b from-brand-blueBright to-brand-blueMid', fg: 'text-white', sub: 'text-white/90',
     },
   ],
 }

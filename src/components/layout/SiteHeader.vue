@@ -20,21 +20,32 @@ const props = defineProps({
 
 const THEMES = {
   kolekin: {
-    bar: 'bg-brand-espresso',
-    mobile: 'bg-brand-espressoDark',
+    bar: 'bg-brand-espresso text-white shadow-md',
+    mobile: 'bg-brand-espressoDark border-t border-white/10',
+    brandText: 'text-white',
+    nav: 'text-white/90',
     hover: 'hover:text-brand-gold',
     cta: 'bg-brand-gold hover:bg-brand-amber text-brand-espresso',
     mobileCta: 'bg-brand-gold text-brand-espresso',
     back: 'text-brand-sky hover:text-white',
+    burger: 'text-white hover:bg-white/10 focus-visible:outline-white',
+    mobileHover: 'hover:bg-white/10',
+    focus: 'focus-visible:outline-white',
     brand: BRANDS.kolekin,
   },
+  // Putih, teks kapital, tanpa logo (sesuai desain referensi PT Bhuana)
   bhuana: {
-    bar: 'bg-brand-navy',
-    mobile: 'bg-brand-navyDeep',
-    hover: 'hover:text-brand-sky',
-    cta: 'bg-brand-sky hover:bg-white text-brand-navy',
-    mobileCta: 'bg-brand-sky text-brand-navy',
-    back: 'text-brand-sky hover:text-white',
+    bar: 'bg-white text-brand-navy border-b border-slate-200 shadow-sm uppercase',
+    mobile: 'bg-white border-t border-slate-200 text-brand-navy uppercase',
+    brandText: 'text-brand-navy tracking-wide',
+    nav: 'text-brand-navy/80 tracking-wider text-[13px]',
+    hover: 'hover:text-brand-blueBright',
+    cta: 'bg-brand-navy hover:bg-brand-blueMid text-white tracking-wider text-xs',
+    mobileCta: 'bg-brand-navy text-white tracking-wider',
+    back: 'text-brand-blueBright hover:text-brand-navy',
+    burger: 'text-brand-navy hover:bg-slate-100 focus-visible:outline-brand-navy',
+    mobileHover: 'hover:bg-brand-ice',
+    focus: 'focus-visible:outline-brand-navy',
     brand: BRANDS.bhuana,
   },
 }
@@ -57,22 +68,23 @@ function onBrandClick() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 text-white shadow-md" :class="theme.bar">
+  <header class="sticky top-0 z-40" :class="theme.bar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <RouterLink
           :to="{ name: routeName }"
-          class="flex items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          class="flex items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          :class="theme.focus"
           :aria-label="theme.brand"
           @click="onBrandClick"
         >
           <slot name="brand">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight">{{ theme.brand }}</span>
+            <span class="text-base sm:text-xl font-extrabold tracking-tight" :class="theme.brandText">{{ theme.brand }}</span>
           </slot>
         </RouterLink>
 
         <!-- Navigasi desktop -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-white/90" :aria-label="ui.header.mainNav">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold" :class="theme.nav" :aria-label="ui.header.mainNav">
           <RouterLink
             v-if="backTo"
             :to="backTo.to"
@@ -96,7 +108,7 @@ function onBrandClick() {
           <LanguageSwitch :variant="variant" />
           <button
             type="button"
-            class="hidden sm:inline-flex items-center justify-center font-bold text-sm px-4 py-2 rounded transition-colors shadow-sm"
+            class="hidden sm:inline-flex items-center justify-center font-bold text-sm px-4 py-2.5 rounded transition-colors shadow-sm"
             :class="theme.cta"
             @click="openContact(theme.brand)"
           >
@@ -104,7 +116,8 @@ function onBrandClick() {
           </button>
           <button
             type="button"
-            class="md:hidden inline-flex items-center justify-center p-2 rounded text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded focus-visible:outline focus-visible:outline-2"
+            :class="theme.burger"
             :aria-label="menuOpen ? ui.header.closeMenu : ui.header.openMenu"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
@@ -116,13 +129,13 @@ function onBrandClick() {
     </div>
 
     <!-- Menu mobile -->
-    <div v-show="menuOpen" class="md:hidden border-t border-white/10" :class="theme.mobile">
+    <div v-show="menuOpen" class="md:hidden" :class="theme.mobile">
       <div class="px-4 py-3 space-y-1 text-sm font-medium">
         <RouterLink
           v-if="backTo"
           :to="backTo.to"
-          class="block px-3 py-2 rounded font-semibold hover:bg-white/10"
-          :class="theme.back"
+          class="block px-3 py-2 rounded font-semibold"
+          :class="[theme.back, theme.mobileHover]"
         >
           {{ backTo.mobileLabel || backTo.label }}
         </RouterLink>
@@ -130,7 +143,8 @@ function onBrandClick() {
           v-for="link in links"
           :key="link.hash"
           :to="{ name: routeName, hash: link.hash }"
-          class="block px-3 py-2 rounded hover:bg-white/10"
+          class="block px-3 py-2 rounded"
+          :class="theme.mobileHover"
         >
           {{ link.label }}
         </RouterLink>

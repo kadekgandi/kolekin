@@ -29,6 +29,7 @@ export const copy = {
     schemesTitle: L('Enam skema yang bisa dipilih', 'Six schemes to choose from'),
   },
   heroMap: {
+    caption: L('Kami ada di Indonesia, Bali, Buleleng', 'We are in Indonesia, Bali, Buleleng'),
     label: L(
       'Animasi peta: dari Indonesia, zoom ke Bali, lalu ke Kabupaten Buleleng, dan kembali ke Indonesia',
       'Map animation: from Indonesia, zooming into Bali, then Buleleng Regency, and back out to Indonesia',

@@ -2,6 +2,10 @@ import { L } from '@/i18n'
 import aboutImg from '@/assets/images/tentang-bhuana.webp'
 import bannerImg from '@/assets/images/banner-daur-ulang.jpg'
 import filosofiImg from '@/assets/images/filosofi-bhuana.jpg'
+import kolekinImg from '@/assets/images/units/kolekin.jpg'
+import pakanImg from '@/assets/images/units/pakan.jpg'
+import konsultasiImg from '@/assets/images/units/konsultasi.jpg'
+import eventImg from '@/assets/images/units/event.jpg'
 
 export const navLinks = [
   { label: L('Tentang', 'About'), hash: '#tentang' },
@@ -93,21 +97,24 @@ export const pillars = [
   },
 ]
 
-// Unit Bisnis: kapsul gradasi biru. bg/fg/sub = class warna; letter = huruf besar di kapsul.
+// Unit Bisnis: kapsul gradasi biru. bg/fg/sub = class warna; letter = nama unit di tengah kapsul.
 export const units = {
   title: L('Unit Bisnis', 'Business Units'),
   subtitle: L('Empat unit usaha dengan satu tujuan: mengubah limbah menjadi nilai.', 'Four business units with one goal: turning waste into value.'),
   items: [
     {
       name: 'Kolekin',
-      letter: L('K', 'K'),
+      // photo: foto latar kapsul; photoPos: titik fokus saat foto terpotong
+      photo: kolekinImg,
+      photoPos: '55% 55%',
       text: L('Pengumpulan dan pengelolaan minyak jelantah serta sisa makanan di Bali.', 'Collection and management of used cooking oil and food waste in Bali.'),
       bg: 'bg-gradient-to-b from-white via-[#f1f8ff] to-[#d4e8ff]', fg: 'text-brand-navy', sub: 'text-brand-navy/80',
       link: { label: L('Buka website Kolekin →', 'Open the Kolekin website →'), to: { name: 'kolekin' } },
     },
     {
+      photo: pakanImg,
+      photoPos: '75% 45%',
       name: L('Produk Pakan Unggas', 'Poultry Feed Products'),
-      letter: L('P', 'P'),
       text: L(
         'Pakan unggas dari limbah organik, berbasis R&D dan praktik peternakan organik.',
         'Poultry feed made from organic waste, based on R&D and organic farming practices.',
@@ -115,8 +122,9 @@ export const units = {
       bg: 'bg-gradient-to-b from-[#e0efff] to-brand-sky', fg: 'text-brand-navy', sub: 'text-brand-navy/85',
     },
     {
+      photo: konsultasiImg,
+      photoPos: '50% 45%',
       name: L('Jasa Konsultasi', 'Consulting Services'),
-      letter: L('J', 'C'),
       text: L(
         'Solusi berkelanjutan untuk industri dan kelompok dengan pendekatan kreatif dan sistematis.',
         'Sustainable solutions for industries and groups using a creative, systematic approach.',
@@ -124,8 +132,9 @@ export const units = {
       bg: 'bg-gradient-to-b from-brand-sky to-brand-blueBright', fg: 'text-brand-navy', sub: 'text-brand-navy/90',
     },
     {
+      photo: eventImg,
+      photoPos: '20% 30%',
       name: L('Management Event', 'Event Management'),
-      letter: L('M', 'E'),
       text: L(
         'Konsultasi acara dan MICE agar brand Anda berdampak positif bagi lingkungan.',
         'Event and MICE consulting so your brand makes a positive environmental impact.',

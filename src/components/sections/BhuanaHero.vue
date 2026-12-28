@@ -19,12 +19,7 @@ const ui = useCopy()
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
       <div class="lg:col-span-5">
-        <p class="flex items-center gap-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-brand-blueMid">
-          <span class="w-2 h-2 rounded-full bg-brand-blueBright" aria-hidden="true"></span>
-          {{ hero.eyebrow }}
-        </p>
-
-        <h1 class="mt-5 text-[2.1rem] sm:text-5xl lg:text-[3.2rem] xl:text-[3.5rem] font-black uppercase leading-[1.08] tracking-tight text-brand-navy">
+        <h1 class="text-[2.1rem] sm:text-5xl lg:text-[3.2rem] xl:text-[3.5rem] font-black uppercase leading-[1.08] tracking-tight text-brand-navy">
           {{ hero.title }}
         </h1>
 

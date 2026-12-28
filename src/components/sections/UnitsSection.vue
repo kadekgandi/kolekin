@@ -1,6 +1,6 @@
 <script setup>
-// Unit Bisnis: kapsul tinggi berwarna gradasi dengan huruf besar (terinspirasi infografis SBU).
-// Mobile: kapsul horizontal (huruf di kiri). Desktop (lg): empat kapsul tegak.
+// Unit Bisnis: kapsul tinggi berfoto dengan nama unit di tengah (terinspirasi infografis SBU).
+// Mobile: kartu bertumpuk, teks rata tengah. Desktop (lg): empat kapsul tegak.
 import { units as unitsRaw } from '@/data/bhuana'
 import { useLocalized } from '@/i18n'
 
@@ -17,18 +17,21 @@ const units = useLocalized(unitsRaw)
         <article
           v-for="u in units.items"
           :key="u.name"
-          class="unit-pill group relative grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-1 px-6 py-6 ring-[5px] ring-white transition-transform duration-300 hover:-translate-y-1.5
-                 rounded-[2.5rem] lg:rounded-none lg:flex lg:flex-col lg:justify-between lg:aspect-[1/2.05] lg:px-7 lg:pt-9 lg:pb-16"
-          :class="[u.bg, u.fg]"
+          class="unit-pill group relative isolate overflow-hidden flex flex-col items-center text-center gap-3 px-6 py-6 ring-[5px] ring-white transition-transform duration-300 hover:-translate-y-1.5
+                 rounded-[2.5rem] lg:rounded-none lg:justify-start lg:aspect-[1/2.05] lg:px-7 lg:pt-9 lg:pb-16 lg:text-left"
+          :class="[u.photo ? '' : u.bg, u.fg]"
         >
-          <!-- huruf besar -->
-          <span aria-hidden="true" class="row-span-2 text-[5.5rem] sm:text-[6.5rem] lg:text-[8.5rem] font-black leading-[0.8] tracking-tight lg:order-2 lg:self-center lg:row-span-1 transition-transform duration-300 group-hover:scale-105">{{ u.letter }}</span>
+          <!-- foto latar + lapisan warna kapsul supaya teks tetap terbaca -->
+          <template v-if="u.photo">
+            <img :src="u.photo" alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-10 w-full h-full object-cover" :style="{ objectPosition: u.photoPos }" />
+            <div aria-hidden="true" class="unit-overlay absolute inset-0 -z-10 opacity-[0.78] lg:opacity-100" :class="u.bg"></div>
+          </template>
 
-          <!-- nama unit -->
-          <h3 class="text-base sm:text-lg lg:text-[15px] font-extrabold uppercase tracking-wide leading-tight self-end lg:order-3 lg:text-center lg:self-auto">{{ u.name }}</h3>
+          <!-- nama unit (di desktop tepat di tengah kapsul) -->
+          <h3 class="unit-name text-white text-center text-2xl font-black uppercase tracking-wide leading-tight lg:absolute lg:inset-x-2 lg:top-[55%] lg:-translate-y-1/2 lg:text-[1.3rem] xl:text-[1.7rem]">{{ u.name }}</h3>
 
           <!-- deskripsi (di desktop tampil di bagian atas kapsul) -->
-          <div class="self-start lg:order-1">
+          <div>
             <p class="text-sm lg:text-[15px] leading-relaxed" :class="u.sub">{{ u.text }}</p>
             <RouterLink
               v-if="u.link"
@@ -45,8 +48,20 @@ const units = useLocalized(unitsRaw)
 </template>
 
 <style scoped>
+/* nama unit: putih, garis tepi biru, bayangan biru */
+.unit-name {
+  -webkit-text-stroke: 5px #1e4f87;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 12px rgba(30, 79, 135, 0.75);
+}
+
 /* Kapsul tegak: sisi atas hampir lurus, bawah setengah lingkaran, plus bayangan panjang diagonal seperti referensi */
 @media (min-width: 1024px) {
+  /* desktop: warna pekat di area teks, lebih tipis di tengah agar fotonya terlihat */
+  .unit-overlay {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.6) 46%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.45) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.6) 46%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.45) 100%);
+  }
   .unit-pill {
     border-radius: 1.1rem 1.1rem 50% 50% / 1.1rem 1.1rem 21% 21%;
     box-shadow: 16px 22px 28px -12px rgba(12, 35, 64, 0.32);

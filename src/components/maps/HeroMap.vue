@@ -234,21 +234,6 @@ onBeforeUnmount(() => stop())
       <div v-else class="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-ice to-white animate-pulse" aria-hidden="true"></div>
     </div>
 
-    <!-- penunjuk tingkat zoom (bisa diklik) -->
-    <div class="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" :aria-label="ui.heroMap.levelsLabel">
-      <button
-        v-for="lv in LEVELS"
-        :key="lv"
-        type="button"
-        class="px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blueBright"
-        :class="level === lv ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-brand-blueMid border-brand-mist hover:border-brand-blueBright hover:text-brand-navy'"
-        :aria-pressed="level === lv"
-        :disabled="!data"
-        @click="goTo(lv)"
-      >
-        {{ ui.heroMap.levels[lv] }}
-      </button>
-    </div>
-    <p class="mt-2 text-center text-[10px] text-slate-400">{{ ui.heroMap.credit }}</p>
+    <p class="mt-4 text-center text-sm sm:text-base font-bold text-brand-navy">{{ ui.heroMap.caption }}</p>
   </div>
 </template>

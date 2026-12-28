@@ -25,7 +25,8 @@ const routes = [
     name: 'pt-bhuana',
     component: () => import('@/views/BhuanaView.vue'),
     meta: {
-      title: L('PT Bhuana Enviro Solusi — Inovasi Pengelolaan Limbah', 'PT Bhuana Enviro Solusi — Waste Management Innovation'),
+      title: 'PT Bhuana Enviro Solusi',
+      hideIcon: true,
       description: L(
         'PT Bhuana Enviro Solusi: unit bisnis kreatif untuk pengelolaan limbah, didukung riset dan pengembangan.',
         'PT Bhuana Enviro Solusi: creative business units for waste management, backed by research and development.',
@@ -51,10 +52,21 @@ const router = createRouter({
   },
 })
 
+// Ikon tab: halaman dengan meta.hideIcon memakai ikon transparan (tanpa logo Kolekin)
+const BLANK_ICON = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E'
+
+function applyIcon(route) {
+  document.querySelectorAll('link[rel="icon"]').forEach((link) => {
+    link.dataset.original ??= link.getAttribute('href')
+    link.setAttribute('href', route.meta.hideIcon ? BLANK_ICON : link.dataset.original)
+  })
+}
+
 // Judul tab & meta description mengikuti halaman + bahasa aktif
 function applyMeta(route) {
   if (typeof document === 'undefined') return
   const meta = localize(route.meta, locale.value)
+  applyIcon(route)
   if (meta.title) document.title = meta.title
   if (meta.description) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)

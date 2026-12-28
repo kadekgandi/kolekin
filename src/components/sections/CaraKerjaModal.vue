@@ -1,7 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import IconClose from '@/components/icons/IconClose.vue'
-import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
 import { fmt, useCopy } from '@/i18n'
 
 const props = defineProps({
@@ -23,8 +22,19 @@ let lastFocus = null
 const hasPrev = computed(() => props.index > 0)
 const hasNext = computed(() => props.index < props.total - 1)
 
+const draft = ref('')
+
+// Kirim: buka WhatsApp dengan teks yang diketik (kosong = pesan bawaan)
+function send() {
+  const text = draft.value.trim()
+  const url = text ? `${props.waHref.split('?')[0]}?text=${encodeURIComponent(text)}` : props.waHref
+  window.open(url, '_blank', 'noopener,noreferrer')
+  draft.value = ''
+}
+
 function onKeydown(e) {
   if (e.key === 'Escape') emit('close')
+  else if (e.target?.tagName === 'INPUT') return
   else if (e.key === 'ArrowRight' && hasNext.value) emit('go', props.index + 1)
   else if (e.key === 'ArrowLeft' && hasPrev.value) emit('go', props.index - 1)
 }
@@ -58,22 +68,22 @@ onBeforeUnmount(() => {
         @click.self="emit('close')"
       >
         <div
-          class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden"
+          class="bg-white rounded-3xl shadow-2xl w-full max-w-md h-[min(640px,90vh)] flex flex-col overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ck-modal-title"
         >
-          <!-- Kepala -->
-          <div class="shrink-0 bg-brand-espresso text-white px-5 sm:px-6 py-4 flex items-center gap-4">
-            <span class="shrink-0 w-12 h-12 rounded-full bg-brand-gold text-brand-espresso text-2xl font-black flex items-center justify-center" aria-hidden="true">{{ index + 1 }}</span>
+          <!-- Kepala chat -->
+          <div class="shrink-0 px-5 py-4 flex items-center gap-3 border-b border-slate-100">
+            <img src="/favicon-192.png" alt="" class="w-11 h-11 rounded-full ring-2 ring-brand-gold/50" />
             <div class="min-w-0 flex-1">
-              <h3 id="ck-modal-title" class="text-xl sm:text-2xl font-extrabold leading-tight">{{ step.title }}</h3>
-              <p class="text-xs text-white/70 mt-0.5">{{ fmt(ui.caraKerja.stepOf, { n: index + 1, total }) }}</p>
+              <h3 id="ck-modal-title" class="font-extrabold text-brand-espresso leading-tight">{{ step.title }}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">{{ ui.caraKerja.online }} · {{ fmt(ui.caraKerja.stepOf, { n: index + 1, total }) }}</p>
             </div>
             <button
               ref="closeBtn"
               type="button"
-              class="shrink-0 p-2 rounded-full hover:bg-white/15 transition-colors"
+              class="shrink-0 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-brand-espresso transition-colors"
               :aria-label="ui.caraKerja.close"
               @click="emit('close')"
             >
@@ -81,76 +91,54 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <!-- Isi (scroll bila panjang; di-remount per langkah agar kembali ke atas) -->
-          <div :key="index" class="flex-1 overflow-y-auto px-5 sm:px-6 py-6">
-            <p class="text-base sm:text-lg text-slate-700 leading-relaxed">{{ step.intro }}</p>
+          <!-- Percakapan (di-remount per langkah agar kembali ke atas) -->
+          <div :key="index" class="flex-1 overflow-y-auto bg-brand-cream/50 px-4 py-5 space-y-3 text-sm leading-relaxed">
+            <p class="ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-md bg-brand-gold text-brand-espresso font-medium px-4 py-3 shadow-sm">
+              {{ fmt(ui.caraKerja.ask, { title: step.title }) }}
+            </p>
 
-            <ul v-if="step.points.length" class="mt-5 space-y-3">
-              <li v-for="(pt, i) in step.points" :key="i" class="flex items-start gap-3 text-base text-slate-700 leading-relaxed">
-                <span class="mt-1 shrink-0 w-5 h-5 rounded-full bg-brand-gold/30 text-brand-espresso flex items-center justify-center" aria-hidden="true">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                </span>
-                <span>{{ pt }}</span>
+            <div class="flex items-end gap-2">
+              <img src="/favicon-192.png" alt="" class="w-8 h-8 rounded-full shrink-0" />
+              <p class="max-w-[82%] rounded-2xl rounded-bl-md bg-white text-slate-700 px-4 py-3 shadow-sm">{{ step.intro }}</p>
+            </div>
+
+            <ul v-if="step.points.length" class="space-y-2 pl-10">
+              <li v-for="(pt, i) in step.points" :key="i" class="w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-white text-slate-700 px-4 py-2.5 shadow-sm">
+                {{ pt }}
               </li>
             </ul>
 
             <!-- Langkah 4: enam skema -->
-            <div v-if="step.schemes" class="mt-5">
+            <div v-if="step.schemes" class="pl-10">
               <h4 class="sr-only">{{ ui.caraKerja.schemesTitle }}</h4>
-              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <li v-for="(sc, i) in schemes" :key="sc.title" class="flex gap-3 rounded-xl border border-brand-wheat/50 bg-brand-cream/60 p-4">
-                  <span class="shrink-0 w-9 h-9 rounded-full bg-brand-gold/30 text-brand-espresso flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path v-for="d in sc.paths" :key="d" stroke-linecap="round" stroke-linejoin="round" :d="d" />
-                      <circle v-if="sc.circle" v-bind="sc.circle" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p class="font-bold text-brand-espresso leading-snug">{{ i + 1 }}. {{ sc.title }}</p>
-                    <p class="mt-1 text-sm text-slate-600 leading-relaxed">{{ sc.text }}</p>
-                  </div>
+              <ol class="space-y-2">
+                <li v-for="(sc, i) in schemes" :key="sc.title" class="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-sm">
+                  <p class="font-bold text-brand-espresso">{{ i + 1 }}. {{ sc.title }}</p>
+                  <p class="mt-0.5 text-slate-600">{{ sc.text }}</p>
                 </li>
               </ol>
             </div>
-
-            <a
-              v-if="step.cta"
-              :href="waHref"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-6 inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-amber text-brand-espresso font-bold text-sm px-5 py-2.5 rounded transition-colors"
-            >
-              <IconWhatsApp class="w-4 h-4" />
-              <span>{{ ui.caraKerja.whatsapp }}</span>
-            </a>
           </div>
 
-          <!-- Navigasi antar langkah -->
-          <div class="shrink-0 border-t border-slate-200 px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-              :disabled="!hasPrev"
-              @click="emit('go', index - 1)"
-            >
-              ← {{ ui.caraKerja.prev }}
-            </button>
-            <button
-              v-if="hasNext"
-              type="button"
-              class="px-4 py-2 text-sm font-bold rounded-lg bg-brand-espresso text-white hover:bg-brand-espressoDark transition-colors"
-              @click="emit('go', index + 1)"
-            >
-              {{ ui.caraKerja.next }} →
-            </button>
-            <button
-              v-else
-              type="button"
-              class="px-4 py-2 text-sm font-bold rounded-lg bg-brand-espresso text-white hover:bg-brand-espressoDark transition-colors"
-              @click="emit('close')"
-            >
-              {{ ui.caraKerja.close }}
-            </button>
+          <!-- Navigasi langkah + kolom pesan -->
+          <div class="shrink-0 border-t border-slate-100 px-4 pt-2 pb-4">
+            <div class="flex items-center justify-between text-xs font-bold text-brand-espresso">
+              <button type="button" class="px-2 py-2 rounded-lg hover:bg-brand-cream disabled:opacity-30" :disabled="!hasPrev" @click="emit('go', index - 1)">
+                ← {{ ui.caraKerja.prev }}
+              </button>
+              <span class="flex gap-1.5" aria-hidden="true">
+                <span v-for="n in total" :key="n" class="h-1.5 rounded-full transition-all" :class="n - 1 === index ? 'w-5 bg-brand-gold' : 'w-1.5 bg-brand-wheat'"></span>
+              </span>
+              <button type="button" class="px-2 py-2 rounded-lg hover:bg-brand-cream disabled:opacity-30" :disabled="!hasNext" @click="emit('go', index + 1)">
+                {{ ui.caraKerja.next }} →
+              </button>
+            </div>
+            <form class="mt-1 flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1.5 pl-4 shadow-sm focus-within:border-brand-gold" @submit.prevent="send">
+              <input v-model="draft" type="text" :placeholder="ui.caraKerja.inputPh" :aria-label="ui.caraKerja.inputPh" class="min-w-0 flex-1 bg-transparent text-sm focus:outline-none" />
+              <button type="submit" class="shrink-0 rounded-full bg-brand-gold hover:bg-brand-amber text-brand-espresso text-sm font-bold px-5 py-2 transition-colors" :aria-label="ui.caraKerja.whatsapp">
+                {{ ui.caraKerja.send }}
+              </button>
+            </form>
           </div>
         </div>
       </div>

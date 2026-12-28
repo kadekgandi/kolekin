@@ -50,6 +50,11 @@ const hit = (i) => ({
     <defs>
       <clipPath id="ck-panel"><rect width="800" height="460" rx="24" /></clipPath>
 
+      <linearGradient id="ck-light" gradientUnits="userSpaceOnUse" x1="756" y1="202" x2="650" y2="350">
+        <stop offset="0" stop-color="#3b82d6" stop-opacity="0.75" />
+        <stop offset="1" stop-color="#8ac8ff" stop-opacity="0.18" />
+      </linearGradient>
+
       <!-- jerigen minyak -->
       <g id="ck-can">
         <rect x="0" y="0" width="30" height="38" rx="5" fill="#fbb601" stroke="#3d2e00" stroke-width="3" />
@@ -143,6 +148,16 @@ const hit = (i) => ({
         <rect x="534" y="310" width="28" height="40" rx="4" fill="#1e4f87" stroke="#3d2e00" stroke-width="3" />
         <rect x="562" y="310" width="28" height="40" rx="4" fill="#3b82d6" stroke="#3d2e00" stroke-width="3" />
         <path d="M534 322 H562 M534 338 H562 M562 322 H590 M562 338 H590" stroke="#3d2e00" stroke-opacity="0.5" stroke-width="2" />
+      </g>
+
+      <!-- ========== Lampu sorot biru ke gudang ========== -->
+      <g class="ck-lamp" style="pointer-events: none">
+        <path class="ck-beam" d="M756 202 L578 350 L728 350 Z" fill="url(#ck-light)" />
+        <ellipse class="ck-beam" cx="653" cy="350" rx="80" ry="9" fill="#3b82d6" opacity="0.35" />
+        <path d="M787 350 V202 Q787 190 775 190 H766" fill="none" stroke="#0c2340" stroke-width="6" stroke-linecap="round" />
+        <path d="M746 203 Q748 186 764 186 Q778 188 772 204 Z" fill="#1e4f87" stroke="#0c2340" stroke-width="3" stroke-linejoin="round" />
+        <circle class="ck-beam" cx="759" cy="204" r="13" fill="#8ac8ff" opacity="0.55" />
+        <circle cx="759" cy="203" r="6" fill="#eef6ff" />
       </g>
 
       <!-- ========== Langkah 4: kartu 6 skema ========== -->
@@ -240,6 +255,14 @@ const hit = (i) => ({
 }
 
 /* ---------- animasi ---------- */
+.ck-beam {
+  animation: ck-beam 3s ease-in-out infinite;
+}
+@keyframes ck-beam {
+  50% {
+    fill-opacity: 0.55;
+  }
+}
 .ck-flow {
   animation: ck-flow 1s linear infinite;
 }
@@ -390,6 +413,7 @@ const hit = (i) => ({
 
 /* Hormati pengaturan "kurangi gerakan": gambar tetap tampil, tanpa animasi */
 @media (prefers-reduced-motion: reduce) {
+  .ck-beam,
   .ck-flow,
   .ck-road,
   .ck-truck,

@@ -17,8 +17,8 @@ export const images = { hero: heroImg, banner: bannerImg, peluangBg }
 export const hero = {
   title: L('Ubah minyak jelantah dan sisa makanan Anda jadi bernilai', 'Turn your used cooking oil and food waste into value'),
   subtitle: L(
-    'Pengambilan yang bertanggung jawab untuk vila, hotel, restoran, dan usaha kuliner di Bali.',
-    'Responsible collection for villas, hotels, restaurants, and food businesses in Bali.',
+    'Pengelolaan dan Pengambilan Minyak Jelantah dan Sampah Makanan yang bertanggung jawab untuk vila, hotel, restoran, dan usaha kuliner di Bali.',
+    'Responsible management and collection of used cooking oil and food waste for villas, hotels, restaurants, and food businesses in Bali.',
   ),
   imageAlt: L('Jerigen minyak jelantah yang dikelola secara bertanggung jawab', 'Jerrycans of used cooking oil, managed responsibly'),
 }
@@ -164,12 +164,16 @@ export const skema = {
         'Minyak dibeli per kilogram. Harga dihitung otomatis dari jarak gudang kami dan jumlah yang dikonfirmasi.',
         'Oil is bought per kilogram. The price is calculated automatically from the distance to our warehouse and the confirmed quantity.',
       ),
+      tags: [L('Per kilogram', 'Per kilogram'), L('Harga otomatis', 'Automatic price')],
+      highlight: L('Per kg', 'Per kg'),
       paths: ['M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z'],
       circle: { cx: 12, cy: 11, r: 2.2 },
     },
     {
       title: L('Paket Sisa Makanan', 'Food Waste Package'),
       text: L('Sisa makanan diangkut bersamaan dengan minyak jelantah.', 'Food waste is collected together with the used cooking oil.'),
+      tags: [L('Sisa makanan', 'Food waste'), L('Sekali angkut', 'Single pickup')],
+      highlight: L('Sekaligus', 'Combined'),
       paths: ['M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 016 0v2'],
     },
     {
@@ -178,6 +182,8 @@ export const skema = {
         'Nilai minyak jelantah Anda memotong biaya pengangkutan sisa makanan.',
         'The value of your used cooking oil is deducted from the cost of collecting food waste.',
       ),
+      tags: [L('Potong biaya', 'Cost offset'), L('Sisa makanan', 'Food waste')],
+      highlight: 'Net-Off',
       paths: ['M4 9h13m-4-4l4 4-4 4M20 15H7m4-4l-4 4 4 4'],
     },
     {
@@ -186,6 +192,8 @@ export const skema = {
         'Tukar nilai minyak dengan artikel, foto produk, konten kampanye, atau desain digital.',
         'Exchange the value of your oil for articles, product photos, campaign content, or digital design.',
       ),
+      tags: [L('Barter', 'Barter'), L('Konten & desain', 'Content & design')],
+      highlight: L('Promosi', 'Promotion'),
       paths: ['M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z'],
     },
     {
@@ -194,6 +202,8 @@ export const skema = {
         'Setiap pengambilan tercatat secara digital, dengan laporan rutin untuk perusahaan Anda.',
         'Every pickup is recorded digitally, with regular reports for your company.',
       ),
+      tags: [L('Digital', 'Digital'), L('Berkala', 'Regular')],
+      highlight: L('Laporan', 'Reports'),
       paths: ['M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
     },
     {
@@ -202,6 +212,8 @@ export const skema = {
         'Tukar nilai minyak dengan pakan unggas, kompos, atau lilin dari minyak jelantah.',
         'Exchange the value of your oil for poultry feed, compost, or candles made from used cooking oil.',
       ),
+      tags: [L('Barter', 'Barter'), L('Daur ulang', 'Recycled')],
+      highlight: L('Produk', 'Products'),
       paths: ['M5 19c2-7 8-12 14-14-2 6-7 12-14 14z', 'M5 19l5-5'],
     },
   ],

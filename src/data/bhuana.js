@@ -25,7 +25,7 @@ export const images = { about: aboutImg, banner: bannerImg, filosofi: filosofiIm
 // Penanda **tebal** diproses komponen RichText.
 export const hero = {
   eyebrow: L('Pengelolaan Lingkungan & Ekonomi Sirkular', 'Environmental Management & Circular Economy'),
-  title: L('Mengubah sampah yang nyampah banget jadi nilai ekonomi', 'Turning seriously trashy waste into economic value'),
+  title: L('Komitmen kami mengubah masalah sampah menjadi peluang', 'Our commitment: turning waste problems into opportunities'),
   subtitle: L(
     'Kami bergerak di bidang **pengelolaan lingkungan dan ekonomi sirkular**, khususnya pengumpulan serta daur ulang minyak jelantah melalui unit usaha Kolekin.',
     'We work in **environmental management and the circular economy**, specifically the collection and recycling of used cooking oil through our business unit, Kolekin.',
@@ -97,7 +97,7 @@ export const pillars = [
   },
 ]
 
-// Unit Bisnis: kapsul gradasi biru. bg/fg/sub = class warna; letter = nama unit di tengah kapsul.
+// Unit Bisnis: kapsul berfoto dengan lapisan putih. letter = nama unit di tengah kapsul.
 export const units = {
   title: L('Unit Bisnis', 'Business Units'),
   subtitle: L('Empat unit usaha dengan satu tujuan: mengubah limbah menjadi nilai.', 'Four business units with one goal: turning waste into value.'),
@@ -108,7 +108,6 @@ export const units = {
       photo: kolekinImg,
       photoPos: '55% 55%',
       text: L('Pengumpulan dan pengelolaan minyak jelantah serta sisa makanan di Bali.', 'Collection and management of used cooking oil and food waste in Bali.'),
-      bg: 'bg-gradient-to-b from-white via-[#f1f8ff] to-[#d4e8ff]', fg: 'text-brand-navy', sub: 'text-brand-navy/80',
       link: { label: L('Buka website Kolekin →', 'Open the Kolekin website →'), to: { name: 'kolekin' } },
     },
     {
@@ -119,7 +118,6 @@ export const units = {
         'Pakan unggas dari limbah organik, berbasis R&D dan praktik peternakan organik.',
         'Poultry feed made from organic waste, based on R&D and organic farming practices.',
       ),
-      bg: 'bg-gradient-to-b from-[#e0efff] to-brand-sky', fg: 'text-brand-navy', sub: 'text-brand-navy/85',
     },
     {
       photo: konsultasiImg,
@@ -129,7 +127,6 @@ export const units = {
         'Solusi berkelanjutan untuk industri dan kelompok dengan pendekatan kreatif dan sistematis.',
         'Sustainable solutions for industries and groups using a creative, systematic approach.',
       ),
-      bg: 'bg-gradient-to-b from-brand-sky to-brand-blueBright', fg: 'text-brand-navy', sub: 'text-brand-navy/90',
     },
     {
       photo: eventImg,
@@ -139,7 +136,6 @@ export const units = {
         'Konsultasi acara dan MICE agar brand Anda berdampak positif bagi lingkungan.',
         'Event and MICE consulting so your brand makes a positive environmental impact.',
       ),
-      bg: 'bg-gradient-to-b from-brand-blueBright to-brand-blueMid', fg: 'text-white', sub: 'text-white/90',
     },
   ],
 }

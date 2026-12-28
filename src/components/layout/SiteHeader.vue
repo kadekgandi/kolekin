@@ -47,6 +47,7 @@ const THEMES = {
     mobileHover: 'hover:bg-brand-ice',
     focus: 'focus-visible:outline-brand-navy',
     brand: BRANDS.bhuana,
+    shortBrand: 'PT BES', // hanya teks di header; nama lengkap tetap dipakai di tempat lain
   },
 }
 const theme = computed(() => THEMES[props.variant])
@@ -79,7 +80,7 @@ function onBrandClick() {
           @click="onBrandClick"
         >
           <slot name="brand">
-            <span class="text-base sm:text-xl font-extrabold tracking-tight" :class="theme.brandText">{{ theme.brand }}</span>
+            <span class="text-base sm:text-xl font-extrabold tracking-tight" :class="theme.brandText">{{ theme.shortBrand || theme.brand }}</span>
           </slot>
         </RouterLink>
 

@@ -17,14 +17,13 @@ const units = useLocalized(unitsRaw)
         <article
           v-for="u in units.items"
           :key="u.name"
-          class="unit-pill group relative isolate overflow-hidden flex flex-col items-center text-center gap-3 px-6 py-6 ring-[5px] ring-white transition-transform duration-300 hover:-translate-y-1.5
+          class="unit-pill group bg-white text-black relative isolate overflow-hidden flex flex-col items-center text-center gap-3 px-6 py-6 ring-[5px] ring-white transition-transform duration-300 hover:-translate-y-1.5
                  rounded-[2.5rem] lg:rounded-none lg:justify-start lg:aspect-[1/2.05] lg:px-7 lg:pt-9 lg:pb-16 lg:text-left"
-          :class="[u.photo ? '' : u.bg, u.fg]"
         >
           <!-- foto latar + lapisan warna kapsul supaya teks tetap terbaca -->
           <template v-if="u.photo">
             <img :src="u.photo" alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-10 w-full h-full object-cover" :style="{ objectPosition: u.photoPos }" />
-            <div aria-hidden="true" class="unit-overlay absolute inset-0 -z-10 opacity-[0.78] lg:opacity-100" :class="u.bg"></div>
+            <div aria-hidden="true" class="unit-overlay absolute inset-0 -z-10 bg-white opacity-[0.72] lg:opacity-100"></div>
           </template>
 
           <!-- nama unit (di desktop tepat di tengah kapsul) -->
@@ -32,7 +31,7 @@ const units = useLocalized(unitsRaw)
 
           <!-- deskripsi (di desktop tampil di bagian atas kapsul) -->
           <div>
-            <p class="text-sm lg:text-[15px] leading-relaxed" :class="u.sub">{{ u.text }}</p>
+            <p class="text-sm lg:text-[15px] leading-relaxed">{{ u.text }}</p>
             <RouterLink
               v-if="u.link"
               :to="u.link.to"
@@ -48,6 +47,12 @@ const units = useLocalized(unitsRaw)
 </template>
 
 <style scoped>
+/* Nama unit: isi putih, garis tepi dan bayangan biru */
+.unit-name {
+  -webkit-text-stroke: 5px #1e4f87;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 12px rgba(30, 79, 135, 0.75);
+}
 /* nama unit: putih, garis tepi biru, bayangan biru */
 .unit-name {
   -webkit-text-stroke: 5px #1e4f87;
@@ -59,8 +64,8 @@ const units = useLocalized(unitsRaw)
 @media (min-width: 1024px) {
   /* desktop: warna pekat di area teks, lebih tipis di tengah agar fotonya terlihat */
   .unit-overlay {
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.6) 46%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.45) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.6) 46%, rgba(0,0,0,0.6) 66%, rgba(0,0,0,0.45) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
   }
   .unit-pill {
     border-radius: 1.1rem 1.1rem 50% 50% / 1.1rem 1.1rem 21% 21%;

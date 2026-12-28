@@ -16,6 +16,10 @@ export const copy = {
     freeConsult: L('Konsultasi Gratis', 'Free Consultation'),
   },
   caraKerja: {
+    ask: L('Boleh dijelaskan soal “{title}”?', 'Can you explain “{title}”?'),
+    online: L('Tim Kolekin', 'Kolekin team'),
+    inputPh: L('Tulis pertanyaan Anda…', 'Write your question…'),
+    send: L('Kirim', 'Send'),
     detail: L('Klik Detail', 'See Details'),
     hint: L(
       'Klik nomor pada gambar atau kartu di bawah untuk melihat detail setiap langkah.',
@@ -27,6 +31,12 @@ export const copy = {
     close: L('Tutup', 'Close'),
     whatsapp: L('Tanya lewat WhatsApp', 'Ask on WhatsApp'),
     schemesTitle: L('Enam skema yang bisa dipilih', 'Six schemes to choose from'),
+  },
+  skema: {
+    number: L('Skema {n}', 'Scheme {n}'),
+    area: L('Buleleng, Bali', 'Buleleng, Bali'),
+    ask: L('Tanya', 'Ask'),
+    message: L('Halo Kolekin, saya ingin bertanya tentang skema “{title}”.', 'Hello Kolekin, I would like to ask about the “{title}” scheme.'),
   },
   heroMap: {
     caption: L('Kami ada di Indonesia, Bali, Buleleng', 'We are in Indonesia, Bali, Buleleng'),

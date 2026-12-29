@@ -10,6 +10,7 @@ export const navLinks = [
   { label: L('Peluang', 'Opportunity'), hash: '#peluang' },
   { label: L('Tim', 'Team'), hash: '#tim' },
   { label: L('Perusahaan', 'Company'), hash: '#perusahaan' },
+  { label: 'Blog', to: { name: 'blog' } },
 ]
 
 export const images = { hero: heroImg, banner: bannerImg, peluangBg }
@@ -293,6 +294,7 @@ export const footer = {
         { label: L('Skema Kreatif', 'Creative Schemes'), to: { name: 'kolekin', hash: '#skema' } },
         { label: L('Peluang', 'Opportunity'), to: { name: 'kolekin', hash: '#peluang' } },
         { label: L('Struktur Tim', 'Our Team'), to: { name: 'kolekin', hash: '#tim' } },
+        { label: 'Blog', to: { name: 'blog' } },
         { label: 'PT Bhuana Enviro Solusi', to: { name: 'pt-bhuana' } },
       ],
     },

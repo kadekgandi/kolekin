@@ -12,7 +12,7 @@ const props = defineProps({
   variant: { type: String, default: 'kolekin' },
   /** Nama route halaman ini, dipakai untuk anchor (#tentang, dst.) */
   routeName: { type: String, required: true },
-  /** [{ label, hash }] */
+  /** [{ label, hash }] atau [{ label, to }] untuk halaman tersendiri */
   links: { type: Array, required: true },
   /** Tautan kembali ke halaman lain (khusus halaman PT Bhuana) */
   backTo: { type: Object, default: null },
@@ -32,6 +32,8 @@ const THEMES = {
     mobileHover: 'hover:bg-white/10',
     focus: 'focus-visible:outline-white',
     brand: BRANDS.kolekin,
+    desktopNav: 'hidden lg:flex',
+    mobileOnly: 'lg:hidden',
   },
   // Putih, teks kapital, tanpa logo (sesuai desain referensi PT Bhuana)
   bhuana: {
@@ -47,6 +49,8 @@ const THEMES = {
     mobileHover: 'hover:bg-brand-ice',
     focus: 'focus-visible:outline-brand-navy',
     brand: BRANDS.bhuana,
+    desktopNav: 'hidden md:flex',
+    mobileOnly: 'md:hidden',
     shortBrand: 'PT BES', // hanya teks di header; nama lengkap tetap dipakai di tempat lain
   },
 }
@@ -85,7 +89,7 @@ function onBrandClick() {
         </RouterLink>
 
         <!-- Navigasi desktop -->
-        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold" :class="theme.nav" :aria-label="ui.header.mainNav">
+        <nav class="items-center gap-5 lg:gap-7 text-sm font-semibold" :class="[theme.desktopNav, theme.nav]" :aria-label="ui.header.mainNav">
           <RouterLink
             v-if="backTo"
             :to="backTo.to"
@@ -96,8 +100,8 @@ function onBrandClick() {
           </RouterLink>
           <RouterLink
             v-for="link in links"
-            :key="link.hash"
-            :to="{ name: routeName, hash: link.hash }"
+            :key="link.label"
+            :to="link.to || { name: routeName, hash: link.hash }"
             class="transition-colors"
             :class="theme.hover"
           >
@@ -117,8 +121,8 @@ function onBrandClick() {
           </button>
           <button
             type="button"
-            class="md:hidden inline-flex items-center justify-center p-2 rounded focus-visible:outline focus-visible:outline-2"
-            :class="theme.burger"
+            class="inline-flex items-center justify-center p-2 rounded focus-visible:outline focus-visible:outline-2"
+            :class="[theme.mobileOnly, theme.burger]"
             :aria-label="menuOpen ? ui.header.closeMenu : ui.header.openMenu"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
@@ -130,7 +134,7 @@ function onBrandClick() {
     </div>
 
     <!-- Menu mobile -->
-    <div v-show="menuOpen" class="md:hidden" :class="theme.mobile">
+    <div v-show="menuOpen" :class="[theme.mobileOnly, theme.mobile]">
       <div class="px-4 py-3 space-y-1 text-sm font-medium">
         <RouterLink
           v-if="backTo"
@@ -142,8 +146,8 @@ function onBrandClick() {
         </RouterLink>
         <RouterLink
           v-for="link in links"
-          :key="link.hash"
-          :to="{ name: routeName, hash: link.hash }"
+          :key="link.label"
+          :to="link.to || { name: routeName, hash: link.hash }"
           class="block px-3 py-2 rounded"
           :class="theme.mobileHover"
         >

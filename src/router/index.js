@@ -33,6 +33,15 @@ const routes = [
       ),
     },
   },
+  {
+    path: '/blog/:slug?',
+    name: 'blog',
+    component: () => import('@/views/BlogView.vue'),
+    meta: {
+      title: 'Blog Kolekin',
+      description: L('Berita dan cerita seputar sampah dan lingkungan di Buleleng.', 'News and stories about waste and the environment in Buleleng.'),
+    },
+  },
   // Rute tak dikenal kembali ke beranda
   { path: '/:pathMatch(.*)*', redirect: { name: 'kolekin' } },
 ]

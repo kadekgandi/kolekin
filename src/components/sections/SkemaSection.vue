@@ -1,9 +1,9 @@
 <script setup>
-// Skema Kreatif: tetesan minyak 3D di tengah, kartu kaca di atasnya.
+// Skema Kreatif: tetesan minyak beranimasi di tengah, kartu kaca di atasnya.
 // Tata letaknya sengaja sama di HP dan desktop; hanya ukurannya yang menyesuaikan.
 import { computed } from 'vue'
 import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
-import dropImg from '@/assets/images/skema/tetesan.webp'
+import OilDrop from '@/components/sections/OilDrop.vue'
 import { skema as skemaRaw } from '@/data/kolekin'
 import { WA_MESSAGES, whatsappLink } from '@/data/site'
 import { fmt, useCopy, useLocalized } from '@/i18n'
@@ -21,15 +21,7 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
   <section id="skema" class="skema relative overflow-hidden text-white py-14 sm:py-24">
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Tetesan minyak di tengah, di belakang kartu -->
-      <img
-        :src="dropImg"
-        alt=""
-        width="1100"
-        height="1500"
-        loading="lazy"
-        decoding="async"
-        class="skema-drop pointer-events-none select-none absolute left-1/2 top-24 sm:-top-6 lg:-top-10 w-[280px] sm:w-[440px] lg:w-[500px] max-w-none h-auto"
-      />
+      <OilDrop class="pointer-events-none select-none !absolute left-1/2 -translate-x-1/2 top-24 sm:-top-6 lg:-top-10 w-[280px] sm:w-[440px] lg:w-[500px]" />
 
       <!-- Judul di kiri, skema utama di kanan. min-h menyisakan ruang setinggi tetesan minyak -->
       <div class="relative grid grid-cols-2 items-start min-h-[465px] sm:min-h-[555px] lg:min-h-[620px] gap-x-4 sm:gap-x-24 lg:gap-x-56">
@@ -91,18 +83,6 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
 .skema {
   background: radial-gradient(90% 700px at 50% 380px, #5c4300 0%, #3d2e00 38%, #261c00 100%);
 }
-.skema-drop {
-  animation: skema-float 7s ease-in-out infinite;
-}
-@keyframes skema-float {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, -12px);
-  }
-}
 .glass {
   border: 1px solid rgba(255, 248, 225, 0.38);
   border-radius: 1.75rem;
@@ -138,11 +118,5 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
 }
 .btn-line {
   @apply border border-brand-gold text-white hover:bg-brand-gold hover:text-brand-espresso;
-}
-@media (prefers-reduced-motion: reduce) {
-  .skema-drop {
-    animation: none;
-    transform: translate(-50%, 0);
-  }
 }
 </style>

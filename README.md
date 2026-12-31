@@ -56,21 +56,10 @@ src/
 ## Peta animasi di hero PT Bhuana
 
 Hero menampilkan peta yang bergerak: **Indonesia → (zoom in) Bali → (zoom in) Kab. Buleleng → (zoom out) Indonesia**, berulang.
-Tiga tombol kecil di bawah peta (INDONESIA · BALI · BULELENG) bisa diklik untuk melompat ke level tertentu.
 Animasi berhenti otomatis saat peta tidak terlihat / tab tidak aktif, dan dimatikan bagi pengunjung yang memilih "kurangi gerakan".
 
-- Komponen: `src/components/maps/HeroMap.vue` (pengendali animasi) dan `HeroMapSvg.vue` (gambar).
-- Data peta: `src/data/maps.generated.js` — **dibuat otomatis**, jangan diedit manual. Untuk membuat ulang:
-  `python3 scripts/build-maps.py` (butuh internet; hasil unduhan di-cache di `scripts/.cache`).
-- Mengganti pin/label (mis. lokasi lain): `labels` di `scripts/build-maps.py`; geser label kecamatan: `KEC_OFF` di `HeroMap.vue`.
-- Warna sorotan biru: `#mp-hl` di `HeroMapSvg.vue` (memakai palet merek).
-
-**Atribusi data (wajib dipertahankan, tampil kecil di bawah peta):**
-- Garis pantai: © OpenStreetMap contributors (lisensi ODbL), lewat paket `@geo-maps/countries-land-250m`,
-  diekstrak ke `scripts/data/osm-land-bali-250m.json`.
-- Batas provinsi/kabupaten/kecamatan: [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (lisensi MIT).
-  Datanya sudah disederhanakan oleh sumbernya, sehingga hanya dipakai untuk pembagian warna & garis batas; batas wilayah di peta ini
-  bersifat ilustrasi, bukan peta resmi.
+- Komponen: `src/components/maps/HeroMap.vue`. Gambar: `src/assets/images/peta/` (cat air, latar transparan).
+- Posisi gambar, pin, dan nama kecamatan: `src/data/peta.js`. Nama ditulis sebagai teks website, bukan bagian gambar.
 
 ## Motif ukiran Buleleng
 

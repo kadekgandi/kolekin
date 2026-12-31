@@ -47,12 +47,6 @@ export const copy = {
       'Animasi peta: dari Indonesia, zoom ke Bali, lalu ke Kabupaten Buleleng, dan kembali ke Indonesia',
       'Map animation: from Indonesia, zooming into Bali, then Buleleng Regency, and back out to Indonesia',
     ),
-    levelsLabel: L('Tingkat peta', 'Map level'),
-    levels: { indonesia: L('Indonesia', 'Indonesia'), bali: L('Bali', 'Bali'), buleleng: L('Buleleng', 'Buleleng') },
-    credit: L(
-      'Peta: © OpenStreetMap contributors · batas wilayah: cahyadsn/wilayah_boundaries (MIT)',
-      'Map: © OpenStreetMap contributors · boundaries: cahyadsn/wilayah_boundaries (MIT)',
-    ),
   },
   team: {
     title: L('Struktur Tim', 'Our Team'),

@@ -33,7 +33,7 @@ const ARROWS = [
   { d: 'M490 300 C540 276, 566 204, 640 172', color: '#3d2e00' },
 ]
 
-const TILES = ['#fbb601', '#f2b94a', '#8ac8ff', '#afc4dc', '#e8bb72']
+const TILES = ['#fbb601', '#f2b94a', '#8ac8ff', '#afc4dc', '#e8bb72', '#c7c1b9']
 const BARS = [20, 34, 48, 62]
 
 // Handler klik/hover untuk objek & label pada gambar
@@ -165,8 +165,8 @@ const hit = (i) => ({
         <rect x="470" y="24" width="118" height="92" rx="10" fill="#fff" stroke="#3d2e00" stroke-width="3" />
         <template v-for="(color, t) in TILES" :key="t">
           <g class="ck-tile" :style="{ animationDelay: `${t * 0.25}s` }">
-            <rect :x="481 + (t % 3) * 34 + (t > 2 ? 17 : 0)" :y="38 + Math.floor(t / 3) * 34" width="28" height="28" rx="6" :fill="color" />
-            <circle :cx="495 + (t % 3) * 34 + (t > 2 ? 17 : 0)" :cy="52 + Math.floor(t / 3) * 34" r="5" fill="#fff" fill-opacity="0.9" />
+            <rect :x="481 + (t % 3) * 34" :y="38 + Math.floor(t / 3) * 34" width="28" height="28" rx="6" :fill="color" />
+            <circle :cx="495 + (t % 3) * 34" :cy="52 + Math.floor(t / 3) * 34" r="5" fill="#fff" fill-opacity="0.9" />
           </g>
         </template>
       </g>

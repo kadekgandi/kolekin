@@ -3,11 +3,12 @@ import heroImg from '@/assets/images/hero-kolekin.jpg'
 import bannerImg from '@/assets/images/banner-minyak.jpg'
 import peluangBg from '@/assets/images/peluang-bg.jpg'
 import aboutImg from '@/assets/images/tentang-kolekin.webp'
-import imgJerigen from '@/assets/images/skema/jerigen.webp'
-import imgEmber from '@/assets/images/skema/ember.webp'
-import imgKamera from '@/assets/images/skema/kamera.webp'
-import imgLaporan from '@/assets/images/skema/laporan.webp'
-import imgSabun from '@/assets/images/skema/sabun.webp'
+import imgPeta from '@/assets/images/skema/foto-peta.webp'
+import imgSampah from '@/assets/images/skema/foto-sampah.webp'
+import imgTruk from '@/assets/images/skema/foto-truk.webp'
+import imgKamera from '@/assets/images/skema/foto-kamera.webp'
+import imgSabun from '@/assets/images/skema/foto-sabun.webp'
+import imgLaporan from '@/assets/images/skema/foto-laporan.webp'
 
 export const navLinks = [
   { label: L('Tentang', 'About'), hash: '#tentang' },
@@ -167,21 +168,21 @@ export const caraKerja = {
   ],
 }
 
-// Isi mengikuti dokumen "SKEMA BISNIS KOLEKIN" (skema 4.1, 4.2, 4.4, 4.5, 4.6).
+// Isi mengikuti dokumen "SKEMA BISNIS KOLEKIN" (skema 4.1 sampai 4.6).
 // Jangan cantumkan angka harga di sini: harga dibahas lewat WhatsApp (panduan brand bagian 7).
 // Item pertama tampil sebagai kartu utama di samping judul, sisanya sebagai kartu lebar.
 export const skema = {
   title: L('Skema Kreatif', 'Creative Schemes'),
-  subtitle: L('Lima cara jelantah Anda memberi nilai lebih.', 'Five ways your used oil gives you more.'),
+  subtitle: L('Enam cara jelantah Anda memberi nilai lebih.', 'Six ways your used oil gives you more.'),
   listTitle: L('Pilih yang cocok untuk usaha Anda', 'Pick what suits your business'),
   other: L(
-    'Lokasi di luar area layanan atau punya kebutuhan khusus?',
-    'Outside our service area, or have a special request?',
+    'Belum yakin skema mana yang cocok?',
+    'Not sure which scheme fits?',
   ),
   otherCta: L('Ceritakan ke kami', 'Tell us about it'),
   items: [
     {
-      image: imgJerigen,
+      image: imgPeta,
       title: L('Harga per Area', 'Price by Area'),
       text: L(
         'Jelantah dibayar per kilogram sesuai lokasi Anda, ditimbang langsung di tempat.',
@@ -189,11 +190,19 @@ export const skema = {
       ),
     },
     {
-      image: imgEmber,
+      image: imgSampah,
       title: L('Bundling Sampah Makanan', 'Food Waste Bundling'),
       text: L(
         'Sampah makanan ikut diangkut gratis saat kami menjemput jelantah, dengan batas per kunjungan.',
         'We collect your food waste for free when we pick up your oil, up to a limit per visit.',
+      ),
+    },
+    {
+      image: imgTruk,
+      title: L('Potong Biaya (Net‑Off)', 'Cost Offset (Net‑Off)'),
+      text: L(
+        'Untuk lokasi di luar area layanan: nilai jelantah Anda memotong biaya angkut, termasuk sampah makanan.',
+        'For locations outside our service area: the value of your oil offsets the pickup cost, food waste included.',
       ),
     },
     {

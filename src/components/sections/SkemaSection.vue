@@ -43,7 +43,9 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
         </div>
 
         <article class="glass mt-16 sm:mt-24 px-3 min-[360px]:px-4 pb-5 sm:px-7 sm:pb-7">
-          <img :src="featured.image" alt="" width="640" height="640" decoding="async" class="mx-auto -mt-16 sm:-mt-24 w-32 sm:w-52 h-auto" />
+          <div class="photo mx-auto -mt-14 sm:-mt-20 h-28 sm:h-44">
+            <img :src="featured.image" alt="" decoding="async" />
+          </div>
           <h3 class="mt-1 text-lg sm:text-2xl font-extrabold leading-tight">{{ featured.title }}</h3>
           <p class="mt-2 text-[13px] sm:text-base leading-normal text-white/85">{{ featured.text }}</p>
           <a :href="waFor(featured)" target="_blank" rel="noopener noreferrer" class="btn btn-line mt-4" :aria-label="`${ui.skema.consult}: ${featured.title}`">
@@ -63,7 +65,9 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
           class="glass flex items-center gap-2 sm:gap-8 py-5 sm:py-9"
           :class="i % 2 ? 'flex-row-reverse pl-5 pr-1 sm:pl-12 sm:pr-8' : 'pr-5 pl-1 sm:pr-12 sm:pl-8'"
         >
-          <img :src="item.image" alt="" width="640" height="640" loading="lazy" decoding="async" class="shrink-0 w-[40%] sm:w-72 h-auto self-start sm:self-center -mt-14 sm:-mt-24 sm:-mb-6" />
+          <div class="photo shrink-0 w-[42%] h-36 sm:w-72 sm:h-72 self-start sm:self-center -mt-12 sm:-mt-24 sm:-mb-6">
+            <img :src="item.image" alt="" loading="lazy" decoding="async" />
+          </div>
           <div class="min-w-0 flex-1">
             <h4 class="text-lg sm:text-3xl font-extrabold leading-tight">{{ item.title }}</h4>
             <p class="mt-2 sm:mt-3 text-[13px] sm:text-lg leading-normal sm:leading-relaxed text-white/85">{{ item.text }}</p>
@@ -110,6 +114,21 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
   .glass {
     border-radius: 2.75rem;
   }
+}
+.photo {
+  @apply relative flex items-center justify-center;
+}
+/* cahaya hangat di belakang foto supaya objek gelap tetap terbaca */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 6% 0 0;
+  background: radial-gradient(closest-side, rgba(251, 182, 1, 0.3), transparent);
+}
+.photo img {
+  @apply relative object-contain object-top;
+  height: 100%;
+  width: 100%;
 }
 .btn {
   @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-2 min-[360px]:px-4 sm:px-6 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;

@@ -37,8 +37,8 @@ export const copy = {
     consultGeneral: L('Konsultasi via WhatsApp', 'Consult on WhatsApp'),
     message: L('Halo Kolekin, saya ingin konsultasi tentang skema “{title}” untuk usaha saya.', 'Hello Kolekin, I would like to consult about the “{title}” scheme for my business.'),
     otherMessage: L(
-      'Halo Kolekin, saya ingin berdiskusi. Lokasi saya di luar area layanan atau punya kebutuhan khusus.',
-      'Hello Kolekin, I would like to talk. My location is outside the service area or I have a special request.',
+      'Halo Kolekin, saya belum yakin skema mana yang cocok untuk usaha saya. Boleh dibantu?',
+      'Hello Kolekin, I am not sure which scheme fits my business. Could you help?',
     ),
   },
   heroMap: {

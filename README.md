@@ -119,5 +119,5 @@ Di Netlify, Vercel, dan Cloudflare Pages alamatnya terbaca otomatis, tetapi seba
 
 Karena memakai URL bersih (`/pt-bhuana`, bukan `#pt-bhuana`), hosting harus mengarahkan semua path ke `index.html`.
 `public/_redirects` sudah disiapkan untuk Netlify / Cloudflare Pages.
-Untuk Vercel tambahkan `vercel.json` berisi `{ "cleanUrls": true, "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`.
+Untuk Vercel sudah disiapkan di `vercel.json`.
 Untuk Nginx: `try_files $uri $uri.html /index.html;`.

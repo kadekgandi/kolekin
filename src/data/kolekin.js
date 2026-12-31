@@ -59,17 +59,18 @@ export const about = {
   title: L('Tentang Kolekin', 'About Kolekin'),
   paragraphs: [
     L(
-      'Kolekin mengelola minyak jelantah dan sisa makanan dari vila, hotel, restoran, dan usaha kuliner lainnya di Bali, dimulai dari Kabupaten Buleleng.',
-      'Kolekin manages used cooking oil and food waste from villas, hotels, restaurants, and other food businesses in Bali, starting in Buleleng Regency.',
+      'Kolekin mengelola **minyak jelantah dan sisa makanan** dari vila, hotel, restoran, dan usaha kuliner lainnya di Bali, dimulai dari **Kabupaten Buleleng**.',
+      'Kolekin manages **used cooking oil and food waste** from villas, hotels, restaurants, and other food businesses in Bali, starting in **Buleleng Regency**.',
     ),
     L(
-      'Kami tidak hanya bersaing soal harga, tetapi menawarkan skema yang kreatif. Minyak yang terkumpul kami salurkan ke mitra penampung untuk dikelola secara bertanggung jawab.',
-      'We do not compete on price alone; we offer creative schemes. The oil we collect is passed on to partner collectors to be handled responsibly.',
+      'Kami tidak hanya bersaing soal harga, tetapi menawarkan **skema yang kreatif**. Minyak yang terkumpul kami salurkan ke mitra penampung untuk **dikelola secara bertanggung jawab**.',
+      'We do not compete on price alone; we offer **creative schemes**. The oil we collect is passed on to partner collectors to be **handled responsibly**.',
     ),
   ],
-  // Foto: RDNE Stock project, Pexels (lisensi gratis) — https://www.pexels.com/photo/10432655/
+  // Foto: Firman Marek_Brew (Bandung), Pexels, lisensi gratis — https://www.pexels.com/photo/41186590/
+  // Orang di foto bukan mitra Kolekin: jangan ditulis seolah-olah ia merekomendasikan Kolekin.
   image: aboutImg,
-  imageAlt: L('Juru masak memegang wajan berisi minyak bekas menggoreng', 'Cook holding a pan of used frying oil'),
+  imageAlt: L('Pedagang gorengan di Indonesia menggoreng dengan wajan besar berisi minyak', 'Indonesian street vendor frying snacks in a large wok of oil'),
 }
 
 export const bannerAlt = L('Tekstur minyak jelantah dalam wadah', 'Texture of used cooking oil in a container')

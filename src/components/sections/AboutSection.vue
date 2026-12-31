@@ -53,7 +53,7 @@ const blue = computed(() => props.tone === 'blue')
             class="text-base leading-relaxed"
             :class="[i === 0 ? 'mt-5' : 'mt-4', blue ? 'text-brand-navy/90 sm:text-lg sm:leading-8' : 'text-slate-700']"
           >
-            <RichText :text="text" variant="bold" />
+            <RichText :text="text" :variant="variant === 'kolekin' ? 'espresso' : 'bold'" />
           </p>
         </div>
       </div>

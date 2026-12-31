@@ -61,14 +61,13 @@ const closeStep = () => (selected.value = null)
             <p class="mt-2 text-base text-slate-600 leading-relaxed flex-1">{{ step.short }}</p>
             <button
               type="button"
-              class="mt-5 self-start inline-flex items-center gap-1.5 text-sm font-bold text-brand-blueMid hover:text-brand-navy underline underline-offset-4 decoration-2 decoration-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blueMid rounded"
+              class="mt-5 self-start text-sm font-bold text-brand-blueMid hover:text-brand-navy underline underline-offset-4 decoration-2 decoration-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blueMid rounded"
               :aria-label="`${ui.caraKerja.detail}: ${step.title}`"
               @click="openStep(i)"
               @focus="active = i"
               @blur="active = null"
             >
               {{ ui.caraKerja.detail }}
-              <span aria-hidden="true">→</span>
             </button>
           </li>
         </ol>

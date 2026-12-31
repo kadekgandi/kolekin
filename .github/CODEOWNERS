@@ -1,0 +1,5 @@
+# Perubahan kode ditinjau pemilik. Folder blog sengaja tanpa pemilik supaya penulis bisa menerbitkan artikel sendiri.
+# Aturan ini baru mengikat setelah perlindungan branch `main` diaktifkan (lihat docs/PANDUAN-ADMIN-BLOG.md).
+* @kadekgandi
+/src/content/blog/
+/public/uploads/blog/

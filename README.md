@@ -96,6 +96,12 @@ export const cta = { title: L('Mulai bersama Kolekin', 'Start with Kolekin') }
 - Untuk menambah bahasa ketiga, tambahkan kode bahasa di `LOCALES` (`src/i18n/core.js`), isi argumen ketiga pada `L(...)`,
   dan tambahkan tombolnya di `LanguageSwitch.vue`.
 
+## Menulis artikel blog
+
+Tim menulis lewat panel di `/admin`. Cara memasang login, menambah penulis, dan menerbitkan artikel ada di [docs/PANDUAN-ADMIN-BLOG.md](docs/PANDUAN-ADMIN-BLOG.md).
+
+Artikelnya tersimpan di `src/content/blog/<alamat-artikel>.json` (blok `id` wajib, blok `en` opsional) dan fotonya di `public/uploads/blog/`. Artikel yang belum lengkap dilewati saat build, dengan peringatan di log.
+
 ## Yang masih perlu diisi / diganti
 
 - [ ] **Email & media sosial** — isi `EMAIL` dan `SOCIAL_LINKS` di `data/site.js`. Selama kosong, tidak ditampilkan.

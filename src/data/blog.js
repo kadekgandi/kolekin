@@ -1,46 +1,46 @@
 import { L } from '@/i18n'
 
-// Tambah berita baru di bagian paling atas. `slug` menjadi alamat: /blog/<slug>
-export const posts = [
-  {
-    slug: 'banjir-sambangan',
-    title: L('Hujan di Buleleng, Banjir di Sambangan Diduga Dipicu Sampah', 'Rain in Buleleng: Sambangan Flood Believed to Be Linked to Waste'),
-    summary: L(
-      'Sampah organik dan plastik diduga menghambat aliran air saat hujan turun di Buleleng.',
-      'Organic and plastic waste is believed to have blocked water flow when rain fell in Buleleng.',
-    ),
-    paragraphs: [
-      L(
-        'Hujan yang mengguyur Buleleng diikuti banjir di daerah Sambangan, Kecamatan Sukasada. Tumpukan sampah organik dan sampah plastik diduga menjadi penyebabnya.',
-        'Rain in Buleleng was followed by flooding in the Sambangan area, Sukasada District. A build-up of organic and plastic waste is believed to be the cause.',
-      ),
-      L(
-        'Daun, ranting, sisa makanan, dan kemasan plastik yang masuk ke selokan atau sungai dapat menyumbat aliran. Ketika debit air naik, air mencari jalan lain dan meluap ke jalan serta permukiman.',
-        'Leaves, twigs, food scraps and plastic packaging that end up in drains or rivers can block the flow. When the water rises, it finds another way and spills onto roads and homes.',
-      ),
-      L(
-        'Pencegahannya bisa dimulai dari rumah dan tempat usaha. Pisahkan sampah organik dari plastik, jangan membuang apa pun ke saluran air, dan bersihkan selokan di sekitar sebelum hujan deras.',
-        'Prevention can start at home and at work. Separate organic waste from plastic, never dump anything into waterways, and clear nearby drains before heavy rain.',
-      ),
-      L(
-        'Pemerintah Kabupaten Buleleng juga telah mewajibkan warga memilah sampah dari rumah mulai 1 Mei 2026.',
-        'The Buleleng Regency government has also required residents to sort waste at home since 1 May 2026.',
-      ),
-      L(
-        'Bagi vila, hotel, restoran, dan usaha kuliner, Kolekin dapat mengambil sisa makanan bersama minyak jelantah agar tidak berakhir di lingkungan.',
-        'For villas, hotels, restaurants and food businesses, Kolekin can collect food waste together with used cooking oil so it does not end up in the environment.',
-      ),
-    ],
-    source: {
-      label: L('Aturan pilah sampah: Koran Buleleng', 'Waste sorting rule: Koran Buleleng'),
-      url: 'https://koranbuleleng.com/2026/04/14/pemkab-buleleng-wajibkan-warga-pilah-sampah-dari-rumah-mulai-1-mei-2026-pelanggar-terancam-sanksi/',
-    },
-  },
-]
+// Satu artikel = satu file di src/content/blog/<slug>.json; alamatnya /blog/<slug>.
+// Gambar artikel ditaruh di public/uploads/blog/ (1200x675, JPG).
+// Isi (`body`) memakai penanda sederhana: baris kosong = paragraf baru, "## " = subjudul,
+// "- " = poin, "1. " = daftar bernomor, **teks** = tebal.
+const files = import.meta.glob('/src/content/blog/*.json', { eager: true, import: 'default' })
+
+const both = (t) => t && L(t.id, t.en || t.id)
+
+export const posts = Object.entries(files)
+  .map(([path, p]) => ({
+    ...p,
+    slug: path.split('/').pop().replace('.json', ''),
+    title: both(p.title),
+    summary: both(p.summary),
+    imageAlt: both(p.imageAlt),
+    body: both(p.body),
+    source: p.source && { ...p.source, label: both(p.source.label) },
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+
+export const categories = {
+  berita: L('Berita', 'News'),
+  edukasi: L('Edukasi', 'Explainers'),
+  tips: L('Tips', 'Tips'),
+}
 
 export const blogText = {
   heading: L('Blog Kolekin', 'Kolekin Blog'),
   intro: L('Berita dan cerita seputar sampah dan lingkungan di Buleleng.', 'News and stories about waste and the environment in Buleleng.'),
-  read: L('Baca berita', 'Read story'),
-  back: L('Kembali ke Blog', 'Back to Blog'),
+  all: L('Semua', 'All'),
+  categoriesLabel: L('Kategori', 'Categories'),
+  latest: L('Terbaru', 'Latest'),
+  more: L('Berita lainnya', 'More stories'),
+  empty: L('Belum ada artikel di kategori ini.', 'No articles in this category yet.'),
+  readAlso: L('Baca juga', 'Read also'),
+  author: L('Redaksi Kolekin', 'Kolekin Editorial Team'),
+  minutes: L('{n} menit baca', '{n} min read'),
+  source: L('Sumber', 'Source'),
+  share: L('Bagikan', 'Share'),
+  copy: L('Salin tautan', 'Copy link'),
+  copied: L('Tautan sudah disalin.', 'Link copied.'),
+  ctaTitle: L('Punya minyak jelantah?', 'Got used cooking oil?'),
+  ctaText: L('Kirim lokasi dan perkiraan jumlahnya, tim kami yang jemput.', 'Send your location and estimated amount, and our team will collect it.'),
 }

@@ -38,7 +38,7 @@ export function linkPreview({ alias }) {
       const id = (v) => v?.id ?? v
       const pages = [
         ...Object.values(SEO).filter((p) => p.path),
-        ...posts.map((p) => ({ ...SEO.blog, path: `/blog/${p.slug}`, title: p.title, description: p.summary, type: 'article' })),
+        ...posts.map((p) => ({ ...SEO.blog, path: `/blog/${p.slug}`, title: p.title, description: p.summary, type: 'article', image: p.image, imageHeight: 675, date: p.date })),
       ]
       const template = await readFile(join(outDir, 'index.html'), 'utf8')
 
@@ -53,7 +53,8 @@ export function linkPreview({ alias }) {
           `<meta property="og:description" content="${description}" />`,
           `<meta property="og:image" content="${base}${p.image}" />`,
           `<meta property="og:image:width" content="1200" />`,
-          `<meta property="og:image:height" content="630" />`,
+          `<meta property="og:image:height" content="${p.imageHeight || 630}" />`,
+          ...(p.date ? [`<meta property="article:published_time" content="${p.date}" />`] : []),
           `<meta name="twitter:card" content="summary_large_image" />`,
           ...(base ? [`<meta property="og:url" content="${base}${p.path}" />`, `<link rel="canonical" href="${base}${p.path}" />`] : []),
         ]

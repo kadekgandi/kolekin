@@ -96,6 +96,14 @@ export const cta = { title: L('Mulai bersama Kolekin', 'Start with Kolekin') }
 - Untuk menambah bahasa ketiga, tambahkan kode bahasa di `LOCALES` (`src/i18n/core.js`), isi argumen ketiga pada `L(...)`,
   dan tambahkan tombolnya di `LanguageSwitch.vue`.
 
+## Menulis artikel blog
+
+1. Salin salah satu file di `src/content/blog/`, ganti namanya. Nama file menjadi alamat: `/blog/<nama-file>`.
+2. Isi judul, kategori (`berita`, `edukasi`, `tips`), tanggal (`2026-12-31`), ringkasan, dan isi. Kolom `en` boleh kosong; versi Indonesia akan dipakai.
+3. Taruh gambar 1200x675 (JPG) di `public/uploads/blog/`, lalu tulis alamatnya di `image`.
+
+Penanda di `body`: baris kosong = paragraf baru, `## ` = subjudul, `- ` = poin, `1. ` = daftar bernomor, `**teks**` = tebal.
+
 ## Yang masih perlu diisi / diganti
 
 - [ ] **Email & media sosial** — isi `EMAIL` dan `SOCIAL_LINKS` di `data/site.js`. Selama kosong, tidak ditampilkan.

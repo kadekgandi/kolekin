@@ -1,21 +1,26 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import IconClose from '@/components/icons/IconClose.vue'
+import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
 import { useContactModal } from '@/composables/useContactModal'
 import { useToast } from '@/composables/useToast'
-import { sendContactMessage } from '@/services/contact'
-import { BRANDS, MODAL_COPY, SITE_TEXT } from '@/data/site'
+import { useFocusTrap } from '@/composables/useFocusTrap'
+import { BRANDS, EMAIL, MODAL_COPY, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
 import { fmt, useCopy, useLocalized } from '@/i18n'
 
 const { state, closeContact } = useContactModal()
 const { showToast } = useToast()
 const ui = useCopy()
-const site = useLocalized(SITE_TEXT)
 const modalCopy = useLocalized(MODAL_COPY)
 
-const form = reactive({ name: '', contact: '', message: '' })
-const submitting = ref(false)
+const form = reactive({ name: '', location: '', message: '' })
+const tried = ref(false) // pesan galat baru muncul setelah tombol kirim ditekan
+const panel = ref(null)
 const nameInput = ref(null)
+let lastFocus = null
+useFocusTrap(panel)
+
+const missing = (key) => tried.value && !form[key].trim()
 
 const isBhuana = computed(() => state.brand === BRANDS.bhuana)
 const subtitle = computed(() => modalCopy.value[state.brand] ?? modalCopy.value[BRANDS.kolekin])
@@ -27,21 +32,22 @@ const submitClass = computed(() =>
     : 'bg-brand-gold text-brand-espresso hover:bg-brand-amber',
 )
 
-async function submit() {
-  if (submitting.value) return
-  submitting.value = true
-  try {
-    const name = form.name.trim()
-    await sendContactMessage({ brand: state.brand, name, contact: form.contact.trim(), message: form.message.trim() })
-    const brand = state.brand
-    Object.assign(form, { name: '', contact: '', message: '' })
-    closeContact()
-    showToast(fmt(ui.value.modal.success, { name, brand }))
-  } catch {
-    showToast(ui.value.modal.error)
-  } finally {
-    submitting.value = false
+// Pesan dirangkai lalu dibuka di WhatsApp; tidak ada data yang disimpan di website.
+function submit() {
+  tried.value = true
+  const empty = ['name', 'location', 'message'].find((k) => !form[k].trim())
+  if (empty) {
+    document.getElementById(`contact-${empty}`)?.focus()
+    return
   }
+  const greeting = fmt(ui.value.modal.waGreeting, { brand: state.brand, name: form.name.trim(), location: form.location.trim() })
+  const url = whatsappLink(`${greeting}\n\n${form.message.trim()}`)
+  const tab = window.open(url, '_blank')
+  if (tab) tab.opener = null
+  else window.location.href = url // pop-up diblokir: buka di tab yang sama
+  Object.assign(form, { name: '', location: '', message: '' })
+  closeContact()
+  showToast(ui.value.modal.success, 6000)
 }
 
 function onKeydown(e) {
@@ -54,11 +60,14 @@ watch(
   async (open) => {
     document.body.style.overflow = open ? 'hidden' : ''
     if (open) {
+      lastFocus = document.activeElement
+      tried.value = false
       window.addEventListener('keydown', onKeydown)
       await nextTick()
       nameInput.value?.focus()
     } else {
       window.removeEventListener('keydown', onKeydown)
+      lastFocus?.focus?.()
     }
   },
 )
@@ -69,7 +78,7 @@ onBeforeUnmount(() => {
 })
 
 const inputClass =
-  'w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-sky'
+  'w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-sky aria-[invalid=true]:border-red-600'
 </script>
 
 <template>
@@ -80,6 +89,7 @@ const inputClass =
       @click.self="closeContact"
     >
       <div
+        ref="panel"
         class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden"
         role="dialog"
         aria-modal="true"
@@ -100,9 +110,9 @@ const inputClass =
           </button>
         </div>
 
-        <form class="p-6 space-y-4" @submit.prevent="submit">
+        <form novalidate class="p-6 space-y-4" @submit.prevent="submit">
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
-            {{ ui.modal.official }} <strong>{{ site.phone }}</strong> &bull; <strong>{{ site.email }}</strong>
+            {{ ui.modal.official }} <strong>WhatsApp {{ WHATSAPP_DISPLAY }}</strong><template v-if="EMAIL"> &bull; <strong>{{ EMAIL }}</strong></template>
           </div>
 
           <div>
@@ -113,21 +123,27 @@ const inputClass =
               v-model="form.name"
               type="text"
               required
+              :aria-invalid="missing('name')"
+              aria-describedby="err-name"
               autocomplete="name"
               :placeholder="ui.modal.namePh"
               :class="inputClass"
             />
+            <p v-if="missing('name')" id="err-name" class="mt-1 text-xs text-red-700">{{ ui.modal.required }}</p>
           </div>
           <div>
-            <label for="contact-phone" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.contactLabel }}</label>
+            <label for="contact-location" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.locationLabel }}</label>
             <input
-              id="contact-phone"
-              v-model="form.contact"
+              id="contact-location"
+              v-model="form.location"
               type="text"
               required
-              :placeholder="ui.modal.contactPh"
+              :aria-invalid="missing('location')"
+              aria-describedby="err-location"
+              :placeholder="ui.modal.locationPh"
               :class="inputClass"
             />
+            <p v-if="missing('location')" id="err-location" class="mt-1 text-xs text-red-700">{{ ui.modal.required }}</p>
           </div>
           <div>
             <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">{{ ui.modal.messageLabel }}</label>
@@ -136,9 +152,12 @@ const inputClass =
               v-model="form.message"
               rows="3"
               required
+              :aria-invalid="missing('message')"
+              aria-describedby="err-message"
               :placeholder="ui.modal.messagePh"
               :class="inputClass"
             ></textarea>
+            <p v-if="missing('message')" id="err-message" class="mt-1 text-xs text-red-700">{{ ui.modal.required }}</p>
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
@@ -151,11 +170,10 @@ const inputClass =
             </button>
             <button
               type="submit"
-              :disabled="submitting"
-              class="px-5 py-2 text-sm font-bold rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              class="inline-flex items-center gap-2 px-5 py-2 text-sm font-bold rounded-lg transition-colors"
               :class="submitClass"
             >
-              {{ submitting ? ui.modal.sending : ui.modal.send }}
+              <IconWhatsApp class="w-4 h-4" /> {{ ui.modal.send }}
             </button>
           </div>
         </form>

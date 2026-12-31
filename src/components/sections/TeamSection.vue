@@ -5,7 +5,7 @@ import { useCopy } from '@/i18n'
 const props = defineProps({
   id: { type: String, default: 'tim' },
   variant: { type: String, default: 'kolekin' },
-  /** [{ name, role, photo }] — photo null = placeholder */
+  /** [{ name, role, photo }] — photo null = inisial */
   members: { type: Array, required: true },
 })
 
@@ -15,6 +15,15 @@ const THEMES = {
 }
 const theme = computed(() => THEMES[props.variant])
 const ui = useCopy()
+
+// Inisial dua kata pertama, tanpa gelar di depan ("Ir. ")
+const initials = (name) =>
+  name
+    .replace(/^(\w+\.\s*)+/, '')
+    .split(' ')
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
 </script>
 
 <template>
@@ -29,7 +38,7 @@ const ui = useCopy()
             :class="m.photo ? 'bg-slate-100' : `${theme.ph} flex items-center justify-center`"
           >
             <img v-if="m.photo" :src="m.photo" :alt="m.name" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-            <span v-else class="text-sm font-medium" :class="theme.phText">{{ ui.team.photo }}</span>
+            <span v-else aria-hidden="true" class="text-6xl font-black tracking-tight" :class="theme.phText">{{ initials(m.name) }}</span>
           </div>
           <h3 class="mt-4 font-bold text-base leading-snug" :class="theme.text">{{ m.name }}</h3>
           <p class="mt-1 text-sm text-slate-600">{{ m.role }}</p>

@@ -6,9 +6,8 @@ import IconFacebook from '@/components/icons/IconFacebook.vue'
 import IconTikTok from '@/components/icons/IconTikTok.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 import IconPin from '@/components/icons/IconPin.vue'
-import { useContactModal } from '@/composables/useContactModal'
-import { BRANDS, LOCATION, SITE_TEXT, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
-import { useCopy, useLocalized } from '@/i18n'
+import { EMAIL, LOCATION, SOCIAL_LINKS, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
+import { useCopy } from '@/i18n'
 
 const props = defineProps({
   variant: { type: String, default: 'kolekin' },
@@ -30,7 +29,6 @@ const THEMES = {
     iconHover: 'hover:bg-brand-gold hover:text-brand-espresso',
     groupHover: 'group-hover:bg-brand-gold group-hover:text-brand-espresso',
     groupText: 'group-hover:text-brand-gold',
-    contactBrand: BRANDS.kolekin,
   },
   bhuana: {
     bar: 'bg-brand-navyDeep',
@@ -38,23 +36,19 @@ const THEMES = {
     iconHover: 'hover:bg-brand-sky hover:text-brand-navy',
     groupHover: 'group-hover:bg-brand-sky group-hover:text-brand-navy',
     groupText: 'group-hover:text-brand-sky',
-    contactBrand: BRANDS.bhuana,
   },
 }
 const theme = computed(() => THEMES[props.variant])
 const year = new Date().getFullYear()
 
-const { openContact } = useContactModal()
 const ui = useCopy()
-const site = useLocalized(SITE_TEXT)
 
-// TODO: ganti dengan tautan akun resmi (href) begitu tersedia.
-// Sekarang tombol-tombol ini membuka modal kontak, sama seperti draft awal.
+// Tautan akun diisi di data/site.js; yang masih kosong tidak ditampilkan.
 const socials = [
-  { label: 'Instagram', icon: IconInstagram },
-  { label: 'Facebook', icon: IconFacebook },
-  { label: 'TikTok', icon: IconTikTok },
-]
+  { label: 'Instagram', icon: IconInstagram, href: SOCIAL_LINKS.instagram },
+  { label: 'Facebook', icon: IconFacebook, href: SOCIAL_LINKS.facebook },
+  { label: 'TikTok', icon: IconTikTok, href: SOCIAL_LINKS.tiktok },
+].filter((s) => s.href)
 </script>
 
 <template>
@@ -65,18 +59,19 @@ const socials = [
         <div class="lg:col-span-4">
           <slot name="brand" />
           <p class="mt-4 text-sm text-white/70 leading-relaxed max-w-xs">{{ description }}</p>
-          <div class="mt-6 flex items-center gap-3">
-            <button
+          <div v-if="socials.length" class="mt-6 flex items-center gap-3">
+            <a
               v-for="s in socials"
               :key="s.label"
-              type="button"
+              :href="s.href"
+              target="_blank"
+              rel="noopener noreferrer"
               :aria-label="`${s.label} ${brandName}`"
               class="w-10 h-10 rounded-full bg-white/10 text-white/80 flex items-center justify-center transition-colors"
               :class="theme.iconHover"
-              @click="openContact(theme.contactBrand)"
             >
               <component :is="s.icon" class="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
 
@@ -111,16 +106,16 @@ const socials = [
                 </div>
               </a>
             </li>
-            <li>
-              <button type="button" class="flex items-start gap-3 group text-left" @click="openContact(theme.contactBrand)">
+            <li v-if="EMAIL">
+              <a :href="`mailto:${EMAIL}`" class="flex items-start gap-3 group">
                 <span class="shrink-0 w-9 h-9 rounded-full bg-white/10 text-white/85 flex items-center justify-center transition-colors" :class="theme.groupHover">
                   <IconMail class="w-4 h-4" />
                 </span>
                 <div>
                   <p class="text-[11px] font-semibold uppercase tracking-wider text-white/45">{{ ui.footer.email }}</p>
-                  <p class="text-sm font-medium text-white transition-colors" :class="theme.groupText">{{ site.email }}</p>
+                  <p class="text-sm font-medium text-white transition-colors" :class="theme.groupText">{{ EMAIL }}</p>
                 </div>
-              </button>
+              </a>
             </li>
             <li class="flex items-start gap-3">
               <span class="shrink-0 w-9 h-9 rounded-full bg-white/10 text-white/85 flex items-center justify-center">
@@ -143,9 +138,7 @@ const socials = [
           &copy; {{ year }} <strong class="text-white/85 font-semibold">{{ brandName }}</strong>{{ brandSuffix }}. All Rights Reserved.
         </p>
         <div class="flex items-center gap-5">
-          <!-- TODO: arahkan ke halaman Syarat & Ketentuan / Kebijakan Privasi saat sudah ada -->
-          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">{{ ui.footer.terms }}</button>
-          <button type="button" class="hover:text-white transition-colors" @click="openContact(theme.contactBrand)">{{ ui.footer.privacy }}</button>
+          <RouterLink :to="{ name: 'privasi' }" class="hover:text-white transition-colors">{{ ui.footer.privacy }}</RouterLink>
         </div>
       </div>
     </div>

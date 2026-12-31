@@ -6,10 +6,12 @@ export const WHATSAPP_NUMBER = '6282145108485' // format internasional tanpa +
 export const WHATSAPP_DISPLAY = '082145108485'
 export const LOCATION = 'Singaraja, Buleleng, Bali'
 
-// TODO: isi saat data kontak resmi sudah ada
-export const SITE_TEXT = {
-  phone: L('[Nomor telepon]', '[Phone number]'),
-  email: L('[Alamat email]', '[Email address]'),
+// Kosong ('') = tidak ditampilkan di website. Isi begitu sudah ada, baris/tombolnya langsung muncul.
+export const EMAIL = '' // contoh: 'halo@domainanda.com'
+export const SOCIAL_LINKS = {
+  instagram: '', // contoh: 'https://www.instagram.com/namaakun'
+  facebook: '',
+  tiktok: '',
 }
 
 // Nama merek: dipakai sebagai penanda (bukan untuk diterjemahkan)

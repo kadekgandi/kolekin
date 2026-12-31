@@ -20,6 +20,8 @@ Butuh Node.js 20.19+ atau 22.12+ (syarat Vite 7). Cek dengan `node -v`.
 | ------------- | ----------------------- | -------------------- |
 | `/`           | `views/KolekinView.vue` | Emas / espresso      |
 | `/pt-bhuana`  | `views/BhuanaView.vue`  | Biru / navy          |
+| `/blog`       | `views/BlogView.vue`    | Emas / espresso      |
+| `/kebijakan-privasi`, 404 | `views/PageView.vue` (isi: `data/pages.js`) | Emas / espresso |
 
 Link anchor seperti `/#skema` dan `/pt-bhuana#unit` ditangani oleh `router/index.js`
 (scroll halus, sudah memperhitungkan tinggi header sticky).
@@ -39,7 +41,6 @@ src/
 ├─ composables/       useContactModal, useToast, useInView
 ├─ data/              SEMUA teks & konten ada di sini (site, kolekin, bhuana, team, misiBhuana)
 ├─ i18n/              core.js (mesin dua bahasa), copy.js (teks tombol/form/footer)
-├─ services/          contact.js  ← tempat menyambung ke backend nanti
 ├─ router/            index.js
 └─ views/             KolekinView, BhuanaView
 ```
@@ -55,21 +56,10 @@ src/
 ## Peta animasi di hero PT Bhuana
 
 Hero menampilkan peta yang bergerak: **Indonesia → (zoom in) Bali → (zoom in) Kab. Buleleng → (zoom out) Indonesia**, berulang.
-Tiga tombol kecil di bawah peta (INDONESIA · BALI · BULELENG) bisa diklik untuk melompat ke level tertentu.
 Animasi berhenti otomatis saat peta tidak terlihat / tab tidak aktif, dan dimatikan bagi pengunjung yang memilih "kurangi gerakan".
 
-- Komponen: `src/components/maps/HeroMap.vue` (pengendali animasi) dan `HeroMapSvg.vue` (gambar).
-- Data peta: `src/data/maps.generated.js` — **dibuat otomatis**, jangan diedit manual. Untuk membuat ulang:
-  `python3 scripts/build-maps.py` (butuh internet; hasil unduhan di-cache di `scripts/.cache`).
-- Mengganti pin/label (mis. lokasi lain): `labels` di `scripts/build-maps.py`; geser label kecamatan: `KEC_OFF` di `HeroMap.vue`.
-- Warna sorotan biru: `#mp-hl` di `HeroMapSvg.vue` (memakai palet merek).
-
-**Atribusi data (wajib dipertahankan, tampil kecil di bawah peta):**
-- Garis pantai: © OpenStreetMap contributors (lisensi ODbL), lewat paket `@geo-maps/countries-land-250m`,
-  diekstrak ke `scripts/data/osm-land-bali-250m.json`.
-- Batas provinsi/kabupaten/kecamatan: [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (lisensi MIT).
-  Datanya sudah disederhanakan oleh sumbernya, sehingga hanya dipakai untuk pembagian warna & garis batas; batas wilayah di peta ini
-  bersifat ilustrasi, bukan peta resmi.
+- Komponen: `src/components/maps/HeroMap.vue`. Gambar: `src/assets/images/peta/` (cat air, latar transparan).
+- Posisi gambar, pin, dan nama kecamatan: `src/data/peta.js`. Nama ditulis sebagai teks website, bukan bagian gambar.
 
 ## Motif ukiran Buleleng
 
@@ -88,7 +78,7 @@ Sketsa asli resolusi penuh (untuk kebutuhan desain: hero, poster, kartu nama, ds
 
 - Pengunjung pertama selalu melihat **Bahasa Indonesia**. Bahasa browser tidak dipakai untuk menebak.
 - Tombol **ID | EN** ada di header. Pilihan disimpan di perangkat pengunjung (`localStorage`),
-  jadi kunjungan berikutnya mengikuti pilihan terakhir. Tautan `https://situsanda/?lang=en` membuka versi Inggris.
+  jadi kunjungan berikutnya mengikuti pilihan terakhir. Tautan `https://situsanda/?lang=en` membuka versi Inggris untuk kunjungan itu saja (tidak disimpan).
 - Judul tab dan meta description juga ikut berganti.
 - **Akronim BHUANA** (Build, Harmonize, Unlock, Accelerate, Navigate, Amplify) tetap berbahasa Inggris di kedua bahasa.
   Di versi Indonesia padanannya (Bangun, Harmonisasi, ...) tampil kecil di sampingnya.
@@ -108,15 +98,26 @@ export const cta = { title: L('Mulai bersama Kolekin', 'Start with Kolekin') }
 
 ## Yang masih perlu diisi / diganti
 
-- [ ] **Nomor telepon & email resmi** — masih `[Nomor telepon]` / `[Alamat email]` (`data/site.js`).
-- [ ] **Foto "Tentang Kolekin"** — masih hotlink ke situs Astra Agro (`data/kolekin.js`). Ganti dengan foto milik sendiri.
-- [ ] **Link media sosial** — tombol Instagram/Facebook/TikTok di footer masih membuka modal kontak (`SiteFooter.vue`).
-- [ ] **Halaman Syarat & Ketentuan / Kebijakan Privasi** — tombolnya masih membuka modal kontak.
-- [ ] **Form kontak** — saat ini simulasi (hanya toast). Sambungkan ke API di `src/services/contact.js`.
+- [ ] **Email & media sosial** — isi `EMAIL` dan `SOCIAL_LINKS` di `data/site.js`. Selama kosong, tidak ditampilkan.
+- [ ] **Foto tim** — anggota tanpa foto tampil sebagai inisial (`data/team.js`).
+- [ ] **Alamat website** — isi `SITE_URL` saat build (lihat bagian Pratinjau tautan).
+
+Form kontak tidak memakai backend: isinya dirangkai menjadi pesan dan dibuka di WhatsApp.
+
+## Pratinjau tautan (WhatsApp, Facebook)
+
+`npm run build` membuat HTML terpisah untuk tiap halaman lengkap dengan tag Open Graph, `sitemap.xml`, dan `robots.txt`
+(`scripts/link-preview.js`; teksnya dari `data/seo.js`). Gambar pratinjau butuh alamat lengkap website:
+
+```bash
+SITE_URL=https://domainanda.com npm run build
+```
+
+Di Netlify, Vercel, dan Cloudflare Pages alamatnya terbaca otomatis, tetapi sebaiknya tetap isi `SITE_URL` bila memakai domain sendiri.
 
 ## Deploy
 
 Karena memakai URL bersih (`/pt-bhuana`, bukan `#pt-bhuana`), hosting harus mengarahkan semua path ke `index.html`.
 `public/_redirects` sudah disiapkan untuk Netlify / Cloudflare Pages.
-Untuk Vercel tambahkan `vercel.json` berisi `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`.
-Untuk Nginx: `try_files $uri /index.html;`.
+Untuk Vercel sudah disiapkan di `vercel.json`.
+Untuk Nginx: `try_files $uri $uri.html /index.html;`.

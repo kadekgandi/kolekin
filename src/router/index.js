@@ -1,49 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { watch } from 'vue'
-import { L, locale, localize } from '@/i18n'
+import { posts } from '@/data/blog'
+import { SEO } from '@/data/seo'
+import { locale, localize } from '@/i18n'
 
 // Tinggi header sticky (h-16 = 64px) — dipakai sebagai offset saat scroll ke anchor.
 const HEADER_OFFSET = 64
 // Jeda singkat saat pindah halaman supaya transisi selesai sebelum scroll.
 const PAGE_SWITCH_DELAY = 350
 
+// Judul & deskripsi tiap halaman ada di data/seo.js (dipakai juga untuk pratinjau tautan saat build)
 const routes = [
-  {
-    path: '/',
-    name: 'kolekin',
-    component: () => import('@/views/KolekinView.vue'),
-    meta: {
-      title: L('Kolekin Solusi Sampahmu', 'Kolekin: Your Waste Solution'),
-      description: L(
-        'Kolekin: pengambilan minyak jelantah dan sisa makanan untuk vila, hotel, restoran, dan usaha kuliner di Bali. Unit bisnis PT Bhuana Enviro Solusi.',
-        'Kolekin: collection of used cooking oil and food waste for villas, hotels, restaurants, and food businesses in Bali. A business unit of PT Bhuana Enviro Solusi.',
-      ),
-    },
-  },
-  {
-    path: '/pt-bhuana',
-    name: 'pt-bhuana',
-    component: () => import('@/views/BhuanaView.vue'),
-    meta: {
-      title: 'PT Bhuana Enviro Solusi',
-      hideIcon: true,
-      description: L(
-        'PT Bhuana Enviro Solusi: unit bisnis kreatif untuk pengelolaan limbah, didukung riset dan pengembangan.',
-        'PT Bhuana Enviro Solusi: creative business units for waste management, backed by research and development.',
-      ),
-    },
-  },
-  {
-    path: '/blog/:slug?',
-    name: 'blog',
-    component: () => import('@/views/BlogView.vue'),
-    meta: {
-      title: 'Blog Kolekin',
-      description: L('Berita dan cerita seputar sampah dan lingkungan di Buleleng.', 'News and stories about waste and the environment in Buleleng.'),
-    },
-  },
-  // Rute tak dikenal kembali ke beranda
-  { path: '/:pathMatch(.*)*', redirect: { name: 'kolekin' } },
+  { path: '/', name: 'kolekin', component: () => import('@/views/KolekinView.vue'), meta: SEO.kolekin },
+  { path: '/pt-bhuana', name: 'pt-bhuana', component: () => import('@/views/BhuanaView.vue'), meta: { ...SEO.bhuana, hideIcon: true } },
+  { path: '/blog/:slug?', name: 'blog', component: () => import('@/views/BlogView.vue'), meta: SEO.blog },
+  { path: '/kebijakan-privasi', name: 'privasi', component: () => import('@/views/PageView.vue'), meta: { ...SEO.privasi, page: 'privacy' } },
+  { path: '/:pathMatch(.*)*', name: 'tidak-ditemukan', component: () => import('@/views/PageView.vue'), meta: { ...SEO.notFound, page: 'notFound' } },
 ]
 
 const router = createRouter({
@@ -74,7 +46,8 @@ function applyIcon(route) {
 // Judul tab & meta description mengikuti halaman + bahasa aktif
 function applyMeta(route) {
   if (typeof document === 'undefined') return
-  const meta = localize(route.meta, locale.value)
+  const post = route.name === 'blog' && posts.find((p) => p.slug === route.params.slug)
+  const meta = localize(post ? { title: post.title, description: post.summary } : route.meta, locale.value)
   applyIcon(route)
   if (meta.title) document.title = meta.title
   if (meta.description) {

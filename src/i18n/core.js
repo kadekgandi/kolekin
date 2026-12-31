@@ -26,19 +26,28 @@ function initialLocale() {
 
 export const locale = ref(initialLocale())
 
+// Dipanggil saat pengunjung menekan tombol ID/EN. Hanya pilihan sadar ini yang disimpan;
+// tautan ?lang=en berlaku untuk kunjungan itu saja, jadi kunjungan pertama tetap Indonesia.
 export function setLocale(next) {
-  if (LOCALES.includes(next)) locale.value = next
+  if (!LOCALES.includes(next)) return
+  locale.value = next
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    /* localStorage diblokir — pilihan berlaku sampai halaman ditutup */
+  }
+  // Buang ?lang= dari alamat supaya tidak mengalahkan pilihan pengunjung saat dimuat ulang
+  const url = new URL(window.location.href)
+  if (url.searchParams.has('lang')) {
+    url.searchParams.delete('lang')
+    window.history.replaceState(window.history.state, '', url)
+  }
 }
 
 watch(
   locale,
   (value) => {
     if (typeof document !== 'undefined') document.documentElement.lang = value
-    try {
-      window.localStorage.setItem(STORAGE_KEY, value)
-    } catch {
-      /* abaikan */
-    }
   },
   { immediate: true },
 )

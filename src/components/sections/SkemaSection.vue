@@ -112,7 +112,7 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
   }
 }
 .btn {
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 min-[360px]:px-4 sm:px-6 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-2 min-[360px]:px-4 sm:px-6 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
 }
 .btn-gold {
   @apply bg-brand-gold text-brand-espresso hover:bg-brand-amber;

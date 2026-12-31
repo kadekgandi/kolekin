@@ -12,9 +12,9 @@ const emit = defineEmits(['select', 'hover'])
 // Posisi pusat lencana tiap langkah (x, y atas label) dan warna label
 const SPOTS = [
   { x: 78, y: 152, color: '#3d2e00' },
-  { x: 262, y: 124, color: '#1e4f87' },
+  { x: 252, y: 126, color: '#0c2340' },
+  { x: 474, y: 124, color: '#1e4f87' },
   { x: 318, y: 286, color: '#3d2e00' },
-  { x: 486, y: 126, color: '#0c2340' },
   { x: 668, y: 150, color: '#1e4f87' },
 ]
 
@@ -27,13 +27,13 @@ const pills = computed(() =>
 
 // Panah alur 1→2→3→4→5 (garis putus-putus yang bergerak)
 const ARROWS = [
-  { d: 'M136 78 C176 44, 214 44, 246 72', color: '#d99500' },
-  { d: 'M318 160 C310 214, 336 244, 344 282', color: '#1e4f87' },
-  { d: 'M490 303 C516 274, 526 220, 526 166', color: '#3d2e00' },
-  { d: 'M594 66 C614 50, 632 50, 646 66', color: '#3b82d6' },
+  { d: 'M136 78 C166 48, 200 46, 230 66', color: '#d99500' },
+  { d: 'M360 66 C392 42, 436 42, 468 66', color: '#0c2340' },
+  { d: 'M520 164 C512 220, 456 226, 424 280', color: '#1e4f87' },
+  { d: 'M490 300 C540 276, 566 204, 640 172', color: '#3d2e00' },
 ]
 
-const TILES = ['#fbb601', '#f2b94a', '#8ac8ff', '#afc4dc', '#e8bb72', '#c7c1b9']
+const TILES = ['#fbb601', '#f2b94a', '#8ac8ff', '#afc4dc', '#e8bb72']
 const BARS = [20, 34, 48, 62]
 
 // Handler klik/hover untuk objek & label pada gambar
@@ -101,8 +101,8 @@ const hit = (i) => ({
         <circle cx="95" cy="116" r="3" fill="#c7c1b9" />
       </g>
 
-      <!-- ========== Langkah 2: kalender + label harga ========== -->
-      <g class="ck-hit" v-on="hit(1)">
+      <!-- ========== Langkah 3: kalender + label harga ========== -->
+      <g class="ck-hit" transform="translate(228 0)" v-on="hit(2)">
         <rect x="250" y="34" width="92" height="78" rx="8" fill="#fff" stroke="#3d2e00" stroke-width="3" />
         <path d="M250 50 V42 a8 8 0 0 1 8 -8 H334 a8 8 0 0 1 8 8 V50 Z" fill="#fbb601" stroke="#3d2e00" stroke-width="3" stroke-linejoin="round" />
         <rect x="272" y="26" width="7" height="16" rx="3" fill="#3d2e00" />
@@ -118,7 +118,7 @@ const hit = (i) => ({
       </g>
 
       <!-- ========== Gedung (usaha penghasil minyak jelantah) ========== -->
-      <g class="ck-hit" v-on="hit(2)">
+      <g class="ck-hit" v-on="hit(3)">
         <rect x="36" y="214" width="180" height="136" rx="4" fill="#fff" stroke="#3d2e00" stroke-width="3" />
         <g stroke="#3d2e00" stroke-width="3" stroke-linejoin="round">
           <rect v-for="s in 6" :key="s" :x="30 + (s - 1) * 32" y="214" width="32" height="36" :fill="s % 2 ? '#fbb601' : '#ffffff'" />
@@ -137,7 +137,7 @@ const hit = (i) => ({
       </g>
 
       <!-- ========== Gudang Kolekin ========== -->
-      <g class="ck-hit" v-on="hit(2)">
+      <g class="ck-hit" v-on="hit(3)">
         <rect x="580" y="252" width="180" height="98" fill="#afc4dc" stroke="#3d2e00" stroke-width="3" />
         <polygon points="570,256 670,206 770,256" fill="#0c2340" stroke="#3d2e00" stroke-width="3" stroke-linejoin="round" />
         <rect x="630" y="286" width="80" height="64" fill="#3d2e00" />
@@ -160,13 +160,13 @@ const hit = (i) => ({
         <circle cx="759" cy="203" r="6" fill="#eef6ff" />
       </g>
 
-      <!-- ========== Langkah 4: kartu 6 skema ========== -->
-      <g class="ck-hit" v-on="hit(3)">
+      <!-- ========== Langkah 2: kartu skema ========== -->
+      <g class="ck-hit" transform="translate(-234 0)" v-on="hit(1)">
         <rect x="470" y="24" width="118" height="92" rx="10" fill="#fff" stroke="#3d2e00" stroke-width="3" />
         <template v-for="(color, t) in TILES" :key="t">
           <g class="ck-tile" :style="{ animationDelay: `${t * 0.25}s` }">
-            <rect :x="481 + (t % 3) * 34" :y="38 + Math.floor(t / 3) * 34" width="28" height="28" rx="6" :fill="color" />
-            <circle :cx="495 + (t % 3) * 34" :cy="52 + Math.floor(t / 3) * 34" r="5" fill="#fff" fill-opacity="0.9" />
+            <rect :x="481 + (t % 3) * 34 + (t > 2 ? 17 : 0)" :y="38 + Math.floor(t / 3) * 34" width="28" height="28" rx="6" :fill="color" />
+            <circle :cx="495 + (t % 3) * 34 + (t > 2 ? 17 : 0)" :cy="52 + Math.floor(t / 3) * 34" r="5" fill="#fff" fill-opacity="0.9" />
           </g>
         </template>
       </g>
@@ -183,9 +183,9 @@ const hit = (i) => ({
         <path d="M723 128 L727 132 L734 124" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       </g>
 
-      <!-- ========== Langkah 3: truk pengangkut (berjalan) ========== -->
+      <!-- ========== Langkah 4: truk pengangkut (berjalan) ========== -->
       <g transform="translate(0 346)">
-        <g class="ck-truck ck-hit" v-on="hit(2)">
+        <g class="ck-truck ck-hit" v-on="hit(3)">
           <rect x="0" y="18" width="80" height="36" rx="4" fill="#1e4f87" />
           <rect x="0" y="18" width="80" height="6" rx="3" fill="#3b82d6" />
           <use href="#ck-can" transform="translate(8 -10) scale(0.75)" />

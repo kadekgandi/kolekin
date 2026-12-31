@@ -131,7 +131,7 @@ export const units = {
     {
       photo: eventImg,
       photoPos: '20% 30%',
-      name: L('Management Event', 'Event Management'),
+      name: L('Manajemen Acara', 'Event Management'),
       text: L(
         'Konsultasi acara dan MICE agar brand Anda berdampak positif bagi lingkungan.',
         'Event and MICE consulting so your brand makes a positive environmental impact.',
@@ -164,7 +164,7 @@ export const footer = {
         { label: 'Kolekin', to: { name: 'kolekin' } },
         { label: L('Produk Pakan Unggas', 'Poultry Feed Products'), to: { name: 'pt-bhuana', hash: '#unit' } },
         { label: L('Jasa Konsultasi', 'Consulting Services'), to: { name: 'pt-bhuana', hash: '#unit' } },
-        { label: L('Management Event', 'Event Management'), to: { name: 'pt-bhuana', hash: '#unit' } },
+        { label: L('Manajemen Acara', 'Event Management'), to: { name: 'pt-bhuana', hash: '#unit' } },
       ],
     },
   ],

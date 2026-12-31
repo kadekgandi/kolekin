@@ -16,7 +16,6 @@ export const copy = {
     freeConsult: L('Konsultasi Gratis', 'Free Consultation'),
   },
   caraKerja: {
-    ask: L('Boleh dijelaskan soal “{title}”?', 'Can you explain “{title}”?'),
     online: L('Tim Kolekin', 'Kolekin team'),
     inputPh: L('Tulis pertanyaan Anda…', 'Write your question…'),
     send: L('Kirim', 'Send'),
@@ -30,13 +29,17 @@ export const copy = {
     next: L('Berikutnya', 'Next'),
     close: L('Tutup', 'Close'),
     whatsapp: L('Tanya lewat WhatsApp', 'Ask on WhatsApp'),
-    schemesTitle: L('Enam skema yang bisa dipilih', 'Six schemes to choose from'),
+    schemesTitle: L('Daftar skema', 'List of schemes'),
+    goTo: L('Ke langkah {n}', 'Go to step {n}'),
   },
   skema: {
-    number: L('Skema {n}', 'Scheme {n}'),
-    area: L('Buleleng, Bali', 'Buleleng, Bali'),
-    ask: L('Tanya', 'Ask'),
-    message: L('Halo Kolekin, saya ingin bertanya tentang skema “{title}”.', 'Hello Kolekin, I would like to ask about the “{title}” scheme.'),
+    consult: L('Konsultasi', 'Consult'),
+    consultGeneral: L('Konsultasi via WhatsApp', 'Consult on WhatsApp'),
+    message: L('Halo Kolekin, saya ingin konsultasi tentang skema “{title}” untuk usaha saya.', 'Hello Kolekin, I would like to consult about the “{title}” scheme for my business.'),
+    otherMessage: L(
+      'Halo Kolekin, saya ingin berdiskusi. Lokasi saya di luar area layanan atau punya kebutuhan khusus.',
+      'Hello Kolekin, I would like to talk. My location is outside the service area or I have a special request.',
+    ),
   },
   heroMap: {
     caption: L('Kami ada di Indonesia, Bali, Buleleng', 'We are in Indonesia, Bali, Buleleng'),
@@ -53,7 +56,6 @@ export const copy = {
   },
   team: {
     title: L('Struktur Tim', 'Our Team'),
-    photo: L('Foto', 'Photo'),
   },
   misiBhuana: {
     eyebrow: L('Misi · Mission', 'Mission'),
@@ -69,7 +71,6 @@ export const copy = {
     whatsapp: L('WhatsApp', 'WhatsApp'),
     email: L('Email', 'Email'),
     location: L('Lokasi', 'Location'),
-    terms: L('Syarat & Ketentuan', 'Terms & Conditions'),
     privacy: L('Kebijakan Privasi', 'Privacy Policy'),
   },
   modal: {
@@ -77,24 +78,18 @@ export const copy = {
     official: L('Kontak resmi:', 'Official contact:'),
     nameLabel: L('Nama / Nama Usaha', 'Name / Business name'),
     namePh: L('Contoh: Villa Indah Lovina', 'e.g. Villa Indah Lovina'),
-    contactLabel: L('Nomor WhatsApp / Email', 'WhatsApp number / Email'),
-    contactPh: L('08xx-xxxx-xxxx atau email@usaha.com', '08xx-xxxx-xxxx or email@business.com'),
+    locationLabel: L('Lokasi', 'Location'),
+    locationPh: L('Contoh: Kalibukbuk, Lovina', 'e.g. Kalibukbuk, Lovina'),
     messageLabel: L('Pesan / Kebutuhan', 'Message / Needs'),
     messagePh: L(
       'Tuliskan estimasi volume minyak jelantah, sisa makanan, atau konsultasi yang dibutuhkan...',
       'Describe your estimated volume of used cooking oil, food waste, or the consultation you need...',
     ),
     cancel: L('Batal', 'Cancel'),
-    send: L('Kirim Pesan', 'Send Message'),
-    sending: L('Mengirim…', 'Sending…'),
+    send: L('Kirim lewat WhatsApp', 'Send on WhatsApp'),
     close: L('Tutup', 'Close'),
-    success: L(
-      'Terima kasih, {name}! Permintaan ke {brand} sudah tersimpan secara lokal (mode pratinjau).',
-      'Thank you, {name}! Your request to {brand} has been saved locally (preview mode).',
-    ),
-    error: L(
-      'Pesan belum terkirim. Periksa koneksi Anda, lalu coba lagi.',
-      'Your message could not be sent. Please check your connection and try again.',
-    ),
+    required: L('Bagian ini perlu diisi.', 'Please fill this in.'),
+    success: L('WhatsApp sudah dibuka. Tekan kirim di sana agar pesan Anda sampai ke kami.', 'WhatsApp is open. Press send there so your message reaches us.'),
+    waGreeting: L('Halo {brand}, saya {name} dari {location}.', 'Hello {brand}, this is {name} from {location}.'),
   },
 }

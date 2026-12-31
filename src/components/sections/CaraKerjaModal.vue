@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import IconClose from '@/components/icons/IconClose.vue'
+import { useFocusTrap } from '@/composables/useFocusTrap'
 import { fmt, useCopy } from '@/i18n'
 
 const props = defineProps({
@@ -8,7 +9,7 @@ const props = defineProps({
   step: { type: Object, default: null },
   index: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
-  /** Daftar 6 skema (dipakai langkah "Kesepakatan Skema") */
+  /** Daftar skema (dipakai langkah "Pilih Skema") */
   schemes: { type: Array, default: () => [] },
   waHref: { type: String, default: '#' },
 })
@@ -17,6 +18,8 @@ const emit = defineEmits(['close', 'go'])
 const ui = useCopy()
 const open = computed(() => !!props.step)
 const closeBtn = ref(null)
+const panel = ref(null)
+useFocusTrap(panel)
 let lastFocus = null
 
 const hasPrev = computed(() => props.index > 0)
@@ -68,6 +71,7 @@ onBeforeUnmount(() => {
         @click.self="emit('close')"
       >
         <div
+          ref="panel"
           class="bg-white rounded-3xl shadow-2xl w-full max-w-md h-[min(640px,90vh)] flex flex-col overflow-hidden"
           role="dialog"
           aria-modal="true"
@@ -94,7 +98,7 @@ onBeforeUnmount(() => {
           <!-- Percakapan (di-remount per langkah agar kembali ke atas) -->
           <div :key="index" class="flex-1 overflow-y-auto bg-brand-cream/50 px-4 py-5 space-y-3 text-sm leading-relaxed">
             <p class="ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-md bg-brand-gold text-brand-espresso font-medium px-4 py-3 shadow-sm">
-              {{ fmt(ui.caraKerja.ask, { title: step.title }) }}
+              {{ step.ask }}
             </p>
 
             <div class="flex items-end gap-2">
@@ -108,7 +112,7 @@ onBeforeUnmount(() => {
               </li>
             </ul>
 
-            <!-- Langkah 4: enam skema -->
+            <!-- Langkah 2: daftar skema -->
             <div v-if="step.schemes" class="pl-10">
               <h4 class="sr-only">{{ ui.caraKerja.schemesTitle }}</h4>
               <ol class="space-y-2">
@@ -122,19 +126,19 @@ onBeforeUnmount(() => {
 
           <!-- Navigasi langkah + kolom pesan -->
           <div class="shrink-0 border-t border-slate-100 px-4 pt-2 pb-4">
-            <div class="flex items-center justify-between text-xs font-bold text-brand-espresso">
-              <button type="button" class="px-2 py-2 rounded-lg hover:bg-brand-cream disabled:opacity-30" :disabled="!hasPrev" @click="emit('go', index - 1)">
-                ← {{ ui.caraKerja.prev }}
+            <div class="flex items-center justify-center gap-1 text-brand-espresso">
+              <button type="button" class="nav-btn" :aria-label="ui.caraKerja.prev" :title="ui.caraKerja.prev" :disabled="!hasPrev" @click="emit('go', index - 1)">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
               </button>
-              <span class="flex gap-1.5" aria-hidden="true">
+              <span class="flex gap-1.5 px-2" aria-hidden="true">
                 <span v-for="n in total" :key="n" class="h-1.5 rounded-full transition-all" :class="n - 1 === index ? 'w-5 bg-brand-gold' : 'w-1.5 bg-brand-wheat'"></span>
               </span>
-              <button type="button" class="px-2 py-2 rounded-lg hover:bg-brand-cream disabled:opacity-30" :disabled="!hasNext" @click="emit('go', index + 1)">
-                {{ ui.caraKerja.next }} →
+              <button type="button" class="nav-btn" :aria-label="ui.caraKerja.next" :title="ui.caraKerja.next" :disabled="!hasNext" @click="emit('go', index + 1)">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
               </button>
             </div>
             <form class="mt-1 flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1.5 pl-4 shadow-sm focus-within:border-brand-gold" @submit.prevent="send">
-              <input v-model="draft" type="text" :placeholder="ui.caraKerja.inputPh" :aria-label="ui.caraKerja.inputPh" class="min-w-0 flex-1 bg-transparent text-sm focus:outline-none" />
+              <input v-model="draft" type="text" :placeholder="ui.caraKerja.inputPh" :aria-label="ui.caraKerja.inputPh" class="min-w-0 flex-1 bg-transparent text-base sm:text-sm focus:outline-none" />
               <button type="submit" class="shrink-0 rounded-full bg-brand-gold hover:bg-brand-amber text-brand-espresso text-sm font-bold px-5 py-2 transition-colors" :aria-label="ui.caraKerja.whatsapp">
                 {{ ui.caraKerja.send }}
               </button>
@@ -145,3 +149,9 @@ onBeforeUnmount(() => {
     </Transition>
   </Teleport>
 </template>
+
+<style scoped>
+.nav-btn {
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-brand-cream disabled:opacity-30 disabled:hover:bg-transparent;
+}
+</style>

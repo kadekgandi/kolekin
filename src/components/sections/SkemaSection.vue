@@ -36,7 +36,7 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
 
         <article class="glass mt-16 sm:mt-24 px-3 min-[360px]:px-4 pb-5 sm:px-7 sm:pb-7">
           <div class="photo mx-auto -mt-14 sm:-mt-20 h-28 sm:h-44">
-            <img :src="featured.image" alt="" decoding="async" />
+            <img :src="featured.image" alt="" decoding="sync" />
           </div>
           <h3 class="mt-1 text-lg sm:text-2xl font-extrabold leading-tight">{{ featured.title }}</h3>
           <p class="mt-2 text-[13px] sm:text-base leading-normal text-white/85">{{ featured.text }}</p>

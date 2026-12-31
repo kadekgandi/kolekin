@@ -1,57 +1,55 @@
 <script setup>
-// Tetesan minyak beranimasi: terbentuk di atas, menggantung, jatuh, lalu hilang di genangan.
-// Dua gambar transparan (tetes + genangan) digerakkan CSS; riak dan percikannya SVG.
-// Satu putaran = --dur. Semua animasi memakai durasi yang sama supaya tetap serempak.
+// Tetesan minyak: tetes besar mengambang naik turun dengan santai, sementara tetes-tetes kecil
+// terbentuk di bawahnya, jatuh bergantian, lalu hilang di genangan dengan riak kecil.
 import poolImg from '@/assets/images/skema/genangan.webp'
 import dropImg from '@/assets/images/skema/tetes.webp'
 
-// Arah lompatan percikan (persen dari lebar), tinggi, dan ukurannya
-const SPLASH = [
-  { x: -190, y: -330, r: 15 },
-  { x: -105, y: -450, r: 21 },
-  { x: -30, y: -380, r: 13 },
-  { x: 70, y: -470, r: 18 },
-  { x: 150, y: -360, r: 23 },
-  { x: 225, y: -270, r: 13 },
+// Tetes kecil dalam koordinat 1100x1500: x = posisi, top = titik lepas di balik tetes besar,
+// hit = permukaan genangan, w = lebar, delay = giliran jatuh (detik)
+const DRIPS = [
+  { x: 550, top: 800, hit: 1240, w: 74, delay: 0 },
+  { x: 432, top: 745, hit: 1215, w: 52, delay: -1.5 },
+  { x: 676, top: 735, hit: 1262, w: 60, delay: -3 },
 ]
+const RATIO = 890 / 560 // tinggi : lebar gambar tetes
+const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, animationDelay: `${d.delay}s` })
 </script>
 
 <template>
   <div class="oil" aria-hidden="true">
     <img :src="poolImg" alt="" width="1040" height="340" decoding="async" class="pool" />
 
-    <!-- riak di permukaan genangan -->
-    <svg viewBox="0 0 1100 1500" class="fx">
-      <g transform="translate(550 1238)">
-        <ellipse v-for="n in 3" :key="n" class="ring" :class="`ring-${n}`" rx="430" ry="118" fill="none" stroke="#fff1b8" stroke-width="7" vector-effect="non-scaling-stroke" />
-      </g>
-    </svg>
-
-    <!-- tetes; bagian bawah bingkai melengkung mengikuti permukaan sehingga tampak tenggelam -->
-    <div class="clip">
-      <img :src="dropImg" alt="" width="560" height="890" decoding="async" class="drop" />
-    </div>
-
     <svg viewBox="0 0 1100 1500" class="fx">
       <defs>
+        <!-- tetes kecil terpotong tepat di permukaan, jadi tampak masuk ke genangan -->
+        <clipPath v-for="(d, i) in DRIPS" :id="`oil-surface-${i}`" :key="i">
+          <rect :x="d.x - 80" y="0" width="160" :height="d.hit" />
+        </clipPath>
         <radialGradient id="oil-bead" cx="0.35" cy="0.3" r="0.8">
           <stop offset="0" stop-color="#fff3c0" />
           <stop offset="0.35" stop-color="#fbb601" />
           <stop offset="1" stop-color="#b86f00" />
         </radialGradient>
       </defs>
-      <g transform="translate(550 1235)">
-        <g v-for="(s, i) in SPLASH" :key="i" class="bead-x" :style="{ '--x': `${s.x}px` }">
-          <circle class="bead-y" :style="{ '--y': `${s.y}px` }" :r="s.r" fill="url(#oil-bead)" />
+      <template v-for="(d, i) in DRIPS" :key="i">
+        <g :transform="`translate(${d.x} ${d.hit})`">
+          <ellipse v-for="n in 2" :key="n" class="ring" :style="{ animationDelay: `${d.delay + (n - 1) * 0.22}s` }" :rx="d.w * 2.5" :ry="d.w * 0.68" fill="none" stroke="#fff1b8" stroke-width="5" />
         </g>
-      </g>
+        <g :clip-path="`url(#oil-surface-${i})`">
+          <image class="drip" :style="style(d)" :href="dropImg" :x="d.x - d.w / 2" :y="d.top" :width="d.w" :height="d.w * RATIO" />
+        </g>
+        <g :transform="`translate(${d.x} ${d.hit})`">
+          <circle v-for="s in [-1, 1]" :key="s" class="bead" :style="{ '--x': `${s * d.w * 0.8}px`, '--y': `${-d.w * 1.2}px`, animationDelay: `${d.delay}s` }" :r="d.w * 0.12" fill="url(#oil-bead)" />
+        </g>
+      </template>
     </svg>
+
+    <img :src="dropImg" alt="" width="560" height="890" decoding="async" class="drop" />
   </div>
 </template>
 
 <style scoped>
 .oil {
-  --dur: 5.2s;
   position: relative;
   aspect-ratio: 1100 / 1500;
 }
@@ -61,101 +59,76 @@ const SPLASH = [
   top: 72%;
   width: 94.6%;
   height: auto;
-  animation: pool var(--dur) linear infinite;
 }
 .fx {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
-.clip {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 0;
-  height: 85%;
-  overflow: hidden;
-  border-radius: 0 0 50% 50% / 0 0 8% 8%;
-}
+
+/* tetes besar: hanya mengambang pelan */
 .drop {
   position: absolute;
-  left: 10.2%;
-  top: 16.5%;
-  width: 79.6%;
+  left: 29%;
+  top: 8.5%;
+  width: 42%;
   height: auto;
-  transform-origin: 50% 0;
-  will-change: transform;
-  animation: drop var(--dur) infinite;
+  animation: float 6s ease-in-out infinite;
 }
-@keyframes drop {
-  0% {
-    transform: scale(0.02, 0.02);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  20% {
-    transform: scale(1.02, 0.98);
-    animation-timing-function: ease-in-out;
-  }
-  30% {
-    transform: scale(0.99, 1.015);
-    animation-timing-function: ease-in-out;
-  }
-  42% {
-    transform: scale(1.01, 0.99);
-    animation-timing-function: ease-in-out;
-  }
-  /* meregang sesaat sebelum lepas */
-  54% {
-    transform: scale(0.95, 1.05);
-    animation-timing-function: cubic-bezier(0.6, 0.02, 0.9, 0.6);
-  }
-  69% {
-    transform: translateY(122%) scale(0.9, 1.06);
-  }
-  100% {
-    transform: translateY(122%) scale(0.9, 1.06);
-  }
-}
-@keyframes pool {
+@keyframes float {
   0%,
-  60% {
-    transform: none;
+  100% {
+    transform: translateY(-2%);
+  }
+  50% {
+    transform: translateY(2%);
+  }
+}
+
+/* tetes kecil, riak, dan percikannya memakai durasi yang sama supaya serempak */
+.drip,
+.ring,
+.bead {
+  transform-box: fill-box;
+  animation: 4.5s infinite backwards;
+}
+.drip {
+  transform-origin: 50% 0;
+  animation-name: drip;
+}
+@keyframes drip {
+  0% {
+    transform: scale(0.3);
     animation-timing-function: ease-out;
   }
-  67% {
-    transform: scale(1.015, 0.94);
+  /* menggantung sebentar di bawah tetes besar */
+  38% {
+    transform: translateY(42px) scale(1);
     animation-timing-function: ease-in-out;
   }
-  76% {
-    transform: scale(0.995, 1.025);
-    animation-timing-function: ease-in-out;
+  46% {
+    transform: translateY(54px) scale(0.92, 1.1);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.6);
   }
-  86%,
+  62%,
   100% {
-    transform: none;
+    transform: translateY(var(--fall)) scale(0.9, 1.12);
   }
 }
 .ring {
-  opacity: 0;
-  animation: ring var(--dur) infinite;
-}
-.ring-2 {
-  animation-delay: 0.28s;
-}
-.ring-3 {
-  animation-delay: 0.56s;
+  transform-origin: center;
+  animation-name: ring;
 }
 @keyframes ring {
   0%,
-  61% {
-    transform: scale(0.12);
+  59% {
+    transform: scale(0.15);
     opacity: 0;
     animation-timing-function: cubic-bezier(0.15, 0.6, 0.4, 1);
   }
-  64% {
-    opacity: 0.95;
+  62% {
+    opacity: 0.9;
   }
   88%,
   100% {
@@ -163,56 +136,46 @@ const SPLASH = [
     opacity: 0;
   }
 }
-.bead-x,
-.bead-y {
-  animation: bead-x var(--dur) linear 0.2s infinite;
+.bead {
+  transform-origin: center;
+  animation-name: bead;
 }
-.bead-y {
-  animation-name: bead-y;
-}
-@keyframes bead-x {
+@keyframes bead {
   0%,
-  63% {
-    transform: none;
-  }
-  80%,
-  100% {
-    transform: translateX(var(--x));
-  }
-}
-@keyframes bead-y {
-  0%,
-  63% {
+  60.9% {
     transform: none;
     opacity: 0;
+  }
+  61% {
+    transform: none;
+    opacity: 1;
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
   }
-  63.5% {
-    opacity: 1;
-  }
-  71% {
-    transform: translateY(var(--y));
+  68% {
+    transform: translate(calc(var(--x) * 0.6), var(--y));
     animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
   }
-  79% {
-    transform: none;
+  76% {
+    transform: translate(var(--x), 0);
     opacity: 1;
   }
-  80%,
+  77%,
   100% {
-    transform: none;
+    transform: translate(var(--x), 0);
     opacity: 0;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .pool,
   .drop,
+  .drip,
   .ring,
-  .bead-x,
-  .bead-y {
+  .bead {
     animation: none;
   }
-  .bead-y {
+  .drip,
+  .ring,
+  .bead {
     opacity: 0;
   }
 }

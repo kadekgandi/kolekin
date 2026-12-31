@@ -98,11 +98,9 @@ export const cta = { title: L('Mulai bersama Kolekin', 'Start with Kolekin') }
 
 ## Menulis artikel blog
 
-1. Salin salah satu file di `src/content/blog/`, ganti namanya. Nama file menjadi alamat: `/blog/<nama-file>`.
-2. Isi judul, kategori (`berita`, `edukasi`, `tips`), tanggal (`2026-12-31`), ringkasan, dan isi. Kolom `en` boleh kosong; versi Indonesia akan dipakai.
-3. Taruh gambar 1200x675 (JPG) di `public/uploads/blog/`, lalu tulis alamatnya di `image`.
+Tim menulis lewat panel di `/admin`. Cara memasang login, menambah penulis, dan menerbitkan artikel ada di [docs/PANDUAN-ADMIN-BLOG.md](docs/PANDUAN-ADMIN-BLOG.md).
 
-Penanda di `body`: baris kosong = paragraf baru, `## ` = subjudul, `- ` = poin, `1. ` = daftar bernomor, `**teks**` = tebal.
+Artikelnya tersimpan di `src/content/blog/<alamat-artikel>.json` (blok `id` wajib, blok `en` opsional) dan fotonya di `public/uploads/blog/`. Artikel yang belum lengkap dilewati saat build, dengan peringatan di log.
 
 ## Yang masih perlu diisi / diganti
 

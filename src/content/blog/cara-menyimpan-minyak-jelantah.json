@@ -1,21 +1,20 @@
 {
-  "title": {
-    "id": "5 Langkah Menyimpan Jelantah Sebelum Dijemput",
-    "en": "5 Steps for Storing Used Cooking Oil Before Pickup"
+  "id": {
+    "title": "5 Langkah Menyimpan Jelantah Sebelum Dijemput",
+    "category": "tips",
+    "date": "2026-12-31",
+    "image": "/uploads/blog/jerigen-jelantah.jpg",
+    "imageAlt": "Jerigen berisi minyak jelantah",
+    "summary": "Dinginkan, saring, simpan tertutup. Cara sederhana agar jelantah rapi dan mudah diangkut.",
+    "body": "Jelantah yang disimpan dengan rapi lebih mudah ditimbang dan diangkut. Lima langkah ini bisa langsung diterapkan di dapur rumah maupun restoran.\n\n1. **Tunggu sampai dingin.** Jangan menuang minyak panas ke wadah plastik karena wadahnya bisa meleleh dan tangan Anda bisa terbakar.\n2. **Saring remahnya.** Sisa tepung dan makanan membuat minyak cepat berbau.\n3. **Pakai jerigen yang bersih dan kering.** Air yang tercampur membuat kualitas minyak turun.\n4. **Tutup rapat dan beri label.** Tulis \"minyak jelantah\" supaya tidak tertukar dengan minyak baru.\n5. **Simpan di tempat teduh.** Jauhkan dari kompor, sumber api, dan jangkauan anak-anak.\n\n## Jangan dicampur\n\nPisahkan jelantah dari oli, sabun, dan cairan pembersih. Sekali tercampur, minyaknya sulit diolah lagi.\n\n## Kapan minta dijemput\n\nKalau jerigen sudah hampir penuh, kirim pesan ke Kolekin dengan lokasi dan perkiraan jumlahnya. Tim kami menimbangnya langsung di tempat Anda."
   },
-  "category": "tips",
-  "date": "2026-12-31",
-  "image": "/uploads/blog/jerigen-jelantah.jpg",
-  "imageAlt": {
-    "id": "Jerigen berisi minyak jelantah",
-    "en": "Jerrycans of used cooking oil"
-  },
-  "summary": {
-    "id": "Dinginkan, saring, simpan tertutup. Cara sederhana agar jelantah rapi dan mudah diangkut.",
-    "en": "Cool it, strain it, keep it closed. A simple way to keep used oil tidy and easy to collect."
-  },
-  "body": {
-    "id": "Jelantah yang disimpan dengan rapi lebih mudah ditimbang dan diangkut. Lima langkah ini bisa langsung diterapkan di dapur rumah maupun restoran.\n\n1. **Tunggu sampai dingin.** Jangan menuang minyak panas ke wadah plastik karena wadahnya bisa meleleh dan tangan Anda bisa terbakar.\n2. **Saring remahnya.** Sisa tepung dan makanan membuat minyak cepat berbau.\n3. **Pakai jerigen yang bersih dan kering.** Air yang tercampur membuat kualitas minyak turun.\n4. **Tutup rapat dan beri label.** Tulis \"minyak jelantah\" supaya tidak tertukar dengan minyak baru.\n5. **Simpan di tempat teduh.** Jauhkan dari kompor, sumber api, dan jangkauan anak-anak.\n\n## Jangan dicampur\n\nPisahkan jelantah dari oli, sabun, dan cairan pembersih. Sekali tercampur, minyaknya sulit diolah lagi.\n\n## Kapan minta dijemput\n\nKalau jerigen sudah hampir penuh, kirim pesan ke Kolekin dengan lokasi dan perkiraan jumlahnya. Tim kami menimbangnya langsung di tempat Anda.",
-    "en": "Neatly stored oil is easier to weigh and collect. These five steps work in home kitchens and restaurants alike.\n\n1. **Let it cool.** Never pour hot oil into plastic. The container can melt and you can burn your hands.\n2. **Strain the crumbs.** Leftover flour and food make the oil smell sooner.\n3. **Use a clean, dry jerrycan.** Water in the oil lowers its quality.\n4. **Close it tightly and label it.** Write \"used cooking oil\" so it is not mistaken for fresh oil.\n5. **Store it in the shade.** Keep it away from stoves, open flames, and children.\n\n## Do not mix it\n\nKeep used cooking oil apart from motor oil, soap, and cleaning liquids. Once mixed, it is hard to process.\n\n## When to ask for a pickup\n\nWhen the jerrycan is nearly full, message Kolekin with your location and the estimated amount. Our team weighs it right at your place."
+  "en": {
+    "title": "5 Steps for Storing Used Cooking Oil Before Pickup",
+    "category": "tips",
+    "date": "2026-12-31",
+    "image": "/uploads/blog/jerigen-jelantah.jpg",
+    "imageAlt": "Jerrycans of used cooking oil",
+    "summary": "Cool it, strain it, keep it closed. A simple way to keep used oil tidy and easy to collect.",
+    "body": "Neatly stored oil is easier to weigh and collect. These five steps work in home kitchens and restaurants alike.\n\n1. **Let it cool.** Never pour hot oil into plastic. The container can melt and you can burn your hands.\n2. **Strain the crumbs.** Leftover flour and food make the oil smell sooner.\n3. **Use a clean, dry jerrycan.** Water in the oil lowers its quality.\n4. **Close it tightly and label it.** Write \"used cooking oil\" so it is not mistaken for fresh oil.\n5. **Store it in the shade.** Keep it away from stoves, open flames, and children.\n\n## Do not mix it\n\nKeep used cooking oil apart from motor oil, soap, and cleaning liquids. Once mixed, it is hard to process.\n\n## When to ask for a pickup\n\nWhen the jerrycan is nearly full, message Kolekin with your location and the estimated amount. Our team weighs it right at your place."
   }
 }

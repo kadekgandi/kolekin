@@ -1,28 +1,24 @@
 {
-  "title": {
-    "id": "Hujan di Buleleng, Banjir di Sambangan Diduga Dipicu Sampah",
-    "en": "Rain in Buleleng: Sambangan Flood Believed to Be Linked to Waste"
+  "id": {
+    "title": "Hujan di Buleleng, Banjir di Sambangan Diduga Dipicu Sampah",
+    "category": "berita",
+    "date": "2026-12-29",
+    "image": "/uploads/blog/sampah-menumpuk.jpg",
+    "imageAlt": "Ilustrasi tumpukan sampah. Bukan foto lokasi banjir.",
+    "summary": "Sampah organik dan plastik diduga menghambat aliran air saat hujan turun di Buleleng.",
+    "body": "Hujan yang mengguyur Buleleng diikuti banjir di daerah Sambangan, Kecamatan Sukasada. Tumpukan sampah organik dan sampah plastik diduga menjadi penyebabnya.\n\nDaun, ranting, sisa makanan, dan kemasan plastik yang masuk ke selokan atau sungai dapat menyumbat aliran. Ketika debit air naik, air mencari jalan lain dan meluap ke jalan serta permukiman.\n\n## Pencegahan dimulai dari rumah\n\nPisahkan sampah organik dari plastik, jangan membuang apa pun ke saluran air, dan bersihkan selokan di sekitar sebelum hujan deras.\n\nPemerintah Kabupaten Buleleng juga telah mewajibkan warga memilah sampah dari rumah mulai **1 Mei 2026**.\n\nBagi vila, hotel, restoran, dan usaha kuliner, Kolekin dapat mengambil sisa makanan bersama minyak jelantah agar tidak berakhir di lingkungan.",
+    "sourceLabel": "Aturan pilah sampah: Koran Buleleng",
+    "sourceUrl": "https://koranbuleleng.com/2026/04/14/pemkab-buleleng-wajibkan-warga-pilah-sampah-dari-rumah-mulai-1-mei-2026-pelanggar-terancam-sanksi/"
   },
-  "category": "berita",
-  "date": "2026-12-29",
-  "image": "/uploads/blog/sampah-menumpuk.jpg",
-  "imageAlt": {
-    "id": "Ilustrasi tumpukan sampah. Bukan foto lokasi banjir.",
-    "en": "Illustration of piled-up waste. Not a photo of the flood site."
-  },
-  "summary": {
-    "id": "Sampah organik dan plastik diduga menghambat aliran air saat hujan turun di Buleleng.",
-    "en": "Organic and plastic waste is believed to have blocked water flow when rain fell in Buleleng."
-  },
-  "body": {
-    "id": "Hujan yang mengguyur Buleleng diikuti banjir di daerah Sambangan, Kecamatan Sukasada. Tumpukan sampah organik dan sampah plastik diduga menjadi penyebabnya.\n\nDaun, ranting, sisa makanan, dan kemasan plastik yang masuk ke selokan atau sungai dapat menyumbat aliran. Ketika debit air naik, air mencari jalan lain dan meluap ke jalan serta permukiman.\n\n## Pencegahan dimulai dari rumah\n\nPisahkan sampah organik dari plastik, jangan membuang apa pun ke saluran air, dan bersihkan selokan di sekitar sebelum hujan deras.\n\nPemerintah Kabupaten Buleleng juga telah mewajibkan warga memilah sampah dari rumah mulai **1 Mei 2026**.\n\nBagi vila, hotel, restoran, dan usaha kuliner, Kolekin dapat mengambil sisa makanan bersama minyak jelantah agar tidak berakhir di lingkungan.",
-    "en": "Rain in Buleleng was followed by flooding in the Sambangan area, Sukasada District. A build-up of organic and plastic waste is believed to be the cause.\n\nLeaves, twigs, food scraps and plastic packaging that end up in drains or rivers can block the flow. When the water rises, it finds another way and spills onto roads and homes.\n\n## Prevention starts at home\n\nSeparate organic waste from plastic, never dump anything into waterways, and clear nearby drains before heavy rain.\n\nThe Buleleng Regency government has also required residents to sort waste at home since **1 May 2026**.\n\nFor villas, hotels, restaurants and food businesses, Kolekin can collect food waste together with used cooking oil so it does not end up in the environment."
-  },
-  "source": {
-    "label": {
-      "id": "Aturan pilah sampah: Koran Buleleng",
-      "en": "Waste sorting rule: Koran Buleleng"
-    },
-    "url": "https://koranbuleleng.com/2026/04/14/pemkab-buleleng-wajibkan-warga-pilah-sampah-dari-rumah-mulai-1-mei-2026-pelanggar-terancam-sanksi/"
+  "en": {
+    "title": "Rain in Buleleng: Sambangan Flood Believed to Be Linked to Waste",
+    "category": "berita",
+    "date": "2026-12-29",
+    "image": "/uploads/blog/sampah-menumpuk.jpg",
+    "imageAlt": "Illustration of piled-up waste. Not a photo of the flood site.",
+    "summary": "Organic and plastic waste is believed to have blocked water flow when rain fell in Buleleng.",
+    "body": "Rain in Buleleng was followed by flooding in the Sambangan area, Sukasada District. A build-up of organic and plastic waste is believed to be the cause.\n\nLeaves, twigs, food scraps and plastic packaging that end up in drains or rivers can block the flow. When the water rises, it finds another way and spills onto roads and homes.\n\n## Prevention starts at home\n\nSeparate organic waste from plastic, never dump anything into waterways, and clear nearby drains before heavy rain.\n\nThe Buleleng Regency government has also required residents to sort waste at home since **1 May 2026**.\n\nFor villas, hotels, restaurants and food businesses, Kolekin can collect food waste together with used cooking oil so it does not end up in the environment.",
+    "sourceLabel": "Aturan pilah sampah: Koran Buleleng",
+    "sourceUrl": "https://koranbuleleng.com/2026/04/14/pemkab-buleleng-wajibkan-warga-pilah-sampah-dari-rumah-mulai-1-mei-2026-pelanggar-terancam-sanksi/"
   }
 }

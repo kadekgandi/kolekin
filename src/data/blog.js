@@ -1,30 +1,42 @@
 import { L } from '@/i18n'
 
-// Satu artikel = satu file di src/content/blog/<slug>.json; alamatnya /blog/<slug>.
-// Gambar artikel ditaruh di public/uploads/blog/ (1200x675, JPG).
-// Isi (`body`) memakai penanda sederhana: baris kosong = paragraf baru, "## " = subjudul,
-// "- " = poin, "1. " = daftar bernomor, **teks** = tebal.
-const files = import.meta.glob('/src/content/blog/*.json', { eager: true, import: 'default' })
-
-const both = (t) => t && L(t.id, t.en || t.id)
-
-export const posts = Object.entries(files)
-  .map(([path, p]) => ({
-    ...p,
-    slug: path.split('/').pop().replace('.json', ''),
-    title: both(p.title),
-    summary: both(p.summary),
-    imageAlt: both(p.imageAlt),
-    body: both(p.body),
-    source: p.source && { ...p.source, label: both(p.source.label) },
-  }))
-  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
-
 export const categories = {
   berita: L('Berita', 'News'),
   edukasi: L('Edukasi', 'Explainers'),
   tips: L('Tips', 'Tips'),
 }
+
+// Satu artikel = satu file di src/content/blog/<slug>.json; alamatnya /blog/<slug>.
+// Ditulis lewat panel /admin (lihat docs/PANDUAN-ADMIN-BLOG.md). Versi `en` boleh tidak ada.
+const files = import.meta.glob('/src/content/blog/*.json', { eager: true, import: 'default' })
+
+const httpsUrl = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : null)
+
+function toPost([path, file]) {
+  const id = file?.id
+  // Artikel yang belum lengkap dilewati supaya satu file rusak tidak menjatuhkan seluruh website
+  if (!id?.title || !id.summary || !id.body || !id.image || !(id.category in categories) || !/^\d{4}-\d{2}-\d{2}/.test(id.date || '')) {
+    console.warn(`Artikel dilewati karena belum lengkap: ${path}`)
+    return []
+  }
+  const both = (key) => L(id[key] || '', file.en?.[key] || id[key] || '')
+  const url = httpsUrl(id.sourceUrl)
+  return {
+    slug: path.split('/').pop().replace('.json', ''),
+    category: id.category,
+    date: id.date.slice(0, 10),
+    image: id.image,
+    title: both('title'),
+    summary: both('summary'),
+    imageAlt: both('imageAlt'),
+    body: both('body'),
+    source: url && { url, label: id.sourceLabel || new URL(url).hostname },
+  }
+}
+
+export const posts = Object.entries(files)
+  .flatMap(toPost)
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 
 export const blogText = {
   heading: L('Blog Kolekin', 'Kolekin Blog'),

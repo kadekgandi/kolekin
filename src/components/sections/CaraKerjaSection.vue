@@ -24,12 +24,13 @@ const closeStep = () => (selected.value = null)
   <section id="carakerja">
     <!-- Moto -->
     <div class="relative overflow-hidden bg-brand-sky text-brand-navy">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-don-sungenge text-brand-navy opacity-[0.12]"></div>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/75">{{ c.motto.eyebrow }}</span>
-        <p class="mt-4 text-3xl sm:text-5xl lg:text-6xl uppercase leading-[1.1] tracking-tight">
-          <span class="font-light text-brand-navy/65">{{ c.motto.lead }}</span><br />
-          <span class="font-black">{{ c.motto.strong }}</span>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-don-sungenge moto-motif text-brand-navy opacity-[0.12]"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-24">
+        <span class="text-sm sm:text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/75">{{ c.motto.eyebrow }}</span>
+        <!-- HP: tiap baris selebar layar seperti poster. Tablet ke atas: dua baris biasa -->
+        <p class="moto mt-4 sm:text-5xl lg:text-6xl uppercase sm:leading-[1.1] tracking-tight">
+          <span class="font-light text-brand-navy/75 sm:text-brand-navy/65"><template v-for="(w, i) in c.motto.lead.split(' ')" :key="w">{{ i ? ' ' : '' }}<span class="baris" :class="`baris-${i + 1}`">{{ w }}</span></template></span>{{ ' ' }}<br class="hidden sm:inline" />
+          <span class="baris baris-4 font-black">{{ c.motto.strong }}</span>
         </p>
       </div>
     </div>
@@ -85,3 +86,33 @@ const closeStep = () => (selected.value = null)
     />
   </section>
 </template>
+
+<style scoped>
+@media (max-width: 639px) {
+  .moto-motif {
+    --motif-size: 210px;
+  }
+  .moto {
+    container-type: inline-size;
+  }
+  /* ukuran huruf per baris dihitung dari lebar katanya supaya tepi kiri dan kanan rata */
+  .baris {
+    display: block;
+    white-space: nowrap;
+    line-height: 0.98;
+  }
+  .baris-1 {
+    font-size: 23cqw;
+  }
+  .baris-2 {
+    font-size: 12cqw;
+  }
+  .baris-3 {
+    font-size: 18.6cqw;
+  }
+  .baris-4 {
+    margin-top: 0.12em;
+    font-size: 10.5cqw;
+  }
+}
+</style>

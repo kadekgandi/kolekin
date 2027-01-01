@@ -11,7 +11,7 @@ const props = defineProps({
 
 const THEMES = {
   kolekin: {
-    wrap: 'bg-brand-gold text-brand-espresso',
+    wrap: 'bg-[linear-gradient(120deg,#ffe08a_0%,#fbb601_48%,#f39200_100%)] text-brand-espresso',
     button: 'bg-brand-espresso text-white hover:bg-brand-espressoDark',
     message: 'kolekin',
   },

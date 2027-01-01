@@ -31,10 +31,10 @@ const ARROWS = {
     'M846 474 C880 440, 838 262, 1142 236',
   ],
   small: [
-    'M102 48 C114 36, 128 36, 140 46',
+    'M104 78 C108 54, 124 44, 144 48',
     'M258 48 C270 36, 284 36, 296 46',
     'M288 144 C214 160, 178 224, 184 300',
-    'M246 320 C268 310, 244 262, 270 249',
+    'M246 320 C252 290, 230 256, 262 247',
   ],
 }
 const VIEW = { wide: '0 0 1600 900', small: '0 0 400 500' }
@@ -96,8 +96,9 @@ const hit = (i) => ({
   animation: float 5s ease-in-out infinite;
 }
 .icon-1 {
-  left: 15%;
-  top: 1%;
+  left: 20%;
+  top: 6%;
+  width: 45%;
 }
 .icon-2 {
   left: 50%;
@@ -127,8 +128,18 @@ const hit = (i) => ({
   scale: 1.1;
 }
 .pill-1 {
-  left: 17%;
-  top: 22%;
+  left: 23%;
+  top: 38%;
+}
+.pill-1 .badge {
+  width: 31px;
+  height: 31px;
+  font-size: 17px;
+}
+.pill-1 .word {
+  margin-left: -14px;
+  padding: 6px 12px 6px 20px;
+  font-size: 12px;
 }
 .pill-2 {
   left: 50%;
@@ -266,6 +277,7 @@ const hit = (i) => ({
   .icon-1 {
     left: 12%;
     top: 0;
+    width: 17%;
   }
   .icon-2 {
     left: 30%;
@@ -300,13 +312,15 @@ const hit = (i) => ({
     left: 81.5%;
     top: 22%;
   }
-  .badge {
+  .badge,
+  .pill-1 .badge {
     width: 34px;
     height: 34px;
     font-size: 18px;
     box-shadow: 0 0 0 2.5px #3d2e00, 0 4px 8px rgba(61, 46, 0, 0.35), inset 0 -3px 4px rgba(140, 90, 0, 0.45);
   }
-  .word {
+  .word,
+  .pill-1 .word {
     margin-left: -15px;
     padding: 6px 15px 6px 23px;
     font-size: 13px;
@@ -325,12 +339,14 @@ const hit = (i) => ({
   }
 }
 @media (min-width: 1024px) {
-  .badge {
+  .badge,
+  .pill-1 .badge {
     width: 42px;
     height: 42px;
     font-size: 22px;
   }
-  .word {
+  .word,
+  .pill-1 .word {
     margin-left: -19px;
     padding: 8px 20px 8px 29px;
     font-size: 16px;

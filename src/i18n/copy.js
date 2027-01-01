@@ -12,7 +12,7 @@ export const copy = {
   hero: {
     viewScheme: L('Lihat Skema Kami', 'See Our Schemes'),
     consult: L('Konsultasi Sampahmu', 'Consult About Your Waste'),
-    viewUnits: L('Lihat Unit Bisnis', 'See Our Business Units'),
+    viewUnits: L('Lihat Unit Bisnis', 'Our Business Units'),
     freeConsult: L('Konsultasi Gratis', 'Free Consultation'),
   },
   caraKerja: {

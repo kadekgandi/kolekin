@@ -78,7 +78,7 @@ export const bannerAlt = L('Tekstur minyak jelantah dalam wadah', 'Texture of us
 // Moto + alur kerja (menggantikan Visi & Misi di halaman Kolekin; Visi/Misi perusahaan ada di halaman PT Bhuana)
 export const caraKerja = {
   motto: {
-    eyebrow: L('Moto', 'Our Motto'),
+    eyebrow: L('Semboyan Kami', 'Our Motto'),
     // Moto resmi Kolekin — sengaja tetap berbahasa Inggris di kedua bahasa
     lead: 'Solving Environmental Problems',
     strong: 'in Creative Ways',

@@ -3,13 +3,13 @@
 // Tata letaknya sengaja sama di HP dan desktop; hanya ukurannya yang menyesuaikan.
 import { computed } from 'vue'
 import IconWhatsApp from '@/components/icons/IconWhatsApp.vue'
+import logoImg from '@/assets/images/logo-kolekin.png'
 import OilDrop from '@/components/sections/OilDrop.vue'
 import { skema as skemaRaw } from '@/data/kolekin'
-import { WA_MESSAGES, whatsappLink } from '@/data/site'
+import { whatsappLink } from '@/data/site'
 import { fmt, useCopy, useLocalized } from '@/i18n'
 
 const skema = useLocalized(skemaRaw)
-const waMessages = useLocalized(WA_MESSAGES)
 const ui = useCopy()
 
 const featured = computed(() => skema.value.items[0])
@@ -28,10 +28,7 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
         <div>
           <h2 class="text-[2.1rem] sm:text-6xl lg:text-7xl font-black leading-[0.98] tracking-tight">{{ skema.title }}</h2>
           <p class="mt-3 sm:mt-5 text-sm sm:text-lg leading-relaxed text-white/85">{{ skema.subtitle }}</p>
-          <a :href="whatsappLink(waMessages.kolekin)" target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-5 sm:mt-8">
-            <IconWhatsApp class="w-4 h-4 shrink-0" />
-            {{ ui.skema.consult }}
-          </a>
+          <img :src="logoImg" alt="" width="400" height="96" decoding="async" class="mt-6 sm:mt-9 w-[74%] sm:w-full max-w-[17rem] h-auto opacity-35" />
         </div>
 
         <article class="glass mt-16 sm:mt-24 px-3 min-[360px]:px-4 pb-5 sm:px-7 sm:pb-7">
@@ -112,9 +109,6 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
 }
 .btn {
   @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-2 min-[360px]:px-4 sm:px-6 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
-}
-.btn-gold {
-  @apply bg-brand-gold text-brand-espresso hover:bg-brand-amber;
 }
 .btn-line {
   @apply border border-brand-gold text-white hover:bg-brand-gold hover:text-brand-espresso;

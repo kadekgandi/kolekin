@@ -25,7 +25,8 @@ export const images = { about: aboutImg, banner: bannerImg, filosofi: filosofiIm
 // Penanda **tebal** diproses komponen RichText.
 export const hero = {
   eyebrow: L('Pengelolaan Lingkungan & Ekonomi Sirkular', 'Environmental Management & Circular Economy'),
-  title: L('Komitmen kami mengubah masalah sampah menjadi peluang', 'Our commitment: turning waste problems into opportunities'),
+  title: L('Komitmen kami mengubah masalah sampah', 'Our commitment: turning waste problems'),
+  titleAccent: L('menjadi peluang', 'into opportunities'), // bagian judul yang diberi warna
   subtitle: L(
     'Kami bergerak di bidang **pengelolaan lingkungan dan ekonomi sirkular**, khususnya pengumpulan serta daur ulang minyak jelantah melalui unit usaha Kolekin.',
     'We work in **environmental management and the circular economy**, specifically the collection and recycling of used cooking oil through our business unit, Kolekin.',

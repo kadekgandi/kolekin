@@ -154,7 +154,7 @@ onBeforeUnmount(() => stop())
       </div>
     </div>
 
-    <p class="mt-4 text-center text-sm sm:text-base font-bold text-brand-navy">{{ ui.heroMap.caption }}</p>
+    <p class="mt-2 lg:mt-4 text-center text-sm sm:text-base font-bold text-brand-navy">{{ ui.heroMap.caption }}</p>
   </div>
 </template>
 

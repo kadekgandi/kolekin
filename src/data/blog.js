@@ -39,8 +39,8 @@ export const posts = Object.entries(files)
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 
 export const blogText = {
-  heading: L('Blog Kolekin', 'Kolekin Blog'),
-  intro: L('Berita dan cerita seputar sampah dan lingkungan di Buleleng.', 'News and stories about waste and the environment in Buleleng.'),
+  heading: L('Berita seputaran lingkungan', 'News about the environment'),
+  intro: L('Berita dan cerita seputar sampah dan lingkungan di dunia.', 'News and stories about waste and the environment around the world.'),
   all: L('Semua', 'All'),
   categoriesLabel: L('Kategori', 'Categories'),
   latest: L('Terbaru', 'Latest'),

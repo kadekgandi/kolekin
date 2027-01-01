@@ -52,7 +52,7 @@ export const MODAL_COPY = {
 }
 
 // Statistik pengunjung (lihat docs/PANDUAN-STATISTIK.md). Website ID Umami bukan rahasia; kosong = Umami belum aktif.
-export const UMAMI_WEBSITE_ID = ''
+export const UMAMI_WEBSITE_ID = 'cf042fdd-017d-4485-bd11-81b7ff5d9c72'
 // Hanya domain ini yang dihitung, jadi staging dan komputer pengembang tidak mengotori data.
 export const STATS_HOSTS = ['kolekin.id', 'www.kolekin.id', 'kolekin.vercel.app']
 // Ubah ke true setelah Vercel memakai paket Pro: klik tombol ikut tampil di Vercel Analytics.

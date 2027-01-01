@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import IconClose from '@/components/icons/IconClose.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { fmt, useCopy } from '@/i18n'
+import { track } from '@/analytics'
 
 const props = defineProps({
   /** Langkah yang dibuka (null = tertutup) */
@@ -31,6 +32,7 @@ const draft = ref('')
 function send() {
   const text = draft.value.trim()
   const url = text ? `${props.waHref.split('?')[0]}?text=${encodeURIComponent(text)}` : props.waHref
+  track('WhatsApp: Chat cara kerja', { bagian: 'Detail langkah', langkah: props.index + 1 }) // tanpa isi pesan
   window.open(url, '_blank', 'noopener,noreferrer')
   draft.value = ''
 }
@@ -74,6 +76,7 @@ onBeforeUnmount(() => {
           ref="panel"
           class="bg-white rounded-3xl shadow-2xl w-full max-w-md h-[min(640px,90vh)] flex flex-col overflow-hidden"
           role="dialog"
+          data-bagian="Detail langkah"
           aria-modal="true"
           aria-labelledby="ck-modal-title"
         >

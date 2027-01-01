@@ -10,7 +10,7 @@ const ui = useCopy()
 </script>
 
 <template>
-  <section class="relative overflow-hidden min-h-[430px] sm:min-h-[470px] flex items-center">
+  <section data-bagian="Pembuka Kolekin" class="relative overflow-hidden min-h-[430px] sm:min-h-[470px] flex items-center">
     <img :src="images.hero" :alt="hero.imageAlt" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center" />
     <div class="kolekin-hero-overlay absolute inset-0"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">

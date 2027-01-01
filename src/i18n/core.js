@@ -52,8 +52,16 @@ watch(
   { immediate: true },
 )
 
+const idByEn = new Map()
+
 /** Tandai teks dua bahasa: L('Halo', 'Hello') */
-export const L = (id, en) => ({ __t: true, id, en })
+export const L = (id, en) => {
+  if (en && !(idByEn.get(en)?.length <= id.length)) idByEn.set(en, id) // teks Inggris sama: pakai yang terpendek
+  return { __t: true, id, en }
+}
+
+/** Padanan Indonesia dari teks Inggris yang dibuat dengan L(). Dipakai statistik supaya laporannya satu bahasa. */
+export const toIndonesian = (text) => idByEn.get(text)
 
 const isTranslation = (v) => v !== null && typeof v === 'object' && v.__t === true
 

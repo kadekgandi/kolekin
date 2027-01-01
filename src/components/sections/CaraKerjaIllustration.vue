@@ -51,7 +51,7 @@ const hit = (i) => ({
   <div class="ck" aria-hidden="true">
     <div class="street">
       <img :src="streetImg" alt="" width="1920" height="1080" loading="lazy" decoding="async" class="block w-full h-auto" />
-      <img :src="truckImg" alt="" width="480" height="360" loading="lazy" decoding="async" class="truck" v-on="hit(3)" />
+      <img :src="truckImg" alt="" width="480" height="360" loading="lazy" decoding="async" class="truck" :data-lacak="`Buka langkah: ${labels[3]}`" v-on="hit(3)" />
     </div>
 
     <svg v-for="(paths, size) in ARROWS" :key="size" :viewBox="VIEW[size]" class="arrows" :class="`arrows-${size}`">
@@ -64,8 +64,8 @@ const hit = (i) => ({
     </svg>
 
     <template v-for="(label, i) in labels" :key="i">
-      <img v-if="ICONS[i]" :src="ICONS[i]" alt="" width="560" height="560" loading="lazy" decoding="async" class="icon" :class="`icon-${i + 1}`" v-on="hit(i)" />
-      <span class="pill" :class="[`pill-${i + 1}`, TONES[i], { 'is-active': active === i }]" v-on="hit(i)">
+      <img v-if="ICONS[i]" :src="ICONS[i]" alt="" width="560" height="560" loading="lazy" decoding="async" class="icon" :class="`icon-${i + 1}`" :data-lacak="`Buka langkah: ${label}`" v-on="hit(i)" />
+      <span class="pill" :data-lacak="`Buka langkah: ${label}`" :class="[`pill-${i + 1}`, TONES[i], { 'is-active': active === i }]" v-on="hit(i)">
         <span class="badge">{{ i + 1 }}</span>
         <span class="word">{{ label }}</span>
       </span>

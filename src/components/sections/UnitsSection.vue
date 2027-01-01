@@ -8,7 +8,7 @@ const units = useLocalized(unitsRaw)
 </script>
 
 <template>
-  <section id="unit" class="relative overflow-hidden bg-[#eef3f8] py-16 sm:py-24">
+  <section id="unit" data-bagian="Unit bisnis" class="relative overflow-hidden bg-[#eef3f8] py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl sm:text-4xl font-black text-brand-navy tracking-tight uppercase">{{ units.title }}</h2>
       <p class="mt-2 text-base text-slate-600 max-w-2xl">{{ units.subtitle }}</p>

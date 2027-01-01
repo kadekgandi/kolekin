@@ -5,7 +5,7 @@ defineProps({ items: { type: Array, required: true } })
 </script>
 
 <template>
-  <section class="grid grid-cols-1 md:grid-cols-3">
+  <section data-bagian="Keunggulan" class="grid grid-cols-1 md:grid-cols-3">
     <article
       v-for="item in items"
       :key="item.title"

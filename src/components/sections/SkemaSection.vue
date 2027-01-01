@@ -18,7 +18,7 @@ const waFor = (item) => whatsappLink(fmt(ui.value.skema.message, { title: item.t
 </script>
 
 <template>
-  <section id="skema" class="skema relative overflow-hidden text-white py-14 sm:py-24">
+  <section id="skema" data-bagian="Skema Kreatif" class="skema relative overflow-hidden text-white py-14 sm:py-24">
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Tetesan minyak di tengah, di belakang kartu -->
       <OilDrop class="pointer-events-none select-none !absolute left-1/2 -translate-x-1/2 top-24 sm:-top-6 lg:-top-10 w-[280px] sm:w-[440px] lg:w-[500px]" />

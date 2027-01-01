@@ -7,6 +7,7 @@ import { useToast } from '@/composables/useToast'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { BRANDS, EMAIL, MODAL_COPY, WHATSAPP_DISPLAY, whatsappLink } from '@/data/site'
 import { fmt, useCopy, useLocalized } from '@/i18n'
+import { track } from '@/analytics'
 
 const { state, closeContact } = useContactModal()
 const { showToast } = useToast()
@@ -38,10 +39,12 @@ function submit() {
   const empty = ['name', 'location', 'message'].find((k) => !form[k].trim())
   if (empty) {
     document.getElementById(`contact-${empty}`)?.focus()
+    track('Formulir belum lengkap', { bagian: 'Formulir kontak' })
     return
   }
   const greeting = fmt(ui.value.modal.waGreeting, { brand: state.brand, name: form.name.trim(), location: form.location.trim() })
   const url = whatsappLink(`${greeting}\n\n${form.message.trim()}`)
+  track('WhatsApp: Formulir kontak', { bagian: 'Formulir kontak', merek: state.brand }) // tanpa isi formulir
   const tab = window.open(url, '_blank')
   if (tab) tab.opener = null
   else window.location.href = url // pop-up diblokir: buka di tab yang sama
@@ -85,6 +88,7 @@ const inputClass =
   <Transition name="fade">
     <div
       v-if="state.open"
+      data-bagian="Formulir kontak"
       class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 modal-backdrop p-4"
       @click.self="closeContact"
     >

@@ -28,10 +28,10 @@ const waMessages = useLocalized(WA_MESSAGES)
     <main>
       <BhuanaHero />
       <div class="palette-bar-blue"></div>
-      <AboutSection id="tentang" variant="bhuana" tone="blue" :title="c.about.title" :paragraphs="c.about.paragraphs" :image="c.images.about" :image-alt="c.about.imageAlt" />
+      <AboutSection id="tentang" data-bagian="Tentang PT Bhuana" variant="bhuana" tone="blue" :title="c.about.title" :paragraphs="c.about.paragraphs" :image="c.images.about" :image-alt="c.about.imageAlt" />
       <ImageBanner :src="c.images.banner" :alt="c.bannerAlt" bg-class="bg-brand-ice" />
       <MisiAcronymSection />
-      <AboutSection variant="bhuana" image-right :title="c.filosofi.title" :paragraphs="c.filosofi.paragraphs" :image="c.images.filosofi" :image-alt="c.filosofi.imageAlt" />
+      <AboutSection data-bagian="Filosofi" variant="bhuana" image-right :title="c.filosofi.title" :paragraphs="c.filosofi.paragraphs" :image="c.images.filosofi" :image-alt="c.filosofi.imageAlt" />
       <FeatureStrip :items="c.pillars" />
       <UnitsSection />
       <TeamSection variant="bhuana" :members="people" />

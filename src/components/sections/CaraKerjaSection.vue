@@ -21,7 +21,7 @@ const closeStep = () => (selected.value = null)
 </script>
 
 <template>
-  <section id="carakerja">
+  <section id="carakerja" data-bagian="Cara Kerja">
     <!-- Moto -->
     <div class="relative overflow-hidden bg-brand-sky text-brand-navy">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-don-sungenge moto-motif text-brand-navy opacity-[0.12]"></div>
@@ -64,6 +64,7 @@ const closeStep = () => (selected.value = null)
               type="button"
               class="mt-5 self-start text-sm font-bold text-brand-blueMid hover:text-brand-navy underline underline-offset-4 decoration-2 decoration-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blueMid rounded"
               :aria-label="`${ui.caraKerja.detail}: ${step.title}`"
+              :data-lacak="`Buka langkah: ${labels[i]}`"
               @click="openStep(i)"
               @focus="active = i"
               @blur="active = null"

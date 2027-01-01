@@ -102,6 +102,10 @@ Tim menulis lewat panel di `/admin`. Cara memasang login, menambah penulis, dan 
 
 Artikelnya tersimpan di `src/content/blog/<alamat-artikel>.json` (blok `id` wajib, blok `en` opsional) dan fotonya di `public/uploads/blog/`. Artikel yang belum lengkap dilewati saat build, dengan peringatan di log.
 
+## Statistik pengunjung
+
+`src/analytics.js` mencatat halaman, semua klik, bagian yang dilihat, dan artikel yang dibaca. Cara mengaktifkan dan membaca datanya: [docs/PANDUAN-STATISTIK.md](docs/PANDUAN-STATISTIK.md).
+
 ## Yang masih perlu diisi / diganti
 
 - [ ] **Email & media sosial** — isi `EMAIL` dan `SOCIAL_LINKS` di `data/site.js`. Selama kosong, tidak ditampilkan.

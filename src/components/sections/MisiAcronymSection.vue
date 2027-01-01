@@ -9,7 +9,7 @@ const ui = useCopy()
 </script>
 
 <template>
-  <section :id="id">
+  <section data-bagian="Misi" :id="id">
     <!-- Kepala: akronim besar (selalu BHUANA, bahasa Inggris di kedua bahasa) -->
     <div class="relative overflow-hidden bg-brand-navy text-white">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 motif motif-simbar-menjangan text-white opacity-[0.10]"></div>

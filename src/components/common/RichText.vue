@@ -19,6 +19,7 @@ const parts = computed(() =>
 const CLS = {
   bold: 'font-bold text-brand-navy',
   espresso: 'font-bold text-brand-espresso',
+  hero: 'font-bold text-white lg:text-brand-navy',
   mark: 'font-extrabold text-brand-navy bg-white/75 px-1.5 py-0.5 rounded [box-decoration-break:clone] [-webkit-box-decoration-break:clone]',
 }
 </script>

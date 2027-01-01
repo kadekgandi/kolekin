@@ -1,18 +1,21 @@
 <script setup>
 // Tetesan minyak: tetes besar mengambang naik turun dengan santai, sementara tetes-tetes kecil
-// terbentuk di bawahnya, jatuh bergantian, lalu hilang di genangan dengan riak kecil.
+// terbentuk di bawah dan di kedua sisinya, jatuh bergantian, lalu hilang di genangan dengan riak kecil.
 import poolImg from '@/assets/images/skema/genangan.webp'
 import dropImg from '@/assets/images/skema/tetes.webp'
 
 // Tetes kecil dalam koordinat 1100x1500: x = posisi, top = titik lepas di balik tetes besar,
-// hit = permukaan genangan, w = lebar, delay = giliran jatuh (detik)
+// hit = permukaan genangan, w = lebar, delay = giliran jatuh (detik),
+// out = seberapa jauh ia merembes keluar dari sisi tetes besar sebelum jatuh
 const DRIPS = [
-  { x: 550, top: 800, hit: 1240, w: 74, delay: 0 },
-  { x: 432, top: 745, hit: 1215, w: 52, delay: -1.5 },
-  { x: 676, top: 735, hit: 1262, w: 60, delay: -3 },
+  { x: 550, top: 775, hit: 1245, w: 108, delay: 0 },
+  { x: 268, top: 520, hit: 1225, w: 92, delay: -1.1, out: -105 },
+  { x: 672, top: 715, hit: 1268, w: 88, delay: -2.2 },
+  { x: 832, top: 545, hit: 1232, w: 98, delay: -3.3, out: 105 },
+  { x: 428, top: 725, hit: 1262, w: 78, delay: -4.4 },
 ]
 const RATIO = 890 / 560 // tinggi : lebar gambar tetes
-const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, animationDelay: `${d.delay}s` })
+const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, '--in': `${-(d.out || 0)}px`, animationDelay: `${d.delay}s` })
 </script>
 
 <template>
@@ -33,7 +36,7 @@ const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, animationDelay: `${
       </defs>
       <template v-for="(d, i) in DRIPS" :key="i">
         <g :transform="`translate(${d.x} ${d.hit})`">
-          <ellipse v-for="n in 2" :key="n" class="ring" :style="{ animationDelay: `${d.delay + (n - 1) * 0.22}s` }" :rx="d.w * 2.5" :ry="d.w * 0.68" fill="none" stroke="#fff1b8" stroke-width="5" />
+          <ellipse v-for="n in 2" :key="n" class="ring" :style="{ animationDelay: `${d.delay + (n - 1) * 0.22}s` }" :rx="d.w * 2" :ry="d.w * 0.55" fill="none" stroke="#fff1b8" stroke-width="5" />
         </g>
         <g :clip-path="`url(#oil-surface-${i})`">
           <image class="drip" :style="style(d)" :href="dropImg" :x="d.x - d.w / 2" :y="d.top" :width="d.w" :height="d.w * RATIO" />
@@ -91,7 +94,7 @@ const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, animationDelay: `${
 .ring,
 .bead {
   transform-box: fill-box;
-  animation: 4.5s infinite backwards;
+  animation: 5.5s infinite backwards;
 }
 .drip {
   transform-origin: 50% 0;
@@ -99,7 +102,7 @@ const style = (d) => ({ '--fall': `${d.hit - d.top + 12}px`, animationDelay: `${
 }
 @keyframes drip {
   0% {
-    transform: scale(0.3);
+    transform: translateX(var(--in)) scale(0.3);
     animation-timing-function: ease-out;
   }
   /* menggantung sebentar di bawah tetes besar */

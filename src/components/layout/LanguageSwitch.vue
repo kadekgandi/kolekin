@@ -29,6 +29,7 @@ const options = [
       type="button"
       :lang="o.code"
       :title="o.name"
+      :data-lacak="`Ganti bahasa: ${o.name}`"
       :aria-pressed="locale === o.code"
       class="px-2.5 py-1 rounded-full transition-colors focus-visible:outline focus-visible:outline-2"
       :class="[theme.focus, locale === o.code ? theme.active : theme.idle]"

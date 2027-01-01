@@ -15,7 +15,7 @@ const ui = useCopy()
 <template>
   <!-- HP & tablet: peta di panggung biru muda, lalu panel navy berisi pesan utama.
        Desktop: dua kolom di latar putih. -->
-  <section class="relative overflow-hidden bg-[linear-gradient(180deg,#8ac8ff_0%,#d5ebff_60%,#eef6ff_100%)] lg:bg-none lg:bg-white">
+  <section data-bagian="Pembuka PT Bhuana" class="relative overflow-hidden bg-[linear-gradient(180deg,#8ac8ff_0%,#d5ebff_60%,#eef6ff_100%)] lg:bg-none lg:bg-white">
     <!-- cahaya biru tipis di belakang peta (desktop) -->
     <div aria-hidden="true" class="hidden lg:block pointer-events-none absolute -right-32 top-1/2 -translate-y-1/2 w-[70rem] h-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(138,200,255,0.28),rgba(255,255,255,0))]"></div>
 

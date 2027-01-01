@@ -10,7 +10,7 @@ const { target, visible } = useInView(0.3)
 </script>
 
 <template>
-  <section id="peluang" class="relative overflow-hidden bg-brand-espresso text-white py-16 sm:py-24">
+  <section id="peluang" data-bagian="Peluang" class="relative overflow-hidden bg-brand-espresso text-white py-16 sm:py-24">
     <img
       :src="images.peluangBg"
       alt=""

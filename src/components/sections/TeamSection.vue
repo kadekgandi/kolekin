@@ -27,7 +27,7 @@ const initials = (name) =>
 </script>
 
 <template>
-  <section :id="id" class="bg-white py-16 sm:py-24">
+  <section data-bagian="Struktur tim" :id="id" class="bg-white py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl sm:text-4xl font-black tracking-tight" :class="theme.text">{{ ui.team.title }}</h2>
 

@@ -27,7 +27,7 @@ const waMessages = useLocalized(WA_MESSAGES)
 </script>
 
 <template>
-  <section class="py-10 sm:py-12" :class="theme.wrap">
+  <section data-bagian="Ajakan setor" class="py-10 sm:py-12" :class="theme.wrap">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <h2 class="text-2xl sm:text-3xl font-black tracking-tight">{{ title }}</h2>
       <div class="flex flex-col items-start sm:items-end gap-2">

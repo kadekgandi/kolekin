@@ -36,7 +36,7 @@ const ui = useCopy()
     <main>
       <KolekinHero />
       <FeatureStrip :items="c.features" />
-      <AboutSection id="tentang" variant="kolekin" cover v-bind="c.about" />
+      <AboutSection id="tentang" data-bagian="Tentang Kolekin" variant="kolekin" cover v-bind="c.about" />
       <ImageBanner :src="c.images.banner" :alt="c.bannerAlt" bg-class="bg-brand-espressoDark" />
       <CaraKerjaSection />
       <SkemaSection />

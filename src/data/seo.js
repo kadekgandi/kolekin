@@ -27,8 +27,8 @@ export const SEO = {
     path: '/blog',
     image: '/og-kolekin.jpg',
     siteName: 'Kolekin',
-    title: 'Blog Kolekin',
-    description: L('Berita dan cerita seputar sampah dan lingkungan di Buleleng.', 'News and stories about waste and the environment in Buleleng.'),
+    title: L('Berita seputaran lingkungan | Kolekin', 'News about the environment | Kolekin'),
+    description: L('Berita dan cerita seputar sampah dan lingkungan di dunia.', 'News and stories about waste and the environment around the world.'),
   },
   privasi: {
     path: '/kebijakan-privasi',
